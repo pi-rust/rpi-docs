@@ -28,25 +28,19 @@ WorkrPi 的 Markdown 放在 `docs/workrpi/`，rpi CLI 的 Markdown 放在 `docs/
 
 ## 自动发布
 
-推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：安装依赖、构建静态站点，再通过 SSH 跳板机把产物发送到内网服务器上的受限发布账号，由服务端脚本校验并同步到 `/var/www/rpi-docs`。
+推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：安装依赖、构建静态站点，再把产物打包为 tar，通过 HTTPS 上传到部署入口。入口机上的网关校验 Bearer Token 后，通过受限 SSH 转发到内网服务器的强制命令发布脚本，校验产物并同步到 `/var/www/rpi-docs`。
 
 - PR 只运行构建验证，不执行部署。
 - 推送或合并到 `main` 后自动发布，并检查线上页面响应。
 - 也可以在 Actions 中手动运行 **Deploy documentation**，只有 `main` 分支会部署。
 
-仓库的 **Settings → Secrets and variables → Actions** 已配置以下参数；轮换密钥或迁移服务器时按表更新：
+仓库的 **Settings → Secrets and variables → Actions** 需要以下 Secret：
 
 | 类型 | 名称 | 用途 |
 | --- | --- | --- |
-| Variable | `DEPLOY_JUMP_HOST` | 公网 SSH 跳板机地址 |
-| Variable | `DEPLOY_JUMP_USER` | 受限跳板账号 |
-| Variable | `DEPLOY_TARGET_HOST` | 目标内网服务器地址 |
-| Variable | `DEPLOY_TARGET_USER` | 受限发布账号 |
-| Secret | `DEPLOY_JUMP_KEY` | 跳板账号专用私钥 |
-| Secret | `DEPLOY_TARGET_KEY` | 目标发布账号专用私钥 |
-| Secret | `DEPLOY_KNOWN_HOSTS` | 已核对的跳板机和目标服务器主机密钥 |
+| Secret | `DEPLOY_TOKEN` | GitHub Actions 上传构建产物到部署入口的 Bearer Token |
 
-服务器上的发布账号只允许转发到目标服务器，目标公钥限制来源、以强制命令运行部署脚本，不接受密码或交互式 shell。密钥和服务器脚本不保存在本仓库。
+入口网关代码在 `deploy/gateway.py`，systemd 服务模板在 `deploy/rpi-docs-gateway.service`。实际令牌、主机地址和 SSH 私钥配置在服务器上，不保存在仓库。入口网关仅监听回环地址，由 HTTPS 反向代理对外提供受令牌保护的上传接口；目标服务器的公钥限制来源并以强制命令运行发布脚本，不接受密码或交互式 shell。
 
 Nginx 可在已配置域名和 HTTPS 的 `server` 块中加入以下设置，把 `root` 指向 `/var/www/rpi-docs`。
 
