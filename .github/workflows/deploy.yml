@@ -1,0 +1,98 @@
+name: Deploy documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run docs:build
+
+      - name: Deploy static site over SSH
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          DEPLOY_JUMP_HOST: ${{ vars.DEPLOY_JUMP_HOST }}
+          DEPLOY_JUMP_USER: ${{ vars.DEPLOY_JUMP_USER }}
+          DEPLOY_TARGET_HOST: ${{ vars.DEPLOY_TARGET_HOST }}
+          DEPLOY_TARGET_USER: ${{ vars.DEPLOY_TARGET_USER }}
+          DEPLOY_JUMP_KEY: ${{ secrets.DEPLOY_JUMP_KEY }}
+          DEPLOY_TARGET_KEY: ${{ secrets.DEPLOY_TARGET_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_JUMP_HOST:?Set the DEPLOY_JUMP_HOST repository variable}"
+          : "${DEPLOY_JUMP_USER:?Set the DEPLOY_JUMP_USER repository variable}"
+          : "${DEPLOY_TARGET_HOST:?Set the DEPLOY_TARGET_HOST repository variable}"
+          : "${DEPLOY_TARGET_USER:?Set the DEPLOY_TARGET_USER repository variable}"
+          : "${DEPLOY_JUMP_KEY:?Set the DEPLOY_JUMP_KEY repository secret}"
+          : "${DEPLOY_TARGET_KEY:?Set the DEPLOY_TARGET_KEY repository secret}"
+          : "${DEPLOY_KNOWN_HOSTS:?Set the DEPLOY_KNOWN_HOSTS repository secret}"
+
+          if [[ ! "$DEPLOY_JUMP_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] ||
+             [[ ! "$DEPLOY_TARGET_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] ||
+             [[ ! "$DEPLOY_JUMP_USER" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ]] ||
+             [[ ! "$DEPLOY_TARGET_USER" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ]]; then
+            echo 'Deployment host and user values are invalid.' >&2
+            exit 1
+          fi
+
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_JUMP_KEY" > "$HOME/.ssh/rpi_docs_jump"
+          printf '%s\n' "$DEPLOY_TARGET_KEY" > "$HOME/.ssh/rpi_docs_target"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          cat > "$HOME/.ssh/config" <<EOF
+          Host rpi-docs-jump
+            HostName $DEPLOY_JUMP_HOST
+            User $DEPLOY_JUMP_USER
+            IdentityFile $HOME/.ssh/rpi_docs_jump
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile $HOME/.ssh/known_hosts
+            ConnectTimeout 15
+
+          Host rpi-docs-target
+            HostName $DEPLOY_TARGET_HOST
+            User $DEPLOY_TARGET_USER
+            IdentityFile $HOME/.ssh/rpi_docs_target
+            IdentitiesOnly yes
+            ProxyJump rpi-docs-jump
+            BatchMode yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile $HOME/.ssh/known_hosts
+            ConnectTimeout 15
+          EOF
+          chmod 600 "$HOME/.ssh/rpi_docs_jump" "$HOME/.ssh/rpi_docs_target" "$HOME/.ssh/config"
+
+          tar -C docs/.vitepress/dist -cf - . | ssh rpi-docs-target
+
+      - name: Verify deployed pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for route in / /workrpi/ /rpi/ /manifest.webmanifest; do
+            curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 \
+              "https://rpi-docs.bigfisharc.cn$route" -o /dev/null
+          done
+          echo 'Deployed documentation is responding.'
