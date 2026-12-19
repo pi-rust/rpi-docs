@@ -26,31 +26,66 @@ jobs:
       - run: npm ci
       - run: npm run docs:build
 
-      - name: Deploy static site
+      - name: Deploy static site to RustFS
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          RUSTFS_ENDPOINT: ${{ vars.RUSTFS_ENDPOINT }}
+          RUSTFS_BUCKET: ${{ vars.RUSTFS_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.RUSTFS_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.RUSTFS_SECRET_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
         run: |
           set -euo pipefail
-          : "${DEPLOY_TOKEN:?Set the DEPLOY_TOKEN repository secret}"
+          : "${RUSTFS_ENDPOINT:?Set the RUSTFS_ENDPOINT repository variable}"
+          : "${RUSTFS_BUCKET:?Set the RUSTFS_BUCKET repository variable}"
+          : "${AWS_ACCESS_KEY_ID:?Set the RUSTFS_ACCESS_KEY repository secret}"
+          : "${AWS_SECRET_ACCESS_KEY:?Set the RUSTFS_SECRET_KEY repository secret}"
+
+          if [[ ! "$RUSTFS_ENDPOINT" =~ ^https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]+)?$ ]]; then
+            echo 'RUSTFS_ENDPOINT must be an https origin without a path.' >&2
+            exit 1
+          fi
+          if [[ ! "$RUSTFS_BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]]; then
+            echo 'RUSTFS_BUCKET is not a valid bucket name.' >&2
+            exit 1
+          fi
+
           work="$(mktemp -d)"
           trap 'rm -rf -- "$work"' EXIT
-          tar -C docs/.vitepress/dist -cf "$work/site.tar" .
-          curl --fail-with-body --silent --show-error --max-time 180 \
-            --header "Authorization: Bearer $DEPLOY_TOKEN" \
-            --header 'Content-Type: application/x-tar' \
-            --data-binary @"$work/site.tar" \
-            https://rpi-docs-deploy.bigfisharc.cn/
-          echo
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 120 \
+            "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "$work/awscliv2.zip"
+          unzip -q "$work/awscliv2.zip" -d "$work"
+          aws="$work/aws/dist/aws"
+          "$aws" --version
+
+          cat > "$work/aws-config" <<'EOF'
+          [default]
+          region = us-east-1
+          s3 =
+              addressing_style = path
+          EOF
+          export AWS_CONFIG_FILE="$work/aws-config"
+
+          "$aws" --endpoint-url "$RUSTFS_ENDPOINT" s3 sync docs/.vitepress/dist/ "s3://$RUSTFS_BUCKET/" --delete --only-show-errors
+          "$aws" --endpoint-url "$RUSTFS_ENDPOINT" s3 cp docs/.vitepress/dist/manifest.webmanifest \
+            "s3://$RUSTFS_BUCKET/manifest.webmanifest" \
+            --content-type "application/manifest+json" --only-show-errors
 
       - name: Verify deployed pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
-          for route in / /workrpi/ /rpi/ /manifest.webmanifest; do
+          for route in / /workrpi/ /rpi/ /manifest.webmanifest /sw.js; do
             curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 \
               "https://rpi-docs.bigfisharc.cn$route" -o /dev/null
           done
-          echo 'Deployed documentation is responding.'
+          content_type="$(curl --fail --silent --show-error --max-time 15 --head \
+            https://rpi-docs.bigfisharc.cn/manifest.webmanifest |
+            tr -d '\r' | awk -F': ' 'tolower($1) == "content-type" { print tolower($2); exit }')"
+          if [[ "$content_type" != "application/manifest+json" ]]; then
+            echo "Unexpected manifest content type: $content_type" >&2
+            exit 1
+          fi
+          echo 'Deployed documentation is responding from RustFS.'

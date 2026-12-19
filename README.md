@@ -28,36 +28,27 @@ WorkrPi 的 Markdown 放在 `docs/workrpi/`，rpi CLI 的 Markdown 放在 `docs/
 
 ## 自动发布
 
-推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：安装依赖、构建静态站点，再把产物打包为 tar，通过 HTTPS 上传到部署入口。入口机上的网关校验 Bearer Token 后，通过受限 SSH 转发到内网服务器的强制命令发布脚本，校验产物并同步到 `/var/www/rpi-docs`。
+推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：安装依赖、构建静态站点，再通过 S3 兼容接口把 `docs/.vitepress/dist/` 直接同步到 NAS RustFS 的 `rpi-docs` bucket，并删除构建产物中已移除的旧对象。线上访问由 Caddy → NAS Nginx → RustFS 完成，文件不再经过应用服务器本地目录。
 
 - PR 只运行构建验证，不执行部署。
-- 推送或合并到 `main` 后自动发布，并检查线上页面响应。
+- 推送或合并到 `main` 后自动发布，并检查线上页面、Service Worker 和 Web App Manifest。
 - 也可以在 Actions 中手动运行 **Deploy documentation**，只有 `main` 分支会部署。
 
-仓库的 **Settings → Secrets and variables → Actions** 需要以下 Secret：
+仓库的 **Settings → Secrets and variables → Actions** 配置：
 
 | 类型 | 名称 | 用途 |
 | --- | --- | --- |
-| Secret | `DEPLOY_TOKEN` | GitHub Actions 上传构建产物到部署入口的 Bearer Token |
+| Variable | `RUSTFS_ENDPOINT` | RustFS 的 HTTPS S3 endpoint，使用 path-style |
+| Variable | `RUSTFS_BUCKET` | 文档桶名 `rpi-docs` |
+| Secret | `RUSTFS_ACCESS_KEY` | RustFS S3 访问密钥 |
+| Secret | `RUSTFS_SECRET_KEY` | RustFS S3 私有密钥 |
 
-入口网关代码在 `deploy/gateway.py`，systemd 服务模板在 `deploy/rpi-docs-gateway.service`。实际令牌、主机地址和 SSH 私钥配置在服务器上，不保存在仓库。入口网关仅监听回环地址，由 HTTPS 反向代理对外提供受令牌保护的上传接口；目标服务器的公钥限制来源并以强制命令运行发布脚本，不接受密码或交互式 shell。
+NAS 侧配置保存在 `deploy/`：
 
-Nginx 可在已配置域名和 HTTPS 的 `server` 块中加入以下设置，把 `root` 指向 `/var/www/rpi-docs`。
+- `deploy/rustfs-bucket-policy.json`：只允许匿名读取 `rpi-docs` 中的对象，不允许列举或写入。
+- `deploy/nas-nginx/rpi-docs.conf` 与 `deploy/nas-nginx/snippets/rpi-docs-proxy.conf`：NAS Nginx 将文档路径映射到 RustFS（目录索引、404 页面、缓存头、PWA 文件类型）。
 
-```nginx
-root /var/www/rpi-docs;
-index index.html;
-error_page 404 /404.html;
-
-location = /manifest.webmanifest {
-    default_type application/manifest+json;
-    try_files $uri =404;
-}
-
-location / {
-    try_files $uri $uri/ =404;
-}
-```
+`rpi-docs.bigfisharc.cn` 的公网入口由入口机 Caddy 转发到 NAS Nginx，由 NAS RustFS 提供内容。
 
 ## Umami 统计
 
