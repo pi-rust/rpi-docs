@@ -344,6 +344,6 @@ curl -fsS http://127.0.0.1:17841/a2a \
 
 ## 相关阅读
 
-- [rpi CLI 配置与模型](/rpi/configuration)
+- [rpi 配置与模型](/rpi/configuration)
 - [WorkrPi 聊天机器人配置](/workrpi/desktop/resources)
 - [扩展目录](./../catalog.md)

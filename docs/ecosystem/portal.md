@@ -162,5 +162,4 @@ TAG=0.1.29 tools/build-image.sh
 ## 相关阅读
 
 - [如何收录](/ecosystem/submit)：四类资源的提交与验证
-- [行业方案与 Agent 市场（rpi-home）](./home.md)
 - [官网与市场](https://rpi.bigfisharc.cn/)

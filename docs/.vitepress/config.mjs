@@ -23,15 +23,15 @@ const head = [
 export default defineConfig({
   lang: 'zh-CN',
   title: 'rpi 文档',
-  description: 'WorkrPi、rpi CLI、扩展、Agent Packages、技能、桌面插件与生态发布文档',
+  description: 'rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布文档',
   head,
   themeConfig: {
     nav: [
-      { text: 'WorkrPi', link: '/workrpi/', activeMatch: '^/workrpi(?:/|$)' },
-      { text: 'rpi CLI', link: '/rpi/', activeMatch: '^/rpi(?:/|$)' },
+      { text: 'rpi', link: '/rpi/', activeMatch: '^/rpi(?:/|$)' },
       { text: '扩展', link: '/extensions/', activeMatch: '^/extensions(?:/|$)' },
       { text: 'Packages', link: '/packages/', activeMatch: '^/packages(?:/|$)' },
       { text: '技能', link: '/skills/', activeMatch: '^/skills(?:/|$)' },
+      { text: 'WorkrPi', link: '/workrpi/', activeMatch: '^/workrpi(?:/|$)' },
       { text: '插件', link: '/plugins/', activeMatch: '^/plugins(?:/|$)' },
       { text: '生态与收录', link: '/ecosystem/', activeMatch: '^/ecosystem(?:/|$)' },
     ],
@@ -73,7 +73,6 @@ export default defineConfig({
             { text: '生态地图', link: '/ecosystem/' },
             { text: '如何收录', link: '/ecosystem/submit' },
             { text: '官网与扩展市场', link: '/ecosystem/portal' },
-            { text: '行业方案与 Agent 市场', link: '/ecosystem/home' },
             { text: '文档站维护', link: '/ecosystem/docs-site' },
           ],
         },
@@ -140,7 +139,7 @@ export default defineConfig({
         {
           text: '开始',
           items: [
-            { text: 'rpi CLI 文档', link: '/rpi/' },
+            { text: 'rpi 文档', link: '/rpi/' },
             { text: '安装与第一次运行', link: '/rpi/getting-started' },
             { text: '终端使用指南', link: '/rpi/guide' },
           ],

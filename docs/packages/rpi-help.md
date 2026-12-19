@@ -2,7 +2,7 @@
 
 `rpi-help` 回答关于 rpi 生态的使用、开发、发布与排障问题：
 
-- rpi CLI 与 SDK
+- rpi 与 SDK
 - 原生扩展（rpi-extension）
 - Agent Package 与 Skill
 - WorkrPi 桌面和移动端

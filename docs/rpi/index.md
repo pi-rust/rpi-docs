@@ -1,4 +1,4 @@
-# rpi CLI 文档
+# rpi
 
 rpi 是一个用 Rust 编写的 coding-agent 运行时，也是一个开箱即用的终端 Agent。它把模型供应商适配、可中断恢复的 Agent 循环、工具执行、会话、上下文压缩和稳定的插件 ABI 组合在一起。
 

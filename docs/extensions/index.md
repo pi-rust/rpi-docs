@@ -63,7 +63,7 @@ rpi uninstall rpi-todo
 
 ## 相关文档
 
-- [rpi CLI 文档](/rpi/)：安装、配置、资源与远程模式
+- [rpi 文档](/rpi/)：安装、配置、资源与远程模式
 - [扩展编写指南](./authoring.md)：ABI、工具生命周期、最佳实践与本地调试
 - [扩展打包与发布](./publishing.md)：预编译分发协议、manifest、GitHub Release 与 CDN
 - [WorkrPi 资源中心](/workrpi/desktop/resources)：在桌面中安装和使用扩展

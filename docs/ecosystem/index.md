@@ -1,17 +1,16 @@
 # 生态、市场与文档站
 
-这一部分介绍 rpi 生态的发布与运营项目：官网与扩展市场（rpi-portal）、行业方案与 Agent 市场（rpi-home），以及如何把自己的扩展、技能、插件或集合包收录进官网目录。
+这一部分介绍 rpi 生态的发布与运营项目：官网与扩展市场（rpi-portal），以及如何把自己的扩展、技能、插件或集合包收录进官网目录。
 
 | 项目 | 作用 | 文档 |
 | --- | --- | --- |
 | `rpi-portal` | 官网与扩展市场：静态网站、Rust 市场 API、审核后台 | [官网与市场](./portal.md) |
-| `rpi-home` | 行业方案与 Agent 市场网站、运营后台、博客写作助手下载授权 | [行业方案与市场](./home.md) |
 | `rpi-extension` | 官方 Rust 原生扩展发布仓库 | [扩展目录](/extensions/) |
 | `rpi-package` | 官方 Agent 集合包（rpi-help、rpi-devflow、blogs） | [Agent Packages](/packages/) |
 | `rpi-skills` | 官方技能库，按领域发布 ZIP | [技能](/skills/) |
 | `rpi-plugins` | WorkrPi 桌面插件仓库与发布流水线 | [桌面插件](/plugins/) |
 | `rpi-work` | WorkrPi 桌面端、移动端、节点与 CLI | [WorkrPi 文档](/workrpi/) |
-| `pi-rust` | rpi CLI、运行时与 SDK | [rpi CLI 文档](/rpi/) |
+| `pi-rust` | rpi 命令行、运行时与 SDK | [rpi 文档](/rpi/) |
 | `rpi-docs` | 本资料站（VitePress），部署到 NAS RustFS | [文档站维护](./docs-site.md) |
 
 ## 如何收录

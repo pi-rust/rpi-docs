@@ -140,5 +140,5 @@ npm install -g @colbymchenry/codegraph
 ## 相关阅读
 
 - [MCP 集成](./integrations.md#rpi-mcp-adapter)：通过 MCP 接入更多外部工具
-- [rpi CLI 内置工具](/rpi/guide#内置工具)
+- [rpi 内置工具](/rpi/guide#内置工具)
 - [扩展目录](/extensions/catalog)

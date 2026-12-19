@@ -44,7 +44,7 @@ WorkrPi 是 rpi 的桌面工作台和移动客户端。它把项目、Agent 会�
 
 ## 相关项目
 
-- [rpi CLI](/rpi/)：WorkrPi 默认驱动的终端 Agent，也是节点的执行宿主。
+- [rpi](/rpi/)：WorkrPi 默认驱动的终端 Agent，也是节点的执行宿主。
 - [扩展目录](/extensions/)：`rpi-node`、`rpi-web`、`rpi-mcp-adapter`、`rpi-goal` 等扩展的安装与用法。
 - [桌面插件](/plugins/)：WorkrPi 官方插件与插件开发规范。
 - [Agent Packages](/packages/)：可安装的完整 Agent，例如开发工作流 `rpi-devflow` 和生态帮助助手 `rpi-help`。
