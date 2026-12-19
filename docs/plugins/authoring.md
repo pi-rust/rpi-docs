@@ -1,0 +1,127 @@
+# WorkrPi 插件编写与发布
+
+WorkrPi 插件是一份未压缩的 POSIX ustar TAR 归档。归档根目录必须有 JSON 清单 `plugin.json`，可以包含：
+
+- 桌面界面贡献（斜杠命令模板、设置面板、侧栏入口、交互面板）
+- 原生 Agent Package、独立 Skill
+- 预构建的 rpi 扩展（按平台/架构）
+- 对已安装全局资源的精确引用
+
+完整规范见仓库的 [PLUGIN_SPEC.md](https://github.com/pi-rust/rpi-plugins/blob/main/docs/PLUGIN_SPEC.md)，WorkrPi 侧归档规范见 [work-plugin-spec](https://github.com/pi-rust/rpi-work/blob/main/docs/guides/work-plugin-spec.zh-CN.md)。
+
+## 仓库布局
+
+```text
+Cargo.toml                         # workspace 与共享依赖
+Cargo.lock                         # CI 使用 --locked
+crates/
+  review-core/                     # 与宿主无关的逻辑
+  review-extension/                # rpi cdylib 扩展
+plugins/<id>/
+  plugin.json
+  screenshots/                     # 3–10 张发布 PNG
+  resources/                       # Package / Skill / 原生库
+  panels/                          # 可选：交互面板 component.json 与 HTML
+scripts/pack.py                    # 组装 TAR 与 SHA-256
+```
+
+需要原生代码时，在 `crates/` 添加 `cdylib`，通过锁定的 `rpi-plugin-sdk` 注册工具、命令或钩子；纯界面和文本资源不需要新 crate。使用 Rust 1.88+ 和 Python 3.10+。
+
+## `plugin.json` 清单
+
+| 字段 | 规则 |
+| --- | --- |
+| `schemaVersion` | `1` 或 `2`；v2 支持桌面挂载点和原生资源依赖 |
+| `id` | 稳定插件 ID；单段或点分多段，最长 64 字节；每段小写字母开头，只含小写字母、数字、连字符，段末为字母或数字 |
+| `version`、`name` | SemVer 发行版本与非空单行中文展示名；同 ID 同版本的 TAR 字节必须一致 |
+| `engines.work` | 兼容的 WorkrPi 版本范围，Cargo SemVer 语法 |
+| `resources` | 可选，最多 16 项；每种资源名唯一 |
+| `contributions` | 可选；v1 最多 8 项，v2 最多 32 项；每项有唯一稳定的 `id` 与 `type` |
+| `screenshotCapture` | 源码清单的截图采集配方；稳定发行必填，打包时移除 |
+| `nameEn`、`descriptionZh`、`descriptionEn` | 官网双语文案；打包时移除 |
+
+清单至少要有一项资源、界面贡献或 v2 原生资源依赖。
+
+### 资源来源
+
+| `kind` | `source` 约定 |
+| --- | --- |
+| `package` | `{"type":"bundled","path":"resources/…"}`，包含原生 `prompts/`、`skills/`、`themes/` |
+| `skill` | `{"type":"bundled","path":"resources/…"}`，根目录含 `SKILL.md`，YAML `name` 与资源名一致，`description` 非空 |
+| `extension` | `{"type":"prebuilt","targets":{"macos-aarch64":"resources/native/macos-aarch64/libexample.dylib"}}`，每个平台架构指定独立构件路径 |
+| 任意种类 | `{"type":"global","sha256":"<64 位十六进制>"}`，复用本机已安装的精确资源；摘要来自 `rpi package list --scope global` 等命令 |
+
+### 界面贡献
+
+- `promptTemplate`：`command`（不含 `/`）、`label`、`text`，在斜杠菜单中把模板填入草稿。
+- `settingsPanel`：`title` 与 1–8 个 `{ "label": "…", "text": "…" }` 只读字段。
+- `ui`：v2 可通过 `sidebar.entries` 在左侧项目导航添加入口；支持 `sidebar.rail.actions` 的宿主还能显示左栏图标（如 `icon: "clock"`），通过 `openPanel` 打开同插件的 `inspector.tabs` 页签。
+
+### 交互面板
+
+在插件目录添加 `panels/component.json`，其 ID/版本与插件清单一致，`panels[].entry` 指向 `panels/` 下的 HTML（单入口 ≤64 KiB）。面板通过宿主能力桥调用：
+
+- 文件：读取、搜索、保存
+- 任务：运行、查询状态、观察工作区
+- 存储：插件本地存储读写删
+- 草稿：`desktop.insertDraft`
+- 网络：受限 GET
+- 调度：`node.scheduler.*` 等
+- 浏览器：`desktop.browser.*` 分类权限（见[内嵌浏览器与网页自动化](/workrpi/desktop/browser)）
+- 用量：`desktop.usageNodes`、`desktop.queryUsageEntries`
+- Chromium：`desktop.chromium`
+
+面板必须在导入预览中声明并让用户授权；之后可在插件详情页撤销面板授权。能力不可用或权限不足时，宿主拒绝调用。
+
+## 打包
+
+TAR 限制：≤32 MiB、≤512 条记录、`plugin.json` ≤64 KiB。路径使用可移植 ASCII 文件名，最多 12 层 / 160 字节；每段允许字母、数字、点、下划线和连字符，禁止前导点、尾随点、Windows 保留名、大小写冲突、`..`、链接、特殊条目、PAX/GNU 扩展头和拼接归档。
+
+本地构建（以 Apple Silicon macOS 为例）：
+
+```sh
+cargo build --release --locked --workspace --target aarch64-apple-darwin
+mkdir -p build/native/macos-aarch64
+cp target/aarch64-apple-darwin/release/*.dylib build/native/macos-aarch64/
+python3 scripts/pack.py --target macos-aarch64
+```
+
+- 单平台包文件名以 `-local.tar` 结尾，仅用于测试；完整包省略 `--target`，读取 `build/native/<平台>-<架构>/` 下的构件。
+- macOS 库为 `.dylib`，Linux 为 `.so`，Windows 为 `.dll`，需输出到 Cargo `release/` 根目录。
+- 也可以直接使用未压缩 ustar 手动打包，确保 `plugin.json` 在根目录。
+
+## 截图与官网文案
+
+每个插件准备 3–10 张真实桌面截图（16:9 横图，推荐 1920×1080，单张 ≤5 MiB），放在 `plugins/<id>/screenshots/`。清单中的 `screenshotCapture` 记录：
+
+- `setup`：安装后需要的准备工作（测试项目、演示数据、启用的原生资源）
+- `screenshots[]`：`file`（小写字母、数字、连字符 PNG）、`alt`（≤200 字符）、`steps`、`expect`
+
+稳定发行要求截图齐全，预览版可先发布安装包。画面必须来自真实运行的插件和可公开的示例数据。
+
+## 本地安装与验证
+
+在 WorkrPi「设置 → 集成 → 资源目录 → 已安装 → 插件」导入 TAR，或：
+
+```sh
+rpi-work install ./my-plugin-local.tar
+rpi-work list
+rpi-work remove my-plugin
+```
+
+安装时核对 ID、版本、范围、归档 SHA-256、随包资源和权限。升级时递增清单版本；若更改了同名原生资源，需先通过 rpi 原生资源管理器处理已有版本与引用，或改用新资源名。
+
+## 发布与 CDN
+
+- 推送 `<插件 ID>-v<清单版本>` 标签发布稳定版（如 `agent-group-chat-v0.3.2`），`-preview` 后缀发布预览版。标签中的 ID 与版本必须与同一提交中的一个 `plugin.json` 一致。
+- GitHub Actions 在 macOS、Linux、Windows 的 ARM64 与 x86_64 六个平台测试并构建 workspace；全部通过后生成多平台 TAR、`.sha256`、安装索引、截图索引和 PNG。
+- 独立发行下载路径：`/releases/download/<tag>/<id>-<version>.tar`。
+- 稳定版资产在配置 RustFS 后自动镜像到对应版本路径：`https://assets.bigfisharc.cn/rpi-plugins/releases/download/<releaseTag>/`，并通过 HTTPS 回读校验。
+- 需要 Secrets：`RPI_RUSTFS_ENDPOINT`、`RPI_RUSTFS_BUCKET`、`RPI_RUSTFS_ACCESS_KEY`、`RPI_RUSTFS_SECRET_KEY`；`RPI_CDN_BASE_URL` 可覆盖公开 CDN 入口。补传已发布稳定版可手动触发工作流并填写 `cdn_release_tag`。
+
+## 相关阅读
+
+- [插件概览与安装](./index.md)
+- [插件目录](./catalog.md)
+- [如何提交收录](/ecosystem/submit)
+- [WorkrPi 插件归档规范](https://github.com/pi-rust/rpi-work/blob/main/docs/guides/work-plugin-spec.zh-CN.md)
