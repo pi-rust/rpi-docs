@@ -26,11 +26,11 @@ npm run docs:preview
 | --- | --- | --- |
 | WorkrPi | `docs/workrpi/` | 桌面工作台、移动端、工作协同、无头节点、更新与开发 |
 | rpi | `docs/rpi/` | 安装、终端使用、配置、资源、远程模式、SDK、排错 |
-| 扩展 | `docs/extensions/` | 35 个官方扩展目录、分类指南、编写与发布 |
+| 扩展 | `docs/extensions/` | 35 个扩展详解页（功能、源码、版本、crates.io 与 GitHub 下载量）、分类指南、编写与发布 |
 | Agent Packages | `docs/packages/` | Package 概念、rpi-help、rpi-devflow、blogs、blog-writer、打包发布 |
 | 技能 | `docs/skills/` | 技能概览、54 个技能目录、编写与发布 |
 | 桌面插件 | `docs/plugins/` | 20 个 WorkrPi 插件目录、安装与编写发布 |
-| 生态与收录 | `docs/ecosystem/` | 生态地图、如何收录、rpi-portal、文档站维护 |
+| 生态与收录 | `docs/ecosystem/` | 生态地图、如何收录、rpi-portal、文档站维护、术语与标记说明 |
 
 新增文档后，在 `docs/.vitepress/config.mjs` 的对应 `sidebar` 中添加入口。
 

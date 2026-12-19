@@ -94,13 +94,23 @@ packages/<name>/
             "sha256": "<library sha256>"
           }
         },
-        "x86_64-pc-windows-msvc": { "…": "…" }
+        "x86_64-pc-windows-msvc": {
+          "url": "https://github.com/pi-rust/rpi-extension/releases/download/rpi-ask-user-v0.1.12/rpi-ask-user-0.1.12-x86_64-pc-windows-msvc.zip",
+          "sha256": "<archive sha256>",
+          "size": 1441358,
+          "format": "zip",
+          "library": {
+            "path": "rpi_ask_user.dll",
+            "sha256": "<library sha256>"
+          }
+        }
       }
     }
   ]
 }
 ```
 
+- 示例中 `<archive sha256>`、`<library sha256>`、`<zip sha256>` 等尖括号内容在真实清单里必须替换为对应的 64 位小写十六进制 SHA-256 值；`bytes` / `size` 是最终文件的精确字节数。
 - 构建脚本当前支持 `aarch64-apple-darwin`（`.dylib`）和 `x86_64-pc-windows-msvc`（`.dll`）。
 - 构建时下载归档，校验大小与 SHA-256，解压声明的库文件并校验库文件 SHA-256，再放入 ZIP 的 `extensions/<library.path>`。
 - URL 必须严格匹配 `<repository>/releases/download/<name>-v<version>/<name>-<version>-<target>.<format>`。

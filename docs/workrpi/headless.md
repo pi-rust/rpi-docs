@@ -69,7 +69,7 @@ cargo run --locked -p work-cli --bin rpi-work -- serve
 发布包中的 CLI 命令为 `rpi-work`。默认连接 `http://127.0.0.1:13031/`。
 
 ```sh
-export RPI_WORK_PASSWORD='...'
+export RPI_WORK_PASSWORD='use-a-strong-password'
 rpi-work --help
 rpi-work auth
 rpi-work projects
@@ -101,7 +101,7 @@ rpi-work dialog-reply SESSION_ID REQUEST_ID 'true'
 | `folders [PATH]` | 浏览节点目录 |
 | `sessions`、`session-create`、`session-rename` | 管理会话 |
 | `models SESSION_ID`、`tools SESSION_ID` | 查看会话可用模型与工具 |
-| `prompt SESSION_ID "..."` | 发送消息；返回受理 ACK，不代表运行已结算 |
+| `prompt SESSION_ID "Hello"` | 发送消息；返回受理 ACK，不代表运行已结算 |
 | `state`、`history`、`watch` | 读取状态、历史、订阅事件流（JSONL） |
 | `abort` | 停止运行 |
 | `dialog-reply SESSION_ID REQUEST_ID '<json>'` | 回答审批或问题 |

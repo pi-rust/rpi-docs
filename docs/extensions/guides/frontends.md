@@ -38,7 +38,7 @@ cargo build --locked --manifest-path packages/rpi-tui/Cargo.toml
 | Esc | 取消当前运行并丢弃尚未发送的启动提示 |
 | Shift+Enter | 换行 |
 
-启动时可直接附带要发送的提示：`rpi-tui "第一条" "第二条"`，或通过插件 `rpi --tui=true "..."`。`@FILE` 参数会在启动目录解析并附加到第一轮；PNG/JPEG 原样发送，其他图片转换后发送。
+启动时可直接附带要发送的提示：`rpi-tui "第一条" "第二条"`，或通过插件 `rpi --tui=true "检查当前改动"`。`@FILE` 参数会在启动目录解析并附加到第一轮；PNG/JPEG 原样发送，其他图片转换后发送。
 
 单轮 RPC 提示上限通常为 32 KiB 文本和 4 张图片；支持批量能力的本地宿主可接受最多 63 张小图。限制为单图 1 MiB、总计 2 MiB、边长 2000 像素、总像素 1600 万。
 

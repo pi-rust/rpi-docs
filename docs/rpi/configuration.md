@@ -194,7 +194,7 @@ rpi --list-models
 ## 网络、超时与重试
 
 ```sh
-rpi --timeout 600 --stream-idle-timeout 300 -p "..."
+rpi --timeout 600 --stream-idle-timeout 300 -p "复现问题"
 ```
 
 - `--timeout` 限制整个 LLM 请求（含流式响应），默认 600 秒。

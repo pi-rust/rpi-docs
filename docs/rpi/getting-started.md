@@ -108,10 +108,10 @@ rpi @README.md "给出这个项目的改进建议"
 
 ```sh
 # Anthropic
-export ANTHROPIC_API_KEY=...
+export ANTHROPIC_API_KEY='your-anthropic-api-key'
 
 # 或 OpenAI-compatible provider
-export OPENAI_API_KEY=...
+export OPENAI_API_KEY='your-openai-api-key'
 
 rpi -p "hello"
 ```

@@ -67,7 +67,7 @@ WorkrPi 右侧的「文件」和「变更」面板用于浏览项目、编辑文
 - 选择「独立会话」会新建一条审阅对话，并保留原会话的草稿。
 - 也可以在当前会话中审阅；助手回复和工具活动会显示在对话区。
 
-需要更完整的评审计划、清单或 Git 变更审查界面时，可安装官方桌面插件 [Git 变更审查](/plugins/catalog#git-workbench) 或 [评审工作台](/plugins/catalog#review-workbench)。也可直接使用扩展 [rpi-lens](/extensions/catalog#rpi-lens) 在会话里运行白名单内的差异检查、Cargo check、格式化和 Clippy。
+需要更完整的评审计划、清单或 Git 变更审查界面时，可安装官方桌面插件 [Git 变更审查](/plugins/catalog#git-workbench) 或 [评审工作台](/plugins/catalog#review-workbench)。也可直接使用扩展 [rpi-lens](/extensions/packages/rpi-lens) 在会话里运行白名单内的差异检查、Cargo check、格式化和 Clippy。
 
 ## 常用快捷键汇总
 

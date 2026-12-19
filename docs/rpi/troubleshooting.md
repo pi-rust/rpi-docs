@@ -18,7 +18,7 @@ rpi --model gateway/your-model-id -p "ping"
 - 调大或关闭空闲超时：
 
 ```sh
-rpi --timeout 600 --stream-idle-timeout 0 -p "..."
+rpi --timeout 600 --stream-idle-timeout 0 -p "复现问题"
 ```
 
 - 或在 `settings.json` 中设置 `"streamIdleTimeout": 300`（0 表示禁用）。

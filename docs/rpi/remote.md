@@ -48,7 +48,7 @@ token: <generated-token>
 
 服务端启用 token（默认）时，客户端必须在任何其他请求之前完成认证：
 
-1. 发送 `{"jsonrpc":"2.0","id":1,"method":"authenticate","params":{"token":"…"}}`
+1. 发送 `{"jsonrpc":"2.0","id":1,"method":"authenticate","params":{"token":"<服务端启动时打印的 token>"}}`
 2. 匹配返回 `{"result":{"authenticated":true}}`，之后可正常调用其他方法。
 3. 不匹配返回 `{"error":{"code":-32001,"message":"invalid token"}}` 并断开连接。
 4. 未认证调用其他方法（包括 `subscribe`）返回 `authentication required`。
@@ -80,7 +80,7 @@ token: <generated-token>
 
 - `{"type":"ready"}`：就绪标记
 - 生命周期事件：`agent_start`、`agent_end`、`retry_scheduled`、`turn_start`、`turn_end`、`message_start`、`message_update`（含 `eventType`、`delta`、`contentIndex` 便捷字段）、`message_end`、`tool_execution_start`、`tool_execution_update`、`tool_execution_end`
-- 命令响应：`{"type":"response","id":…,"status":"ok"|"error","result"|"error":…}`
+- 命令响应：`{"type":"response","id":<请求 id>,"status":"ok"|"error","result":<结果>|"error":<错误>}`
 
 客户端可发送的命令（`RemoteCommand`）：`prompt`、`abort`、`get_state`、`set_model`、`set_thinking_level`、`set_active_tools`、`ping`、`stop`。
 
@@ -120,7 +120,7 @@ rpi --mode rpc --rpc-message-updates=snapshot       # 迁移期临时回退
 | `/abort` | 中断当前运行 |
 | `/state` | 刷新 `get_state`（模型、思考等级、工具） |
 | `/model <id>` | 切换模型 |
-| `/thinking <level>` | 设置思考等级（`off`…`max`） |
+| `/thinking <level>` | 设置思考等级（`off`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max` 或模型声明的原生档位） |
 | `/tools` | 显示当前启用的工具 |
 | `/help` | 命令帮助 |
 | `/exit`、`/quit`、`/q` | 退出 |
@@ -135,7 +135,7 @@ rpi --mode rpc --rpc-message-updates=snapshot       # 迁移期临时回退
 - `start_session` 使用**服务端进程的默认参数**（Provider、模型、工具来自服务端启动配置）；客户端可在会话内用 `/model`、`/thinking`、`/tools` 调整。
 - 客户端不做本地会话持久化；会话文件保存在服务端。
 - TUI 需要真实终端（alt-screen）；非 TTY 环境下 `--connect` 会在认证或握手阶段返回错误。
-- 远程模式只提供终端协议。程序化会话管理和事件订阅也可以使用 `rpi-server` 扩展或 HTTP API，见[扩展目录](/extensions/catalog#rpi-server)。
+- 远程模式只提供终端协议。程序化会话管理和事件订阅也可以使用 `rpi-server` 扩展或 HTTP API，见[rpi-server 详解](/extensions/packages/rpi-server)。
 
 ## 测试与排查
 

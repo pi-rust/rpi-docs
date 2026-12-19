@@ -46,16 +46,65 @@ scripts/pack.py                    # 组装 TAR 与 SHA-256
 
 | `kind` | `source` 约定 |
 | --- | --- |
-| `package` | `{"type":"bundled","path":"resources/…"}`，包含原生 `prompts/`、`skills/`、`themes/` |
-| `skill` | `{"type":"bundled","path":"resources/…"}`，根目录含 `SKILL.md`，YAML `name` 与资源名一致，`description` 非空 |
+| `package` | `{"type":"bundled","path":"resources/review-kit"}`，目录内包含原生 `prompts/`、`skills/`、`themes/` 等 Package 内容 |
+| `skill` | `{"type":"bundled","path":"resources/review-checklist"}`，目录根包含 `SKILL.md`，YAML `name` 与资源名一致，`description` 非空 |
 | `extension` | `{"type":"prebuilt","targets":{"macos-aarch64":"resources/native/macos-aarch64/libexample.dylib"}}`，每个平台架构指定独立构件路径 |
 | 任意种类 | `{"type":"global","sha256":"<64 位十六进制>"}`，复用本机已安装的精确资源；摘要来自 `rpi package list --scope global` 等命令 |
 
 ### 界面贡献
 
 - `promptTemplate`：`command`（不含 `/`）、`label`、`text`，在斜杠菜单中把模板填入草稿。
-- `settingsPanel`：`title` 与 1–8 个 `{ "label": "…", "text": "…" }` 只读字段。
+- `settingsPanel`：`title` 与 `fields` 数组（1–8 个只读字段，每项为 `{ "label": "字段名", "text": "说明内容" }`），在插件卡片中显示使用说明。例如 `{"title":"使用示例","fields":[{"label":"入口","text":"在项目树中打开插件面板。"}]}`。
 - `ui`：v2 可通过 `sidebar.entries` 在左侧项目导航添加入口；支持 `sidebar.rail.actions` 的宿主还能显示左栏图标（如 `icon: "clock"`），通过 `openPanel` 打开同插件的 `inspector.tabs` 页签。
+
+### 清单示例
+
+以下示例基于官方 `review-workbench` 插件（节选字段）：
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "review-workbench",
+  "version": "0.1.2",
+  "name": "评审工作台",
+  "engines": { "work": ">=0.1.38, <0.2.0" },
+  "resources": [
+    {
+      "kind": "package",
+      "name": "review-workbench-kit",
+      "version": "0.1.0",
+      "source": { "type": "bundled", "path": "resources/review-kit" }
+    },
+    {
+      "kind": "skill",
+      "name": "review-workbench-checklist",
+      "version": "0.1.0",
+      "source": { "type": "bundled", "path": "resources/review-checklist" }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "review-plan",
+      "type": "promptTemplate",
+      "command": "review-plan",
+      "label": "拟定评审计划",
+      "text": "请根据当前改动列出评审计划，包含预期行为、边界条件和回归测试。"
+    },
+    {
+      "id": "usage",
+      "type": "settingsPanel",
+      "title": "使用评审工作台",
+      "fields": [
+        { "label": "桌面模板", "text": "在输入框选择 /review-plan 把评审计划填入草稿。" }
+      ]
+    }
+  ]
+}
+```
+
+- `schemaVersion` 1 与 2 的主要差异是 v2 支持桌面挂载点（如 `sidebar.entries`、`sidebar.rail.actions`）与原生资源依赖；两者都可以携带 `resources` 与 `contributions`。
+- 清单至少声明一项资源、界面贡献或 v2 原生资源依赖。
+- `screenshotCapture`（本地截图配方）与 `nameEn` / `descriptionZh` / `descriptionEn`（官网上架文案）在打包时会从 TAR 的安装清单中移除。
 
 ### 交互面板
 

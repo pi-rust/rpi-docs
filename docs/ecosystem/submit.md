@@ -182,7 +182,7 @@ rpi skills install NAME
 ```
 
 - `plugins` 条目的 `id`、`version` 必须与 tag 内 `plugin.json` 一致；`size` 与 `sha256` 对应最终 TAR。
-- 仓库发行 tag 是 `v…`，索引条目使用插件自己的版本。
+- 仓库发行 tag 是 `v<MAJOR>.<MINOR>.<PATCH>`（例如 `v1.2.3`），索引条目使用插件自己的 `<id>` 与 `<version>`。
 - 同时给仓库添加 `rpi-plugins` topic。
 
 ### 3. 验证

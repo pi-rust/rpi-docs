@@ -220,7 +220,7 @@ WorkrPi 用户也可以在「设置 → 模型 → 添加供应商」中使用�
 | `/voice status` | 自动朗读状态、当前声音、录音/播放、STT 状态 |
 | `/voice set <name>` | 设置当前会话的 TTS 声音 |
 | `/voice model [download]` | 查看或预下载离线 STT 模型 |
-| `/pet ...` | 可选宠物面板与连续语音模式（`/pet auto`、`/pet quiet`、`/pet off`、`/pet cat` 等） |
+| `/pet [auto|quiet|off|focus|work|cat|bunny|name <名字>|status|help]` | 可选宠物面板与连续语音模式 |
 
 ### 环境变量
 
@@ -268,8 +268,8 @@ WorkrPi 用户也可以在「设置 → 模型 → 添加供应商」中使用�
 
 ```sh
 rpi install rpi-langfuse
-export LANGFUSE_PUBLIC_KEY=...
-export LANGFUSE_SECRET_KEY=...
+export LANGFUSE_PUBLIC_KEY='<public-key>'
+export LANGFUSE_SECRET_KEY='<secret-key>'
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # 可选
 ```
 

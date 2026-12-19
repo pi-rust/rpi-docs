@@ -38,7 +38,7 @@
 /goal turns 20
 /goal time 2h
 /goal tokens 100k
-/goal start <目标> --notes "..." --tokens 100k
+/goal start <目标> --notes "补充说明文本" --tokens 100k
 ```
 
 - 目标保存在会话分支的 `goal-state` 条目，切换分支不会泄漏到其他会话。
@@ -202,7 +202,7 @@ rpi --permission-gate --bypass # 仅本次跳过
 创建、修订、检查和运行可复用的项目工作流。每个工作流按顺序调用普通 rpi 工具。
 
 ```json
-{"action":"create","id":"follow-up","template":{...}}
+{"action":"create","id":"follow-up","template":{"schemaVersion":1,"id":"todo/follow-up","version":1,"definition":{"description":"Add an item to Todo and mark it in progress.","steps":[{"id":"list","tool":"todo","arguments":{"action":"list"}},{"id":"add","tool":"todo","arguments":{"action":"add","text":{"$input":"/text"}}},{"id":"mark","tool":"todo","arguments":{"action":"update","id":{"$step":{"id":"list","pointer":"/nextId"}},"status":"in_progress"}}]}}}
 {"action":"check","id":"follow-up","input":{"text":"Review the release notes"}}
 {"action":"run","id":"follow-up","revision":1,"input":{"text":"Review the release notes"}}
 {"action":"status","id":"follow-up"}
