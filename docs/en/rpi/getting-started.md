@@ -1,0 +1,188 @@
+# Installation and First Run
+
+## Install rpi
+
+### Prebuilt Binary (macOS / Linux)
+
+No Rust toolchain required:
+
+```bash
+(
+  script=$(mktemp) || exit 1
+  trap 'rm -f "$script"' EXIT
+  curl -fsSL --proto '=https' --proto-redir '=https' \
+    --retry 2 --retry-max-time 30 --connect-timeout 10 --max-time 30 \
+    https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh -o "$script" || exit 1
+  sh "$script"
+)
+```
+
+The install script verifies the published SHA-256 and installs to `/usr/local/bin` or `~/.local/bin`.
+
+- Preview installation: `sh install.sh --dry-run`
+- Specify a version: `sh install.sh --version VERSION`
+- Use a trusted mirror: `sh install.sh --cdn https://mirror.example`
+
+### Windows (x64)
+
+Run in PowerShell 5.1 or later:
+
+```powershell
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.ps1).Content))
+```
+
+The script verifies the SHA-256 and installs to `%LOCALAPPDATA%\Programs\rpi`, prompting you to add the directory to `PATH`. `-DryRun` previews the installation, while `-Version` and `-Dir` specify the version and directory.
+
+### npm
+
+Requires Node.js 20+, no Rust:
+
+```bash
+npm install -g --foreground-scripts @bigfishnpm/rpi
+rpi --version
+```
+
+The npm installer downloads the GitHub Release binary for your platform and verifies the SHA-256 of both the archive and the executable. Supports macOS x64/ARM64, Windows x64, Linux x64 (glibc/musl), and ARM64 glibc.
+
+### Cargo
+
+Requires Rust 1.88+:
+
+```bash
+cargo install rpi-cli
+rpi --version
+```
+
+### Package Managers
+
+```bash
+# Homebrew (Apple silicon macOS, Linux)
+brew tap bigfish1913/tap && brew install rpi
+
+# Scoop (Windows)
+scoop bucket add bigfish1913 https://github.com/bigfish1913/scoop-bucket
+scoop install rpi
+```
+
+## First Run
+
+Run in a project directory:
+
+```sh
+rpi
+```
+
+By default this opens the terminal interface (TUI). The host does not install extensions automatically; it is recommended to install the official `rpi-tui` extension once:
+
+```sh
+rpi install rpi-tui
+rpi
+```
+
+If no extension is installed, rpi still uses the built-in TUI, but the built-in interface is no longer updated and will be removed in a future version. You can also use `rpi --native-tui` to select the built-in interface for a single run.
+
+### Other Ways to Run
+
+```sh
+# Line-by-line chat without depending on the TUI extension
+rpi --console
+
+# Single question, then exit
+rpi -p "Summarize this project's README"
+
+# Machine-readable JSON event stream
+rpi --mode json -p "List the project's risks"
+
+# One-off run that does not save a session
+rpi --mini -p "Explain this error"
+
+# Put file contents into the first message
+rpi @README.md "Suggest improvements for this project"
+```
+
+In the console, enter `/help` for local help, `/abort` to cancel the current request, and `/exit` or `/quit` to quit.
+
+## Configure a Model
+
+### Use Environment Variables or Login
+
+```sh
+# Anthropic
+export ANTHROPIC_API_KEY='your-anthropic-api-key'
+
+# Or an OpenAI-compatible provider
+export OPENAI_API_KEY='your-openai-api-key'
+
+rpi -p "hello"
+```
+
+You can also use the login command and check credentials (without making network requests):
+
+```sh
+rpi auth login
+rpi auth check
+rpi auth check --provider gateway --json
+rpi auth logout
+```
+
+### Custom OpenAI-Compatible Gateway
+
+Create or edit `~/.rpi/agent/models.json` (`%USERPROFILE%\.rpi\agent\models.json` on Windows):
+
+```json
+{
+  "providers": {
+    "gateway": {
+      "api": "openai-completions",
+      "baseUrl": "https://api.example.com/v1",
+      "apiKey": "$RPI_GATEWAY_API_KEY",
+      "models": [
+        { "id": "your-model-id", "name": "My Gateway Model" }
+      ]
+    }
+  }
+}
+```
+
+Then set it in the terminal where you launch rpi:
+
+```sh
+export RPI_GATEWAY_API_KEY='your-api-key'
+rpi auth check --provider gateway
+rpi --model gateway/your-model-id
+```
+
+The model ID must match both the JSON file and the launch command. To use a custom configuration directory, set the absolute path `RPI_CODING_AGENT_DIR`.
+
+### View Available Models
+
+```sh
+rpi --list-models
+rpi --list-models claude
+```
+
+When `--model` is not passed, rpi prefers already authenticated models.
+
+## Session Basics
+
+Sessions are saved to the current project's `<cwd>/.rpi/sessions` as JSONL records:
+
+```sh
+rpi --continue                    # Continue the most recent session (-c)
+rpi --resume                      # Choose a past session (-r)
+rpi --session <id|path>           # Resume a specific session
+rpi --fork <id|path>              # Create a new session from history
+rpi --name "Fix login"            # Set the session display name
+rpi --session-dir ./sessions      # Specify the session directory
+rpi --no-session                  # Use a temporary session
+```
+
+If rpi crashes mid-run, it recovers from the last committed frame instead of replaying the whole turn. `--mini` uses an in-memory session and disables durable execution; the session disappears when the process exits and cannot be imported, exported, forked, or resumed.
+
+## Next Steps
+
+- [Terminal Usage Guide](./guide.md): slash commands, keyboard shortcuts, tools, themes, history, and skills
+- [Configuration & Models](./configuration.md): full model configuration, `settings.json`, compaction, and timeouts
+- [Resource Management](./resources.md): installing extensions, Packages, and skills
+- [Remote Mode](./remote.md): headless server + remote TUI
+- [SDK Integration](./sdk.md): embedding the Agent in your Rust project

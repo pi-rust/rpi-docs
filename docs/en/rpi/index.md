@@ -1,0 +1,149 @@
+# rpi
+
+**rpi** is a coding-agent runtime written in Rust and an out-of-the-box terminal coding Agent. It splits model-provider adaptation, an Agent loop that can be interrupted and resumed, tool execution, session persistence, context compaction, the terminal UI, and a stable plugin ABI into independently replaceable Rust layers—usable directly as a CLI, embeddable in your own application, or extensible with a `cdylib`.
+
+[GitHub Repository](https://github.com/bigfish1913/pi-rust) · [Official Site](https://rpi.bigfisharc.cn/) · [Extension Catalog](/en/extensions/catalog) · [Agent Packages](/en/packages/)
+
+## Why rpi
+
+| Feature | Description |
+| --- | --- |
+| **Rust native, single binary** | Download a standalone binary and run it with no Node/runtime dependency; low startup and tool-loop overhead. |
+| **Resumable sessions** | Sessions are persisted as JSONL and recover from the last committed frame after a crash mid-run instead of replaying the whole turn. |
+| **Complete Agent loop** | Streaming model responses, tool execution lifecycle, cancellation and settlement, retries, context compaction, token budgets, and error handling. |
+| **Stable plugin ABI** | `rpi-plugin-sdk` exposes tools, events, Providers, resource discovery, commands, completion, and UI components; 35 official extensions are already published. |
+| **Multiple providers and protocols** | Anthropic, OpenAI-compatible, DeepSeek, OpenRouter, GitHub Copilot, OpenAI Codex, llama.cpp, and more; supports MCP, ACP, remote RPC, HTTP/SSE, and A2A. |
+| **Embeddable SDK** | `rpi-agent`, `rpi-ai`, `rpi-tools`, and `rpi-harness` can be depended on individually; the built-in faux provider enables deterministic offline testing. |
+| **Open ecosystem** | Extension catalog, Agent Packages, skills library, WorkrPi desktop/mobile, desktop plugins, and the official submission workflow. |
+
+## Three Ways to Use It
+
+| Goal | Dependencies | Entry point |
+| --- | --- | --- |
+| Use the terminal Agent directly | None (install `rpi-cli`) | `rpi` |
+| Embed an Agent in your own process | `rpi-agent` + `rpi-ai` + `rpi-tools` | `AgentBuilder` + event subscription |
+| Write extensions reused across sessions | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
+
+All three share the same implementation: debug tools in an embedded Agent first, then package the same code as a `cdylib` for the global `rpi` to load.
+
+## Core Features
+
+### Terminal Interaction
+
+- **Recommended frontend `rpi-tui`**: editor, completion, session selection and resume, forking, message queue, draft recovery, conversation search, external editor, and extension UI.
+- **Rich modes**: `rpi` (default TUI), `rpi --console` (line-by-line chat), `rpi -p` (one-shot), `rpi --mode json` (event stream), `rpi --mode rpc` (program-driven), `rpi --mini` (don't save sessions).
+- **Startup resource list**: `/context` shows the system prompt, project instructions, skills, and resources actually loaded; `/reload` reloads them; `/hotkeys` shows keyboard shortcuts.
+- **Math formulas and history**: LaTeX renders as readable Unicode text; `/history older|newer|latest` pages through history; `/changelog` shows the changelog.
+- See [Terminal Usage Guide](/en/rpi/guide) for details.
+
+### Models and Providers
+
+- Configuration files: `~/.rpi/agent/models.json` (Providers and models), `auth.json` (login credentials), `settings.json` (global settings); project `.rpi/` can override them.
+- Credential precedence: `--api-key` → `auth.json` → `models.json` → environment variables.
+- Supports Anthropic, OpenAI-compatible, OpenAI Responses, custom gateways, and local services; the `rpi-provider` extension adds DeepSeek, OpenRouter, OpenCode Go, GitHub Copilot, Antigravity, OpenAI Codex, and more.
+- Model entries support context window, max output, reasoning capability, input types, `cost` pricing and tiered pricing, and `compat` compatibility options (`thinkingFormat`, `requiresReasoningContent`, etc.).
+- See [Configuration & Models](/en/rpi/configuration) for details.
+
+### Sessions and Context
+
+- Sessions are saved to `<cwd>/.rpi/sessions` (JSONL) by default, supporting `--continue`, `--resume`, `--session`, `--fork`, `--name`, `--session-dir`, and `--export`.
+- Crash recovery: resumes from the last committed frame.
+- Context compaction: the `compaction` section of `settings.json` configures reserve, retain-tail budget, and per-model overrides, with automatic or manual compaction; raw history remains in the session tree.
+- Prompt and context files: `SYSTEM.md`, `APPEND_SYSTEM.md`, `AGENTS.md`, `CLAUDE.md`; project files take precedence over global ones.
+- See [Configuration & Models](/en/rpi/configuration#context-compaction) for details.
+
+### Built-in Tools and Permissions
+
+- Built-in tools: `read`, `bash`, `edit`, `write`, `docs`; Windows also includes `powershell` by default.
+- `defaultTools` in global/project `settings.json` sets the default tool set; the `--tools`, `--exclude-tools`, `--no-tools`, and `--no-builtin-tools` flags can override it.
+- Extensions can add confirmation gates (`rpi-permission-gate`), persistent policies (`rpi-permissions`), background tasks, interactive questions, and more.
+- See [Terminal Usage Guide](/en/rpi/guide#built-in-tools) and [Extension Catalog](/en/extensions/catalog) for details.
+
+### Resource Management
+
+- Resource types: extensions, Agent Packages, skills, prompt templates, and themes.
+- Locations: project `.rpi/` and global `~/.rpi/agent/`; project resources win on name conflicts.
+- Installation: `rpi install` (prebuilt/packages/skills), `rpi import` (local skill directories, compiled extensions, unpacked packages), `rpi skills install`, `rpi extension update`; scope via `--scope project|global` (default global).
+- Snapshots and transactions: `rpi package list|inspect|update|reinstall|remove|recover`, with resource leases and rollback logs.
+- Exact resource mode: `--resource-config FILE`, `main_package`, instruction allowlist, and exact tool sets.
+- See [Resource Management](/en/rpi/resources) for details.
+
+### Extension Ecosystem
+
+The official catalog provides 35 installable extensions (statistics snapshot as of 2026-12-20: 12,857 total downloads on crates.io), grouped into:
+
+- **Terminal, UI, and service entry points**: `rpi-tui`, `rpi-run-stats`, `rpi-web`, `rpi-server`, `rpi-http`, `rpi-acp`, `rpi-ui-adapter`
+- **Tasks, planning, and collaboration**: `rpi-plan-mode`, `rpi-goal`, `rpi-todo`, `rpi-optchat`, `rpi-btw`, `rpi-ask-user`, `rpi-permissions`, `rpi-permission-gate`, `rpi-subagents`, `rpi-orchestrator`, `rpi-workflow`, `rpi-background-tasks`
+- **Code, search, and web**: `rpi-codemode`, `rpi-codegraph`, `rpi-lens`, `rpi-edit-diagnostics`, `rpi-websearch`, `rpi-webfetch`
+- **Models, messaging, and platform integrations**: `rpi-mcp-adapter`, `rpi-mcp-server`, `rpi-im-message`, `rpi-provider`, `rpi-voice`, `rpi-office`, `rpi-langfuse`, `rpi-node`, `rpi-mess`, `rpi-a2a`
+
+Each extension has its own detail page (features, tools/parameters, installation and configuration, examples, limitations and security, source, download counts); see [Extension Catalog](/en/extensions/catalog). Start writing new extensions from the [Extension Authoring Guide](/en/extensions/authoring).
+
+### Remote, Protocols, and Integrations
+
+| Capability | Entry point | Docs |
+| --- | --- | --- |
+| Remote TUI server | `rpi --server` / `rpi --connect` | [Remote Mode](/en/rpi/remote) |
+| TCP/WS/WSS RPC service | Extension `rpi-server`, `--server` | [rpi-server](/en/extensions/packages/rpi-server) |
+| HTTP/SSE API | Extension `rpi-http`, `rpi --http`, `rpi-http-service` | [rpi-http](/en/extensions/packages/rpi-http) |
+| Browser workspace | Extension `rpi-web`, `rpi --webserver` | [rpi-web](/en/extensions/packages/rpi-web) |
+| ACP client | Extension `rpi-acp`, `rpi --acp` | [rpi-acp](/en/extensions/packages/rpi-acp) |
+| MCP client / server | `rpi-mcp-adapter` / `rpi-mcp-server` | [MCP Integration](/en/extensions/guides/integrations) |
+| A2A task service | Extension `rpi-a2a` | [rpi-a2a](/en/extensions/packages/rpi-a2a) |
+
+### SDK
+
+| Crate | Role |
+| --- | --- |
+| `rpi-ai` | Provider abstraction, model definitions, and message types |
+| `rpi-agent` | Agent loop, events, tool calls, and run control |
+| `rpi-tools` | Built-in tools and `ExecutionEnv` isolation |
+| `rpi-harness` | Sessions, compaction, skills, and context files |
+| `rpi-plugin-sdk` | Stable plugin ABI |
+| `rpi-extensions` | Dynamic extension loading |
+| `rpi-tui` / `rpi-cli` | Terminal UI and CLI entry point |
+| `rpi-telemetry` | Tracing and diagnostics support |
+
+For a minimal example, offline testing with the faux provider, and tool and Provider traits, see [SDK Integration](/en/rpi/sdk).
+
+## Installation Overview
+
+```sh
+# Prebuilt script (macOS / Linux)
+curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
+
+# Cargo (Rust 1.88+)
+cargo install rpi-cli
+
+# npm (Node.js 20+)
+npm install -g --foreground-scripts @bigfishnpm/rpi
+
+# See the installation docs for Homebrew (Apple silicon macOS / Linux) and Scoop (Windows)
+```
+
+For the Windows PowerShell install script, versions, custom Providers, and common questions, see [Installation & First Run](/en/rpi/getting-started).
+
+## Documentation Map
+
+| Topic | Page |
+| --- | --- |
+| Installation and first run | [getting-started](/en/rpi/getting-started) |
+| Terminal usage (commands, modes, slash commands, tools, themes, history) | [guide](/en/rpi/guide) |
+| Models, credentials, settings.json, compaction, timeouts, diagnostics | [configuration](/en/rpi/configuration) |
+| Resource installation, updates, local import, snapshots, and exact resources | [resources](/en/rpi/resources) |
+| Remote mode (server, client, JSONL protocol) | [remote](/en/rpi/remote) |
+| SDK integration and crate map | [sdk](/en/rpi/sdk) |
+| Troubleshooting and diagnostic switches | [troubleshooting](/en/rpi/troubleshooting) |
+| Extension details, authoring, and publishing | [Extensions](/en/extensions/) · [Authoring](/en/extensions/authoring) · [Publishing](/en/extensions/publishing) |
+| Official Agent Packages | [Packages](/en/packages/) |
+| Official skills library | [Skills](/en/skills/) |
+| WorkrPi desktop and mobile | [WorkrPi](/en/workrpi/) |
+
+## Related Projects
+
+- [WorkrPi](/en/workrpi/): Desktop workbench, mobile clients, and node service that use rpi as the default execution host.
+- [Extension Catalog](/en/extensions/catalog): Detailed docs and download counts for 35 installable extensions.
+- [Agent Packages](/en/packages/): `rpi-help`, `rpi-devflow`, `blogs`, and the blog-writing assistant.
+- [Skills](/en/skills/): 54 official skills across 4 domains.
+- [Desktop Plugins](/en/plugins/): 20 WorkrPi plugins.
+- [Ecosystem & Submission](/en/ecosystem/): Official site and extension marketplace, submission review workflow, and docs site maintenance.

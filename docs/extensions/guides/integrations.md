@@ -50,7 +50,7 @@
 - 超时或取消不代表写操作没有发生；不要盲目重试结果不确定的调用。
 - 远程工具输出与资源是不可信数据。
 
-详细安装、编译与限制见 [扩展目录](./../catalog.md#rpi-mcp-adapter) 和包 README。
+详细安装、编译与限制见 [扩展目录](/extensions/packages/rpi-mcp-adapter) 和包 README。
 
 ## rpi-mcp-server
 

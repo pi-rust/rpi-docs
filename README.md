@@ -1,6 +1,6 @@
 # rpi 文档站
 
-文档用 Markdown 编写。VitePress 为各项目生成静态 HTML，并根据 URL 切换顶部项目导航和侧边栏。
+文档用 Markdown 编写，提供简体中文（`docs/`）与 English（`docs/en/`）两个版本。VitePress 为各项目生成静态 HTML，并根据 URL 与语言切换顶部导航和侧边栏。
 
 ## 本地开发
 
@@ -32,9 +32,9 @@ npm run docs:preview
 | 桌面插件 | `docs/plugins/` | 20 个 WorkrPi 插件目录、安装与编写发布 |
 | 生态与收录 | `docs/ecosystem/` | 生态地图、如何收录、rpi-portal、文档站维护、术语与标记说明 |
 
-新增文档后，在 `docs/.vitepress/config.mjs` 的对应 `sidebar` 中添加入口。
+新增或修改文档时请同步更新 `docs/en/` 下的英文版本；在 `docs/.vitepress/config.mjs` 的 `makeSidebar` 中为两种语言添加入口（英文路径使用 `/en` 前缀）。英文页面的内部链接使用 `/en/...`，并保持锚点与英文标题匹配。
 
-新增项目时，先建立 `docs/<项目名>/index.md`，再在同一配置文件中添加 `nav` 入口及按 `/<项目名>/` 匹配的 `sidebar`。
+新增项目时，先建立 `docs/<项目名>/index.md` 与 `docs/en/<项目名>/index.md`，再在同一配置文件的 `makeNav` / `makeSidebar` 中添加两种语言的入口。
 
 构建会检查 Markdown 中的死链，提交前请运行 `npm run docs:build`。
 

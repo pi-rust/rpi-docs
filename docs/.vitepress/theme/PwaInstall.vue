@@ -1,5 +1,24 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useData } from 'vitepress'
+
+const { lang } = useData()
+const en = computed(() => String(lang.value || '').toLowerCase().startsWith('en'))
+const labels = computed(() => en.value
+  ? {
+      openTip: 'Open the browser menu and choose Add to Home Screen',
+      installTip: 'Install rpi Docs',
+      addHome: 'Add to Home Screen',
+      installApp: 'Install Docs App',
+      iosTip: 'Tap the browser Share button, then choose "Add to Home Screen".',
+    }
+  : {
+      openTip: '在浏览器菜单中选择添加到主屏幕',
+      installTip: '安装 rpi 文档',
+      addHome: '添加到主屏幕',
+      installApp: '安装文档 App',
+      iosTip: '请点击浏览器的分享按钮，再选择“添加到主屏幕”。',
+    })
 
 const deferredPrompt = ref(null)
 const isInstalled = ref(false)
@@ -46,13 +65,13 @@ onUnmounted(() => {
     v-if="!isInstalled && (deferredPrompt || isIos)"
     class="pwa-install"
     type="button"
-    :title="isIos ? '在浏览器菜单中选择添加到主屏幕' : '安装 rpi 文档'"
+    :title="isIos ? labels.openTip : labels.installTip"
     @click="installApp"
   >
     <span aria-hidden="true">↥</span>
-    <span>{{ isIos ? '添加到主屏幕' : '安装文档 App' }}</span>
+    <span>{{ isIos ? labels.addHome : labels.installApp }}</span>
   </button>
   <p v-if="showIosTip" class="pwa-install-tip">
-    请点击浏览器的分享按钮，再选择“添加到主屏幕”。
+    {{ labels.iosTip }}
   </p>
 </template>

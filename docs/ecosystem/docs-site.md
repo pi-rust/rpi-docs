@@ -1,6 +1,6 @@
 # 文档站维护（rpi-docs）
 
-本资料站使用 VitePress 编写，部署在 NAS RustFS，通过 `rpi-docs.bigfisharc.cn` 访问。文档以中文为主，命令和代码保持原文。
+本资料站使用 VitePress 编写，部署在 NAS RustFS，通过 `rpi-docs.bigfisharc.cn` 访问。站点提供**简体中文**（根路径 `/`）和 **English**（`/en/`）两个版本，顶部导航右侧可随时切换语言；命令和代码保持原文。
 
 ## 本地开发
 
@@ -13,17 +13,19 @@ npm run docs:build    # 构建静态产物到 docs/.vitepress/dist/
 npm run docs:preview  # 本地预览构建产物
 ```
 
-- Markdown 位于 `docs/`。
-- 顶部导航与侧边栏在 `docs/.vitepress/config.mjs` 中配置。
-- 主题、PWA 清单、Service Worker 和广告位组件位于 `docs/.vitepress/theme/`、`docs/public/`。
+- 中文 Markdown 位于 `docs/`（不含 `docs/en/`），英文 Markdown 位于 `docs/en/`，两者文件名、目录结构与页面标题层级一一对应。
+- 顶部导航与侧边栏在 `docs/.vitepress/config.mjs` 中通过 `makeNav` / `makeSidebar` 为两种语言分别生成；`locales` 配置根语言（`zh-CN`）与 `/en/`（`en-US`）。
+- 主题、PWA 清单、Service Worker 和广告位组件位于 `docs/.vitepress/theme/`、`docs/public/`；PWA 安装按钮与广告位文案按当前语言显示。
 - 站点支持手机/平板/宽屏阅读；安装到主屏幕后通过 Service Worker 缓存。
 
 ## 添加或调整页面
 
-1. 在对应分区目录创建 Markdown 文件，例如 `docs/rpi/guide.md`。
-2. 在 `docs/.vitepress/config.mjs` 的 `sidebar` 对应前缀下添加入口。
-3. 新增顶级分区时，建立 `docs/<项目>/index.md`，并在 `nav` 添加入口和按 `/<项目>/` 匹配的 `sidebar`。
-4. 运行 `npm run docs:build` 校验死链与构建。
+1. 同时创建中文与英文 Markdown，例如 `docs/rpi/guide.md` 与 `docs/en/rpi/guide.md`。
+2. 在 `docs/.vitepress/config.mjs` 的 `makeSidebar` 中为两种语言分别添加条目（英文路径加 `/en` 前缀）。
+3. 新增顶级分区时，建立 `docs/<项目>/index.md` 与 `docs/en/<项目>/index.md`，并在 `makeNav` 与 `makeSidebar` 中添加对应入口。
+4. 内部链接：中文页面使用站内绝对路径（如 `/extensions/catalog`），英文页面使用 `/en/...`（如 `/en/extensions/catalog`）；同目录相对 `.md` 链接在各自语言目录内解析。
+5. 英文页面的锚点需与英文标题一致；需要稳定锚点时使用 `{#english-slug}`。
+6. 运行 `npm run docs:build` 校验死链与构建。
 
 ## 自动发布
 
@@ -63,4 +65,6 @@ NAS 侧配置保存在 `deploy/`：
 - 一个主题一页，开头说明能做什么，再给步骤、示例和注意事项。
 - 命令保持可直接复制执行；路径、标识符和字段名使用代码格式。
 - 安装与操作以各个仓库的最新 README 和源码为准；当在线文档与已安装版本不一致时，以对应版本的 Git tag 与仓库内文档为准。
-- 跨项目链接使用站内绝对路径（如 `/extensions/catalog`），外部链接指向官方仓库或提交页。
+- 跨项目链接使用站内绝对路径（中文 `/extensions/catalog`，英文 `/en/extensions/catalog`），外部链接指向官方仓库或提交页。
+- 不要在正文或代码块中直接写原始双花括号模板写法，否则会被 Vue 当作插值吞掉；文档中的占位符请写成 `<code v-pre>&#123;&#123;示例&#125;&#125;</code>` 或在代码块中改用文字说明。
+- 修改中文页面时请同步更新对应的 `docs/en/` 页面，保持中英文内容与链接一致。

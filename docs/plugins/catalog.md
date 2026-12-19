@@ -95,7 +95,7 @@
 仅支持公开、无需认证的 HTTPS GET 请求，校验状态码与 JSON 字段。
 
 - 权限：`desktop.files.read`、`desktop.network.get`、`desktop.insertDraft`。
-- URL 路径/查询参数可用 `{{变量}}`，最多 16 个变量，值只在当前面板保留；禁止在 URL 中放密钥。
+- URL 路径/查询参数可用 <code v-pre>{{变量}}</code>，最多 16 个变量，值只在当前面板保留；禁止在 URL 中放密钥。
 - 最多 12 条不同 JSON Pointer 断言；预期值按 JSON 比较（数字 `42` 与字符串 `"42"` 不同）。
 - 每次请求需本机原生确认；可保存项目检查配置（`checks/*.json`）复用模板与预期值。
 - 未覆盖鉴权、POST、本机接口；超时或拒绝不会自动重试。

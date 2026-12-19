@@ -1,7 +1,7 @@
 {
-  "name": "rpi 文档",
-  "short_name": "rpi 文档",
-  "description": "WorkrPi 和 rpi CLI 使用文档",
+  "name": "rpi Docs · rpi 文档",
+  "short_name": "rpi Docs",
+  "description": "English and Chinese documentation for rpi, WorkrPi, extensions, Agent Packages, skills and desktop plugins",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",

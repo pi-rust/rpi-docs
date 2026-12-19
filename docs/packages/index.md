@@ -118,7 +118,7 @@ packages/<name>/
 ├── instructions/               # 常驻指令
 ├── skills/                     # 默认技能（skills/<skill>/SKILL.md）
 ├── optional-skills/            # 按需技能
-├── commands/                   # 提示词命令模板（{{参数}} 占位符）
+├── commands/                   # 提示词命令模板（参数占位符，见 commands/ 说明）
 ├── extensions.lock.json        # 可选：精确锁定并按平台分发原生扩展
 └── extensions/                 # 构建时按平台装入扩展库
 ```

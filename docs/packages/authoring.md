@@ -54,7 +54,7 @@ packages/<name>/
 | `agent.tools` | 该 Agent 使用/允许的工具名列表 |
 | `commands` | 提示词命令映射；键是命令名，值包含 `description`、`kind: "prompt"`、`template` 路径和 `args` 参数定义 |
 
-命令模板是 Markdown 文本，使用 `{{参数名}}` 占位符，例如 `commands/om.md` 中的 `{{task}}`。
+命令模板是 Markdown 文本，使用 <code v-pre>{{参数名}}</code> 占位符，例如 `commands/om.md` 中的 <code v-pre>{{task}}</code>。
 
 ## 目录收录文件 `rpi-package.catalog.json`
 
