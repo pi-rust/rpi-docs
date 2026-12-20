@@ -10,8 +10,6 @@ The rpi ecosystem consists of a set of projects with clear responsibilities: the
 | `rpi-skills` | Official skills library (4 domains, 54 skills) and per-domain ZIP releases | [Skills](/en/skills/) |
 | `rpi-work` | WorkrPi desktop and mobile clients, node service, and `rpi-work` CLI | [WorkrPi](/en/workrpi/) |
 | `rpi-plugins` | 20 WorkrPi desktop plugins, build and release pipeline | [Desktop Plugins](/en/plugins/) |
-| `rpi-portal` | Official website and extension marketplace: static site, marketplace API, review admin, catalog MCP | [Website and Marketplace](./portal.md) |
-| `rpi-agents` | Commercial Agent products (blog writing assistant `blog-writer`) | [Blog Writing Assistant](/en/packages/blog-writer) |
 | `rpi-docs` | This documentation site (VitePress), automatically deployed to NAS RustFS | [Documentation Site Maintenance](./docs-site.md) |
 
 ## Resource Flow Overview

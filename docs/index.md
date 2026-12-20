@@ -181,8 +181,6 @@ rpi 采用分层 crate 架构，依赖方向单一，核心库保持轻盈：
 | `rpi-skills` | 官方技能库（4 个领域、54 个技能）与按领域 ZIP 发布 |
 | `rpi-work` | WorkrPi 桌面、移动端、节点服务与 `rpi-work` CLI |
 | `rpi-plugins` | WorkrPi 桌面插件源码、构建与发布 |
-| `rpi-portal` | 官网与扩展市场、审核后台、目录 MCP |
-| `rpi-agents` | 商业 Agent 产品（博客写作助手） |
 | `rpi-docs` | 本资料站（VitePress），部署到 NAS RustFS |
 
 ## 扩展生态

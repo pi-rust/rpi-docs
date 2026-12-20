@@ -10,8 +10,6 @@ rpi 生态由一组职责清晰的项目组成：运行时与 CLI、扩展、Age
 | `rpi-skills` | 官方技能库（4 个领域、54 个技能）与按领域 ZIP 发布 | [技能](/skills/) |
 | `rpi-work` | WorkrPi 桌面端、移动端、节点服务与 `rpi-work` CLI | [WorkrPi](/workrpi/) |
 | `rpi-plugins` | 20 个 WorkrPi 桌面插件、构建与发布流水线 | [桌面插件](/plugins/) |
-| `rpi-portal` | 官网与扩展市场：静态网站、市场 API、审核后台、目录 MCP | [官网与市场](./portal.md) |
-| `rpi-agents` | 商业 Agent 产品（博客写作助手 `blog-writer`） | [博客写作助手](/packages/blog-writer) |
 | `rpi-docs` | 本资料站（VitePress），自动部署到 NAS RustFS | [文档站维护](./docs-site.md) |
 
 ## 资源流转全景

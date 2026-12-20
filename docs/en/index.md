@@ -181,8 +181,6 @@ On top of these, the ecosystem projects handle:
 | `rpi-skills` | Official skills library (4 domains, 54 skills) with per-domain ZIP releases |
 | `rpi-work` | WorkrPi desktop, mobile, node service, and `rpi-work` CLI |
 | `rpi-plugins` | WorkrPi desktop plugin source, builds, and releases |
-| `rpi-portal` | Official site and extension marketplace, review backend, catalog MCP |
-| `rpi-agents` | Commercial Agent products (blog-writing assistant) |
 | `rpi-docs` | This documentation site (VitePress), deployed to NAS RustFS |
 
 ## Extension Ecosystem
