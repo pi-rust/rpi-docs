@@ -3,7 +3,7 @@ layout: home
 hero:
   name: rpi Docs
   text: Put Agents Truly into Your Workflow
-  tagline: Guides for rpi, extensions, Agent Packages, skills, WorkrPi, desktop plugins, and ecosystem publishing.
+  tagline: "A library-first Rust Agent runtime: core libraries, extensions, skills, prompts, Packages, plugins, and complete Agents."
   actions:
     - theme: brand
       text: Read rpi
@@ -17,7 +17,7 @@ hero:
 features:
   - icon: ⌨️
     title: rpi
-    details: "Rust-native coding Agent: terminal UI, sessions, model configuration, resources, remote mode, SDK, and troubleshooting."
+    details: "Library-first Rust Agent core: terminal UI, sessions, model configuration, resources, remote mode, SDK, and troubleshooting."
     link: /en/rpi/
     linkText: Open rpi Docs
   - icon: 🧩
@@ -52,6 +52,51 @@ features:
     linkText: Learn How to Submit
 ---
 
+## Library-first: What Is the Core?
+
+**The core is not a CLI; it is a set of embeddable Rust libraries.** `rpi-ai`, `rpi-agent`, `rpi-tools`, `rpi-harness`, and `rpi-plugin-sdk` form the Agent kernel. The `rpi` CLI, `rpi-tui`, `rpi-web`, RPC/HTTP services, ACP/MCP adapters, and the WorkrPi desktop/mobile clients are host shells built around that kernel.
+
+| Library-first advantage | What it means |
+| --- | --- |
+| **Embeddable** | Compose an Agent in your own Rust program with `AgentBuilder`—no CLI process and no fixed UI required. |
+| **Write once, run everywhere** | The same extension, skill, or Package is reused in terminals, browsers, WorkrPi, ACP clients, MCP servers, bots, and remote RPC. |
+| **Extend without forking** | A stable plugin ABI plus data-only skills and Packages let you upgrade the core without rewriting extensions; capabilities load on demand. |
+| **Every layer is replaceable** | Model Providers, execution environments, TUI/Web/desktop hosts, session storage, and deployment are chosen independently. |
+| **Offline, deterministic testing** | The built-in faux provider and in-memory execution environment test Agent loops and tool calls without API keys or network access. |
+| **Composable delivery** | Start from the core library and assemble in layers—extensions/skills/prompts → Package → plugin → complete Agent—even without writing code. |
+
+## From Building Blocks to a Complete Agent
+
+```text
+Core libraries (Library-first)
+  rpi-ai · rpi-agent · rpi-tools · rpi-harness · rpi-plugin-sdk
+        │
+        ├─ Extensions (tools / Providers / commands / services)
+        ├─ Skills (SKILL.md + references)
+        └─ Prompts (persistent instructions / command templates)
+                 │  Skills + Extensions + Prompts combined
+                 ▼
+          Agent Package (distributable core)
+                 │  + desktop UI (panels / entries / permissions)
+                 ▼
+          WorkrPi desktop plugin (TAR)
+                 │
+                 ▼
+   Everything combined = Complete Agent (terminal / desktop / mobile / Web / IDE / service)
+```
+
+| Composition | Made of | Artifact and entry point |
+| --- | --- | --- |
+| **Core** | Rust libraries | [SDK integration](/en/rpi/sdk): embed as dependencies, or let the CLI/WorkrPi load them |
+| **Extensions** | Rust `cdylib` that adds tools, Providers, commands, events, or services | `rpi install <name>`, see [Extension Catalog](/en/extensions/catalog) |
+| **Skills** | `SKILL.md` + references/scripts | `rpi skills install`, see [Skill Catalog](/en/skills/catalog) |
+| **Prompts** | Persistent instructions (`SYSTEM.md`/`AGENTS.md`) and prompt commands | Project `.rpi/` or shipped inside a Package, see [Resource Management](/en/rpi/resources) |
+| **Agent Package** | **Skills + Extensions + Prompts (+ persistent instructions)** | ZIP + `rpi-package.json`; `rpi package install` or select the main package in WorkrPi, see [Packages](/en/packages/) |
+| **WorkrPi desktop plugin** | **Package + UI** (panels, entries, command templates, panel permissions) | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install`, see [Desktop Plugins](/en/plugins/) |
+| **Complete Agent** | **Everything combined**: core libraries + model + tools + skills + extensions + prompts + Package + plugin + UI + sessions/collaboration | WorkrPi desktop/mobile, `rpi` CLI, Web, IDE, MCP/A2A services, chat bots |
+
+**In one sentence:** the core libraries are the engine, extensions/skills/prompts are the building blocks, **a Package is the distributable core, a plugin is the desktop productization, and everything combined is a complete Agent**.
+
 ## What Is rpi
 
 **rpi** is a coding-agent runtime written in Rust and an out-of-the-box terminal coding Agent. It splits model-provider adaptation, an Agent loop that can be interrupted and resumed, tool execution, session persistence, context compaction, the terminal UI, and a stable plugin ABI into independently usable Rust layers.
@@ -68,6 +113,7 @@ features:
 
 | Feature | Description |
 | --- | --- |
+| **Library-first** | The core is an embeddable Rust library; the CLI, TUI, Web, and WorkrPi are replaceable hosts, composed from SDK → extensions → complete Agent. |
 | **Rust native** | A single binary with low startup overhead and memory safety; the core runtime is both a CLI and an embeddable library. |
 | **Resumable sessions** | Sessions are persisted as JSONL and recover from the last committed frame after a crash mid-run instead of replaying the whole turn; supports continue, resume, fork, and HTML export. |
 | **Reliable Agent loop** | Tool calls have an explicit lifecycle (execute, poll, cancel, destroy), and runs support settlement, retries, context compaction, and token budgets. |

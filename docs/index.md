@@ -3,7 +3,7 @@ layout: home
 hero:
   name: rpi 文档
   text: 让 Agent 真正进入工作流
-  tagline: rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布指南。
+  tagline: 库优先的 Rust Agent 运行时：核心库、扩展、技能、提示词、Package、插件与完整 Agent。
   actions:
     - theme: brand
       text: 阅读 rpi
@@ -17,7 +17,7 @@ hero:
 features:
   - icon: ⌨️
     title: rpi
-    details: Rust 原生编程 Agent：终端界面、会话、模型配置、资源、远程模式、SDK 与排错。
+    details: 库优先的 Rust Agent 内核：终端界面、会话、模型配置、资源、远程模式、SDK 与排错。
     link: /rpi/
     linkText: 打开 rpi 文档
   - icon: 🧩
@@ -52,6 +52,51 @@ features:
     linkText: 了解如何收录
 ---
 
+## 库优先（Library-first）：核心是什么？
+
+**核心不是 CLI，而是一组可嵌入的 Rust 库。** `rpi-ai`、`rpi-agent`、`rpi-tools`、`rpi-harness` 与 `rpi-plugin-sdk` 构成 Agent 内核；`rpi` CLI、`rpi-tui`、`rpi-web`、RPC/HTTP 服务、ACP/MCP 适配器和 WorkrPi 桌面/移动端都是围绕这套内核的宿主外壳。
+
+| 库优先带来的优势 | 说明 |
+| --- | --- |
+| **可嵌入** | 在自己的 Rust 程序里用 `AgentBuilder` 组装 Agent，无需启动 CLI，也不绑定某个界面。 |
+| **一次编写，多处运行** | 同一个扩展、技能、Package 在终端、浏览器、WorkrPi、ACP 客户端、MCP 服务、机器人和远程 RPC 中复用。 |
+| **扩展不靠 fork** | 稳定插件 ABI 加纯数据的技能/Package，升级核心无需重写扩展，能力可按需装入。 |
+| **每一层都可替换** | 模型 Provider、执行环境、TUI/Web/桌面宿主、会话存储与部署方式均可独立选择。 |
+| **可离线验证** | 内置 faux provider 与内存执行环境，无 API Key、无网络也能确定性测试 Agent 循环与工具调用。 |
+| **组合式交付** | 从核心库出发，按「扩展 / 技能 / 提示词 → Package → 插件 → 完整 Agent」逐层组装，不写代码也能交付产品。 |
+
+## 从积木到完整 Agent
+
+```text
+核心库（Library-first）
+  rpi-ai · rpi-agent · rpi-tools · rpi-harness · rpi-plugin-sdk
+        │
+        ├─ 扩展 Extensions（工具 / Provider / 命令 / 服务）
+        ├─ 技能 Skills（SKILL.md + references）
+        └─ 提示词 Prompts（常驻指令 / 命令模板）
+                 │  技能 + 扩展 + 提示词 组合
+                 ▼
+          Agent Package（可分发内核）
+                 │  + 桌面 UI（面板 / 入口 / 权限）
+                 ▼
+          WorkrPi 桌面插件（TAR）
+                 │
+                 ▼
+   所有加在一起 = 完整 Agent（终端 / 桌面 / 移动 / Web / IDE / 服务）
+```
+
+| 组合 | 由什么组成 | 产物与入口 |
+| --- | --- | --- |
+| **核心** | Rust 库 | [SDK 集成](/rpi/sdk)：作为依赖嵌入，或由 CLI/WorkrPi 加载 |
+| **扩展** | Rust `cdylib`，增加工具、Provider、命令、事件或服务 | `rpi install <名称>`，见 [扩展目录](/extensions/catalog) |
+| **技能** | `SKILL.md` + 参考资料/脚本 | `rpi skills install`，见 [技能目录](/skills/catalog) |
+| **提示词** | 常驻指令（`SYSTEM.md`/`AGENTS.md`）、prompt commands | 项目 `.rpi/` 或随 Package 分发，见 [资源管理](/rpi/resources) |
+| **Agent Package** | **技能 + 扩展 + 提示词（+ 常驻指令）** | ZIP + `rpi-package.json`；`rpi package install` 或在 WorkrPi 选择主包，见 [Packages](/packages/) |
+| **WorkrPi 桌面插件** | **Package + UI**（面板、入口、命令模板、面板权限） | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install`，见 [桌面插件](/plugins/) |
+| **完整 Agent** | **所有加在一起**：核心库 + 模型 + 工具 + 技能 + 扩展 + 提示词 + Package + 插件 + UI + 会话/协同 | WorkrPi 桌面/移动、`rpi` CLI、Web、IDE、MCP/A2A 服务、聊天机器人 |
+
+**一句话理解**：核心库是引擎，扩展/技能/提示词是积木，**Package 是可分发内核，插件是桌面产品化，全部组合起来就是完整 Agent**。
+
 ## rpi 是什么
 
 **rpi** 是一个用 Rust 编写的 coding-agent 运行时，也是一个开箱即用的终端编程 Agent。它把模型供应商适配、可中断恢复的 Agent 循环、工具执行、会话持久化、上下文压缩、终端界面和稳定的插件 ABI 拆成可以独立使用的 Rust 层。
@@ -68,6 +113,7 @@ features:
 
 | 特点 | 说明 |
 | --- | --- |
+| **库优先** | 核心是可嵌入的 Rust 库，CLI/TUI/Web/WorkrPi 只是可替换宿主；从 SDK 到扩展再到完整 Agent 逐层组合。 |
 | **Rust 原生** | 单一二进制、启动开销低、内存安全；核心运行时既是 CLI 也是可嵌入的库。 |
 | **会话可恢复** | 会话以 JSONL 持久化，运行中途崩溃后从最后一个已提交帧恢复，而不是重放整轮；支持继续、恢复、分叉与导出 HTML。 |
 | **可靠 Agent 循环** | 工具调用有明确生命周期（执行、轮询、取消、销毁），运行支持结算、重试、上下文压缩与 token 预算。 |
