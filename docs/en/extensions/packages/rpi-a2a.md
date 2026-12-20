@@ -2,6 +2,12 @@
 
 `rpi-a2a` serves text tasks over A2A 1.0 JSON-RPC: the standalone `rpi-a2a` executable and the native `rpi --a2a` extension share a loopback listener and an in-memory task backend. Each task starts a native RPC child session with an isolated temporary directory and a precise resource selection (no tools, no skills, no extensions).
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-a2a --github pi-rust/rpi-extension --version 0.1.5
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.5` |
 | Latest version on crates.io | `0.1.5` |
 | Source | [packages/rpi-a2a](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-a2a) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-a2a/README.md) · [crates.io](https://crates.io/crates/rpi-a2a) |
-| Install (recommended) | `rpi install rpi-a2a` |
-| Install (official repo / specific version) | `rpi install rpi-a2a --github pi-rust/rpi-extension --version 0.1.5` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -30,8 +34,7 @@
 ## Startup and Configuration
 
 ```sh
-rpi install rpi-a2a --github pi-rust/rpi-extension
-export RPI_A2A_TOKEN=<private-bearer-token>
+export RPI_A2A_TOKEN="$(openssl rand -hex 32)"
 export RPI_A2A_PROVIDER=anthropic
 export RPI_A2A_MODEL=claude-sonnet-4-5
 rpi --a2a

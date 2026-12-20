@@ -16,7 +16,9 @@ If a headless node is already running, do not open another local desktop workspa
 
 ## Starting a headless node
 
-First build the binary:
+Download the `rpi-work-cli-*` archive for your platform from [WorkrPi v0.1.71](https://github.com/pi-rust/rpi-work/releases/tag/v0.1.71). Verify it against the matching `.sha256`, extract it and add the directory containing `rpi-work` to `PATH`. Check with `rpi-work --help`.
+
+Alternatively, build from the `rpi-work` repository root and use `target/debug/rpi-work` (`.exe` on Windows).
 
 ```sh
 cargo build --locked -p work-cli --bin rpi-work
@@ -126,15 +128,14 @@ In PowerShell, use `$env:RPI_WORK_TRANSPORT='rpc'`. Remove the variable when you
 
 `rpi-work` also provides installation and management for desktop plugins, using the same registry as the desktop app:
 
+Use `rpi-work search review` to confirm the review plugin is in the active index. Install it by short name.
+
 ```sh
-rpi-work search review
 rpi-work install review-workbench
-rpi-work install ./review-workbench.tar
 rpi-work list
-rpi-work update review-workbench
-rpi-work update --all
-rpi-work remove review-workbench
 ```
+
+If the plugin is missing from the index, download its TAR from [plugin releases](https://github.com/pi-rust/rpi-plugins/releases), verify the SHA-256 and run `rpi-work install ./filename.tar` with the actual filename from the download directory. Use `rpi-work update review-workbench` to update it or `rpi-work remove review-workbench` to remove it.
 
 `install`, `update`, and `remove` accept a directory, a TAR, or a unique short name in the local registry. Installing plugins that contain native resources requires an available `rpi` on the local machine; if the desktop app or headless node already occupies the same data directory, exit the local host first before running CLI install or update. See [Desktop Plugin Development](/en/plugins/authoring).
 

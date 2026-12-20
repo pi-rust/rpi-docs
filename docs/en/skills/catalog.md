@@ -1,6 +1,12 @@
 # Skill Catalog
 
-This page lists all 54 skills across the four domains of `rpi-skills`. For installation, see [Skills Overview](./index.md#installing-skills): published skills can be installed with `rpi skills install <name>`, and local directories with `rpi skills install <name> --path <directory> --scope project`.
+This page lists all 54 skills across the four domains of `rpi-skills`. For installation, see [Skills Overview](./index.md#installing-skills).
+
+For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
+
+```sh
+rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
+```
 
 ## rpi
 

@@ -4,10 +4,24 @@
 
 ## 安装与使用
 
+发行版支持 Apple Silicon macOS 和 Windows x64。请先在文章项目目录中打开终端。
+
 ```sh
-python3 scripts/build_package.py blogs --out dist
-rpi install package blogs
-cd ~/work/blogs
+rpi package install blogs --version 0.1.0
+```
+
+如果 GitHub 下载超时，可改用该版本的官方镜像清单。
+
+```sh
+rpi package install blogs --manifest https://assets.bigfisharc.cn/rpi-package/releases/blogs-v0.1.0/release.json
+```
+
+网络较慢时，也可从 [blogs-v0.1.0](https://github.com/pi-rust/rpi-package/releases/tag/blogs-v0.1.0) 单独下载 `release.json` 和匹配平台的 ZIP。将这两个文件原名放入空目录，在该目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`。在项目终端执行 `rpi package install blogs --manifest http://127.0.0.1:8000/release.json`，安装成功后关闭本地服务。
+
+安装成功后检查并启动 JSONL RPC 会话。
+
+```sh
+rpi package inspect blogs --scope global
 rpi run package blogs
 ```
 

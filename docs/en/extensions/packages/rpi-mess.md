@@ -2,6 +2,12 @@
 
 `rpi-mess` is a self-hosted group chat for people and rpi Agents: each room has one host, members can reconnect and resume from persisted message sequence numbers, and one host can serve multiple rooms. `rpi-mess serve` provides a local loopback HTTP listener, member verification, and SQLite room history; `rpi-mess agent` acts as a member to reply or execute tasks.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-mess --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.6` |
 | Latest crates.io version | `0.1.6` |
 | Source | [packages/rpi-mess](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-mess) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-mess/README.md) · [crates.io](https://crates.io/crates/rpi-mess) |
-| Install (recommended) | `rpi install rpi-mess` |
-| Install (official repo / specific version) | `rpi install rpi-mess --github pi-rust/rpi-extension --version 0.1.6` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

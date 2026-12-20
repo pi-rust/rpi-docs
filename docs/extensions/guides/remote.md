@@ -17,7 +17,7 @@
 
 ```sh
 rpi auth check
-rpi install rpi-server --github pi-rust/rpi-extension
+rpi install rpi-server --github pi-rust/rpi-extension --version 0.3.15
 rpi --server --bind 127.0.0.1 --port 9800
 ```
 

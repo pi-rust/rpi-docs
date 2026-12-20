@@ -2,6 +2,12 @@
 
 `rpi-orchestrator` 提供 `subagent`、`plan`、`dispatch` 三个工具：启动独立 `rpi -p` 子进程执行任务、在会话内维护任务依赖 DAG，并按就绪波次并发派发。它与 `rpi-subagents` 的宿主内存子会话不同，也与 `rpi-plan-mode` 的只读设计流程不同。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-orchestrator --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.21` |
 | crates.io 最新版本 | `0.1.21` |
 | 源码 | [packages/rpi-orchestrator](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-orchestrator) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-orchestrator/README.md) · [crates.io](https://crates.io/crates/rpi-orchestrator) |
-| 安装（推荐） | `rpi install rpi-orchestrator` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-orchestrator --github pi-rust/rpi-extension --version 0.1.21` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

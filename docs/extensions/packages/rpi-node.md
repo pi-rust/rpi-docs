@@ -2,6 +2,12 @@
 
 `rpi-node` 提供节点生命周期与发现能力：通过 `rpi --node` 启动发现模式、浏览局域网节点、为指定远端建立本地回环 SOCKS5 代理，以及监督本地节点服务进程。WorkrPi 的桌面协同与远程访问依赖它。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-node --github pi-rust/rpi-extension --version 0.1.7
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.7` |
 | crates.io 最新版本 | `0.1.7` |
 | 源码 | [packages/rpi-node](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-node) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-node/README.md) · [crates.io](https://crates.io/crates/rpi-node) |
-| 安装（推荐） | `rpi install rpi-node` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-node --github pi-rust/rpi-extension --version 0.1.7` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -43,7 +47,7 @@ rpi --node=help
 | `--node=service` | 桌面启动器用 `RPI_NODE_SERVICE_EXECUTABLE` 指定受信任的服务可执行文件绝对路径；stdin 发送 64 位十六进制控制 token 并保持管道。`rpi-node` 以 `--rpi-node-service` 启动可执行文件并通过私有 stdin 管道传 token；等待启动 token 最多 5 秒、等待 ready 帧最多 25 秒。转发身份、绑定与能力；launcher EOF 或宿主关闭时关闭服务 stdin 并等待最多 11 秒再终止回收进程 |
 
 - 其他服务模式（`--http`、`--mcp`、`--acp`）需要独立进程，因为节点模式独占 stdio。
-- 安装：`rpi install rpi-node --github pi-rust/rpi-extension`；本地构建可通过 `rpi --extension <library> --node` 加载。
+- 本地构建可通过 `rpi --extension <library> --node` 加载。
 - 故障语义：没有有效 ready 帧的启动或服务意外退出返回非零状态；服务应使用 stderr 输出诊断，并在 stdin 关闭时释放监听器、状态与子进程。
 
 ## Rust API 与嵌入

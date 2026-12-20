@@ -2,6 +2,12 @@
 
 `rpi-goal` 为当前会话分支设置一个目标，Agent 在每次结算后自动继续推进，直到完成、受阻、等待外部事件或触发预算/安全限制。目标状态、用量与等待状态会跨 reload 与上下文压缩保留。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-goal --github pi-rust/rpi-extension --version 0.2.8
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.8` |
 | crates.io 最新版本 | `0.2.8` |
 | 源码 | [packages/rpi-goal](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-goal) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-goal/README.md) · [crates.io](https://crates.io/crates/rpi-goal) |
-| 安装（推荐） | `rpi install rpi-goal` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-goal --github pi-rust/rpi-extension --version 0.2.8` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

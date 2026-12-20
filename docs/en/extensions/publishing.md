@@ -163,7 +163,6 @@ rpi-package/releases/<web-tag>/<archive>
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test --workspace
-rpi install <package> --build --force
 ```
 
 Repository-level verification:
@@ -177,16 +176,13 @@ python3 .github/scripts/github-release.py plan --repository pi-rust/rpi-extensio
 
 ## Install verification
 
+Verify prebuilt installation with the published `rpi-todo` extension.
+
 ```sh
-# Install explicitly from the official repository with a pinned version
-rpi install rpi-todo --github pi-rust/rpi-extension --version <version>
-
-# Local source
-rpi install my-extension --path . --force
-
-# Clean-environment smoke test
-rpi install my-extension --build --force
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+To test your own extension, run `rpi install --path . --force` at the root of its crate. After publishing to crates.io, check the source install with `rpi install my-extension --build --force`, substituting your actual crate name.
 
 ## Third-party extensions
 

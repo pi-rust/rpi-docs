@@ -163,7 +163,6 @@ rpi-package/releases/<web-tag>/<archive>
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test --workspace
-rpi install <package> --build --force
 ```
 
 仓库级验证：
@@ -177,16 +176,13 @@ python3 .github/scripts/github-release.py plan --repository pi-rust/rpi-extensio
 
 ## 安装验证
 
+用已发布的 `rpi-todo` 验证预编译安装。
+
 ```sh
-# 显式从官方仓库安装并固定版本
-rpi install rpi-todo --github pi-rust/rpi-extension --version <版本>
-
-# 本地源码
-rpi install my-extension --path . --force
-
-# 干净环境 smoke
-rpi install my-extension --build --force
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+验证自己的扩展时，在扩展 crate 根目录用 `rpi install --path . --force` 构建本地版本。发布到 crates.io 后可用 `rpi install my-extension --build --force` 检查源码安装，将 `my-extension` 替换为实际包名。
 
 ## 第三方扩展
 

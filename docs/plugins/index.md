@@ -43,20 +43,21 @@ WorkrPi 导入 TAR → 预览依赖与权限 → 用户确认 → 节点安装�
 
 ### 使用 CLI 安装
 
+先从 [WorkrPi v0.1.71](https://github.com/pi-rust/rpi-work/releases/tag/v0.1.71) 下载对应平台的 `rpi-work-cli-*` 归档，核对同名 `.sha256`，解压并将 `rpi-work` 所在目录加入 `PATH`。用 `rpi-work --help` 检查。
+
+先用 `rpi-work search review` 确认当前索引包含评审插件。以下示例用短名安装。
+
 ```sh
-rpi-work search review
 rpi-work install review-workbench
-rpi-work install ./review-workbench.tar
 rpi-work list
-rpi-work update review-workbench
-rpi-work update --all
-rpi-work remove review-workbench
 ```
 
-带面板权限的插件可在安装时授权：
+若索引没有目标插件，请从[插件发布页](https://github.com/pi-rust/rpi-plugins/releases)下载对应版本，校验 SHA-256，进入下载目录后用 `rpi-work install ./文件名.tar`。更新单个插件用 `rpi-work update review-workbench`，移除用 `rpi-work remove review-workbench`。
+
+例如，下载并校验 [Token Usage 1.2.2](https://github.com/pi-rust/rpi-plugins/releases/tag/token-usage-v1.2.2) 的 TAR 后，在下载目录中按需授权。
 
 ```sh
-rpi-work install token-usage-1.2.2.tar \
+rpi-work install ./token-usage-1.2.2.tar \
   --grant-panel desktop.usageNodes \
   --grant-panel desktop.queryUsageEntries \
   --grant-panel desktop.storage.get \

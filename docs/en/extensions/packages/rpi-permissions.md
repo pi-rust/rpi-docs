@@ -2,6 +2,12 @@
 
 `rpi-permissions` manages Pi-compatible tool permission rules: it stores `Tool(pattern)` rules in the project's `.pi/permissions.json` or the global `~/.pi/agent/permissions.json`, and executes `list`, `check`, `grant`, and `revoke` through the `permissions` tool. Policy decisions are enforced by the host's `before_tool_call` hook.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-permissions --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.13` |
 | Latest crates.io version | `0.1.13` |
 | Source | [packages/rpi-permissions](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-permissions) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-permissions/README.md) · [crates.io](https://crates.io/crates/rpi-permissions) |
-| Installation (recommended) | `rpi install rpi-permissions` |
-| Installation (official repo / specific version) | `rpi install rpi-permissions --github pi-rust/rpi-extension --version 0.1.13` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Versions

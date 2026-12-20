@@ -2,6 +2,12 @@
 
 `rpi-plan-mode` 为 rpi 增加类似 CodeX 的规划模式：先只读探索需求，再提交一份可审阅的 Markdown 实施计划，而不在规划期间修改代码。它是设计/审批工作流，不是任务调度器、子 Agent 分发器或执行编排 DAG。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-plan-mode --github pi-rust/rpi-extension --version 0.2.6
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.6` |
 | crates.io 最新版本 | `0.2.6` |
 | 源码 | [packages/rpi-plan-mode](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-plan-mode) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-plan-mode/README.md) · [crates.io](https://crates.io/crates/rpi-plan-mode) |
-| 安装（推荐） | `rpi install rpi-plan-mode` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-plan-mode --github pi-rust/rpi-extension --version 0.2.6` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

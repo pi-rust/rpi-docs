@@ -64,32 +64,26 @@ rpi 扩展基于能力检测：只调用宿主明确提供的可选能力，缺�
 ### 常用命令
 
 ```sh
-# 安装最新稳定版（crates.io → 仓库元数据 → GitHub Release 预编译）
-rpi install rpi-mcp-adapter
-
-# 指定版本、显式官方仓库
-rpi install rpi-todo --version 0.3.7
-rpi install rpi-goal --github pi-rust/rpi-extension
-
-# 更新与卸载
-rpi extension update                 # 更新全部可更新扩展
-rpi extension update rpi-todo       # 更新指定扩展
-rpi extension update --cdn https://cdn.example/
-rpi uninstall rpi-todo
-
-# 本地源码安装与调试
-rpi install my-extension --path ../my-extension --force
-rpi install my-extension --build --force
-rpi dev                              # 扩展源码目录内 watch + 热重载
-rpi dev-local                        # 隔离模式
-rpi package link --path ../my-extension --package my-extension
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+重启 rpi 后输入 `/todos` 验证。省略 `--version` 时选择该仓库中对应扩展的最新稳定版。网络较慢时可在命令末尾加 `--cdn https://assets.bigfisharc.cn`，清单仍从 GitHub 获取。
+
+更新单个扩展用 `rpi extension update rpi-todo`，更新全部符合条件的扩展用 `rpi extension update`。要移除该扩展，运行 `rpi uninstall rpi-todo`。
+
+在受信任的扩展 crate 根目录中，从本地源码构建并安装。
+
+```sh
+rpi install --path .
+```
+
+开发时可用 `rpi dev` 热重载，用 `rpi dev-local` 隔离调试，或用 `rpi package link` 链接到项目。
 
 安装后重启 `rpi` 或执行 `/reload`，扩展会在后续会话加载。更多资源管理细节见 [rpi 资源管理](/rpi/resources)。
 
 ### 预编译安装链路
 
-1. 从 crates.io 解析包与版本（未指定版本时选择最新未撤回稳定版），通过包 `repository` 元数据定位 GitHub 仓库。
+1. 指定 `--github` 时直接使用该仓库。未指定时通常通过 crates.io 的 `repository` 定位仓库，`rpi-tui` 预编译安装默认使用官方扩展仓库。
 2. 读取 `<包名>-v<版本>` Release 中的 `rpi-extension.json`（schema v1）。
 3. 按精确目标三元组匹配预编译归档（GNU 与 musl 分开、MSVC 与 GNU 分开、x86_64 与 aarch64 分开）。
 4. 校验 `name`、`version`、`repository`、`tag`、`source_commit`、SDK 版本与 `plugin_abi`。

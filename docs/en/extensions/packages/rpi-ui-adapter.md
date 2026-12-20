@@ -2,6 +2,13 @@
 
 `rpi-ui-adapter` connects rpi to an existing Open WebUI instance: it installs a managed Pipe, bridges events to ACP, and launches an ACP process for native rpi sessions. The documented integration version is Open WebUI 0.12.2.
 
+Install the ACP dependency and the adapter, then restart rpi.
+
+```sh
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +18,6 @@
 | Official catalog version | `0.1.6` |
 | Latest crates.io version | `0.1.6` |
 | Source | [packages/rpi-ui-adapter](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-ui-adapter) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-ui-adapter/README.md) · [crates.io](https://crates.io/crates/rpi-ui-adapter) |
-| Installation (recommended) | `rpi install rpi-ui-adapter` |
-| Installation (official repo / specific version) | `rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Version
@@ -38,8 +43,6 @@
 ## Installation and Configuration
 
 ```sh
-rpi install rpi-acp --github pi-rust/rpi-extension
-rpi install rpi-ui-adapter --github pi-rust/rpi-extension
 rpi --webui=openwebui
 ```
 

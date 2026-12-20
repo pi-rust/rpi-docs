@@ -2,6 +2,12 @@
 
 `rpi-node` provides node lifecycle and discovery capabilities: start discovery mode via `rpi --node`, browse LAN nodes, establish a local loopback SOCKS5 proxy for a specified remote, and supervise local node service processes. WorkrPi's desktop collaboration and remote access rely on it.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-node --github pi-rust/rpi-extension --version 0.1.7
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.7` |
 | Latest crates.io version | `0.1.7` |
 | Source | [packages/rpi-node](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-node) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-node/README.md) · [crates.io](https://crates.io/crates/rpi-node) |
-| Install (recommended) | `rpi install rpi-node` |
-| Install (official repo / specific version) | `rpi install rpi-node --github pi-rust/rpi-extension --version 0.1.7` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -43,7 +47,7 @@ rpi --node=help
 | `--node=service` | Desktop launchers specify the absolute path of a trusted service executable via `RPI_NODE_SERVICE_EXECUTABLE`; stdin receives a 64-character hexadecimal control token and keeps the pipe open. `rpi-node` launches the executable with `--rpi-node-service` and passes the token over a private stdin pipe; waits up to 5 seconds for the startup token and up to 25 seconds for the ready frame. Forwards identity, bindings, and capabilities; on launcher EOF or host shutdown, closes the service's stdin and waits up to 11 seconds before terminating and reaping the process |
 
 - Other service modes (`--http`, `--mcp`, `--acp`) require a separate process because node mode owns stdio.
-- Installation: `rpi install rpi-node --github pi-rust/rpi-extension`; local builds can be loaded with `rpi --extension <library> --node`.
+- Load a local build with `rpi --extension <library> --node`.
 - Failure semantics: startup without a valid ready frame or an unexpected service exit returns a non-zero status; services should write diagnostics to stderr and release listeners, state, and child processes when stdin closes.
 
 ## Rust API and Embedding

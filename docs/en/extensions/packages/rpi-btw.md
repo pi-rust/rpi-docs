@@ -2,6 +2,12 @@
 
 `/btw` opens a separate side chat in WorkrPi or the terminal: answers are shown as Markdown, with their own scroll buffer and follow-up input, and are not written to the main transcript. Use it to quickly ask about the current context while the main task is running without interrupting or polluting the main conversation.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-btw --github pi-rust/rpi-extension --version 0.1.5
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.5` |
 | Latest version on crates.io | `0.1.5` |
 | Source | [packages/rpi-btw](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-btw) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-btw/README.md) · [crates.io](https://crates.io/crates/rpi-btw) |
-| Install (recommended) | `rpi install rpi-btw` |
-| Install (official repo / specific version) | `rpi install rpi-btw --github pi-rust/rpi-extension --version 0.1.5` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

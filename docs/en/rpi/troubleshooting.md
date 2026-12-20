@@ -1,5 +1,20 @@
 # Troubleshooting
 
+## Installation failures {#install}
+
+Start with `rpi --version` and `rpi install --help`. These instructions target rpi 1.4.0. Use `command -v rpi` on macOS or Linux and `where.exe rpi` on Windows. WorkrPi can select a different runtime from the one on your shell’s `PATH`.
+
+| Symptom | What to check |
+| --- | --- |
+| npm reports `download interrupted` | The npm installer also downloads a GitHub Release archive. Try the [prebuilt installer or manual download](/en/rpi/getting-started). |
+| `invalid Skill index entry` | Collection v0.1.5 renamed its manifests. Pin named installs with `--version 0.1.4` or [verify and import the v0.1.5 ZIP](/en/skills/#installing-skills). |
+| Extension version missing | Copy the repository and version from the [extension page](/en/extensions/catalog). Extensions have independent versions. Keep the `-preview` suffix for previews. |
+| Download continues after `CDN archive failed` | The installer can try a legacy mirror path or GitHub. Check the final exit status and `installed` output. `--cdn` covers extension archives only. Manifests still require GitHub access. |
+| Package download times out | Use the [official mirror manifest](/en/packages/). For a large archive, download the manifest and ZIP first, then follow the [local blogs example](/en/packages/blogs). |
+| `links/reparse points are not owned resource paths` | Use physical directory paths. On macOS, temporary directories may pass through the `/var` symlink. Enter the directory and run `pwd -P`. |
+
+On macOS, rpi verifies the release archive and original library before locally signing the staged library. The installed `.dylib` can have different bytes. To check provenance, look at `prebuilt` in `native-packages.json` under the global resource directory. See the [signing code](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-cli/src/install.rs#L1705).
+
 ## Model Not Found or API Errors
 
 1. Run `rpi auth check` to confirm the credential source.

@@ -4,15 +4,13 @@ This page is an overview of all **35 installable extensions** in the official `p
 
 ## Quick install
 
-```sh
-# Resolve the latest stable version from crates.io and install the prebuilt extension
-rpi install <name>
+This example installs `rpi-todo`. For another extension, open its page in the table below and copy its install command.
 
-# Install explicitly from the official repository / pin a version
-rpi install <name> --github pi-rust/rpi-extension --version <version>
+```sh
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
 
-The installer resolves the crates.io version and repository, reads `rpi-extension.json` from the `<name>-v<version>` Release, selects the archive matching the current platform triple, verifies the archive and dynamic library SHA-256, platform architecture, and SDK ABI, then writes transactionally into `~/.rpi/agent/extensions`. See [Extension overview and installation](/en/extensions/).
+`--github` selects the extension repository. `--version` pins the extension’s own release. The installer reads `rpi-extension.json` for that tag, selects the platform and verifies the archive, library and SDK ABI. Restart rpi to load it. Omitting the version selects stable tags only. Keep the explicit version for the `rpi-web` preview. See [installation mechanics](./index.md#installation-mechanics).
 
 ## Catalog statistics snapshot
 

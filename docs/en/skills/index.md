@@ -50,68 +50,38 @@ Related settings:
 
 ## Installing Skills
 
-### 1. Install from a Release (Simplest)
+### 1. Install a skill by name
 
 ```sh
-rpi install rust-borrow-triage --kind skill
 rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
-rpi skill install rust-borrow-triage
-rpi skills install rust-borrow-triage
+rpi skill inspect rust-borrow-triage --scope project
 ```
 
-- The installer reads `index.json` from the latest stable release of `pi-rust/rpi-skills` (or the version specified by `--version`), verifies the corresponding domain archive against the release manifest, and then installs the requested skill as an independent snapshot.
-- Defaults to global; `--scope project` installs into the current project.
-- Installed skills are discovered the next time rpi starts; run `rpi skills list --scope project` to view the result.
-- Official skill releases provide both domain ZIPs and manifests; see [Authoring and Release](./authoring.md#building-and-releasing) for details.
+For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
 
-### 2. Install from a Local Repository
+`--version` selects the collection release. Omitting `--scope project` installs globally. In that case inspect with `--scope global`.
+
+### 2. Import from a local repository
+
+Run in the target project with the official repository checked out at `../rpi-skills`. The path must point to the directory containing `SKILL.md`.
 
 ```sh
-rpi skills install rust-borrow-triage \
-  --path /path/to/rpi-skills/skills/rust/rust-borrow-triage \
-  --scope project
+rpi import skill rust-borrow-triage --path ../rpi-skills/skills/rust/rust-borrow-triage --scope project
 ```
 
-Suitable for local development and testing after modifications. On older versions that use the `rpi skill` subcommand, simply change `rpi skills` to `rpi skill`.
+### 3. Import a v0.1.5 domain ZIP
 
-### 3. Install from a Domain ZIP
+This script imports the 17 Rust skills as individual project snapshots. It requires `curl`, `jq`, `shasum` and `unzip`. For a single skill, change `"$work"/skills/*/` in the loop to `"$work"/skills/rust-borrow-triage/`.
 
-Choose a version on [GitHub Releases](https://github.com/pi-rust/rpi-skills/releases), find the domain manifest in `index.json`, and download and verify the ZIP:
+<<< @/snippets/install-skills.sh
+
+Other `zone` values are `rpi`, `writing` and `blogs`. To use the official mirror, set `release="https://assets.bigfisharc.cn/rpi-skills/releases/v$version"`.
+
+To select the domain as a main package in WorkrPi, install it as a global Package, choose `rust` and enable `read`.
 
 ```sh
-tag=v0.1.X                                   # replace with the release tag
-release="https://github.com/pi-rust/rpi-skills/releases/download/$tag"
-zone=rpi                                     # rpi / rust / writing / blogs
-version=${tag#v}
-work=$(mktemp -d "${TMPDIR:-/tmp}/rpi-skills.XXXXXX")
-
-manifest=$(curl -fsSL "$release/index.json" | jq -er --arg tag "$tag" --arg zone "$zone" '
-  select(.tag == $tag) | .zones[$zone].manifest
-  | select(. == ($zone + ".json") or . == ("rpi-skills-" + $zone + ".json"))
-') &&
-curl -fsSL "$release/$manifest" -o "$work/$manifest" &&
-name=${manifest%.json} &&
-asset="$name-$version.zip" &&
-digest=$(jq -er --arg name "$name" --arg version "$version" --arg asset "$asset" '
-  select(.name == $name and .version == $version and .asset == $asset)
-  | .sha256 | select(test("^[0-9a-f]{64}$"))
-' "$work/$manifest") &&
-curl -fsSL "$release/$asset" -o "$work/$asset" &&
-printf '%s  %s\n' "$digest" "$work/$asset" | shasum -a 256 -c
-
-(
-  set -eu
-  unzip -oq "$work/$asset" 'skills/*' -d "$work"
-  for directory in "$work"/skills/*/; do
-    skill=$(basename "$directory")
-    rpi skills install "$skill" --path "$directory" --scope project --version "$version"
-  done
-)
+rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
 ```
-
-- To install a single skill, extract only `skills/<skill-name>/*` and install that directory in the same way.
-- In mainland China, you can replace `release` with the CDN prefix: `https://assets.bigfisharc.cn/rpi-skills/releases/$tag/`.
-- You can also install the entire domain as a global Package: `rpi package install "$name" --manifest "$release/$manifest"`, then point `main_package` to the corresponding package name with `scope: "global"` in the exact resource configuration, and enable the `read` tool so the model can read skills.
 
 ### 4. Use Directly in a Project
 
@@ -122,12 +92,16 @@ Place the skill directory in the project's `.rpi/skills/`, or declare `skillDirs
 ```sh
 rpi skills list --scope project
 rpi skills list --scope global
-rpi skill inspect NAME --scope project
-rpi skill update NAME --scope project
-rpi skills reinstall NAME --path ./my-skill --scope project
-rpi skill remove NAME --scope project
-rpi package recover --scope project     # recovery after an interrupted transaction
 ```
+
+For a skill imported from `./my-skill`, choose the operation you need in the project directory.
+
+| Operation | Command |
+| --- | --- |
+| Inspect | `rpi skill inspect my-skill --scope project` |
+| Update | `rpi skill update my-skill --path ./my-skill --scope project` |
+| Reinstall | `rpi skill reinstall my-skill --path ./my-skill --scope project` |
+| Remove | `rpi skill remove my-skill --scope project` |
 
 - Skills are installed as immutable snapshots; after modifying the source directory, you need to run `update`/`reinstall` again.
 - Before removing, check references in project defaults, existing and archived sessions; use `rpi package recover` to roll back an interrupted transaction.

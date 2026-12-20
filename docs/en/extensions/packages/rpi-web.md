@@ -2,6 +2,12 @@
 
 `rpi-web` is rpi's browser workspace: open projects and sessions in a browser, stream replies, answer tool approvals, and inspect files and Git diffs. It supports both a native extension entry point and a standalone executable; the current release line is the `0.2.x-preview` preview.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.4-preview` |
 | Latest crates.io version | `0.2.0` |
 | Source | [packages/rpi-web](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-web) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-web/README.md) · [crates.io](https://crates.io/crates/rpi-web) |
-| Installation (recommended) | `rpi install rpi-web` |
-| Installation (official repo / specific version) | `rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Version
@@ -25,7 +29,7 @@
 | Release published | 2026-12-15 |
 | Statistics as of | 2026-12-20 |
 
-> Version note: the latest version on crates.io is `0.2.0`, while the version currently recorded in the official catalog is `0.2.4-preview`, and the prebuilt Release (`rpi-web-v0.2.4-preview`) corresponds to the catalog version. To install a pinned version, use `--version 0.2.4-preview`; without `--github`, `rpi install rpi-web` resolves the latest stable version from crates.io.
+> This page covers `0.2.4-preview`. Stable release selection skips previews. Keep `--version 0.2.4-preview` in the command.
 
 > Download data comes from statistical snapshots of the crates.io API and GitHub Releases API and changes continuously with releases and usage. For real-time data, visit the crates.io page or GitHub Release page above.
 
@@ -43,7 +47,6 @@
 ## Installation and Launch
 
 ```sh
-rpi install rpi-web
 rpi --webserver=init    # Create .rpi/web.json in the current project
 rpi --webserver         # Default http://127.0.0.1:3030
 ```

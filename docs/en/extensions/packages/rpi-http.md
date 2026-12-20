@@ -2,6 +2,12 @@
 
 `rpi-http` exposes the shared runtime as an HTTP/SSE API (with no frontend). The extension entry point `rpi --http` and the standalone executable `rpi-http-service` share `rpi-httpcore`'s configuration, routing, cookie authentication, and Host/Origin checks.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.16` |
 | Latest crates.io version | `0.2.16` |
 | Source | [packages/rpi-http](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-http) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-http/README.md) · [crates.io](https://crates.io/crates/rpi-http) |
-| Install (recommended) | `rpi install rpi-http` |
-| Install (official repo / specific version) | `rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -30,7 +34,6 @@
 ## Launch and Configuration
 
 ```sh
-rpi install rpi-http
 rpi --http --bind 127.0.0.1 --port 3030
 rpi --http=/path/to/http.json --port 3031
 rpi --http=help

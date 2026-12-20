@@ -2,6 +2,12 @@
 
 `rpi-im-message` 通过官方 WebSocket 长连接接入飞书/Lark 和企业微信智能机器人，不需要公网回调地址。它提供 `im_message_server` 工具（启动、状态、收发消息、停止）与无头服务模式，支持文本、Markdown、交互卡片和可选的自动回复。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-im-message --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.21` |
 | crates.io 最新版本 | `0.1.21` |
 | 源码 | [packages/rpi-im-message](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-im-message) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-im-message/README.md) · [crates.io](https://crates.io/crates/rpi-im-message) |
-| 安装（推荐） | `rpi install rpi-im-message` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-im-message --github pi-rust/rpi-extension --version 0.1.21` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

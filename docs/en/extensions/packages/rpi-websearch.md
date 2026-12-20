@@ -2,6 +2,12 @@
 
 `rpi-websearch` provides the keyless public-reference lookup tool `websearch`: by default it uses DuckDuckGo Instant Answer and supplements with English Wikipedia when results are insufficient; the `github` source uses GitHub's public unauthenticated REST search. It is not a complete general-purpose search engine, nor an interactive browser.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-websearch --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.13` |
 | Latest crates.io version | `0.1.13` |
 | Source | [packages/rpi-websearch](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-websearch) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-websearch/README.md) · [crates.io](https://crates.io/crates/rpi-websearch) |
-| Installation (recommended) | `rpi install rpi-websearch` |
-| Installation (official repo / specific version) | `rpi install rpi-websearch --github pi-rust/rpi-extension --version 0.1.13` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Version

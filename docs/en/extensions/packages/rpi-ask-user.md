@@ -2,6 +2,12 @@
 
 `rpi-ask-user` provides the `ask_user` tool for workflows that need an explicit user decision: it can ask a single question or up to 3 sequential questions, supports options, multiple selection, free text, and confirmation, and returns structured answers.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-ask-user --github pi-rust/rpi-extension --version 0.1.14
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.14` |
 | Latest version on crates.io | `0.1.14` |
 | Source | [packages/rpi-ask-user](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-ask-user) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-ask-user/README.md) · [crates.io](https://crates.io/crates/rpi-ask-user) |
-| Install (recommended) | `rpi install rpi-ask-user` |
-| Install (official repo / specific version) | `rpi install rpi-ask-user --github pi-rust/rpi-extension --version 0.1.14` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Versions

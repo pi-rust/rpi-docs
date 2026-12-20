@@ -2,6 +2,12 @@
 
 `rpi-mcp-adapter` lets rpi consume MCP (Model Context Protocol) servers: over persistent stdio or Streamable HTTP connections, it turns remote tools, resources, and updates into model-callable tools. The shared connection runtime is provided by `rpi-mcp-core`, which handles connections, resource subscriptions, bounded queues, cancellation, and process-tree cleanup.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-mcp-adapter --github pi-rust/rpi-extension --version 0.2.17
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.17` |
 | Latest crates.io version | `0.2.17` |
 | Source | [packages/rpi-mcp-adapter](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-mcp-adapter) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-mcp-adapter/README.md) · [crates.io](https://crates.io/crates/rpi-mcp-adapter) |
-| Install (recommended) | `rpi install rpi-mcp-adapter` |
-| Install (official repo / specific version) | `rpi install rpi-mcp-adapter --github pi-rust/rpi-extension --version 0.2.17` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

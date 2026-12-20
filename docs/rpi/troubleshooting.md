@@ -1,5 +1,20 @@
 # 故障排查
 
+## 安装命令失败 {#install}
+
+先运行 `rpi --version` 和 `rpi install --help`。本页以 rpi 1.4.0 为准。macOS / Linux 用 `command -v rpi`，Windows 用 `where.exe rpi` 检查当前终端调用的程序。WorkrPi 选择的运行时可能与终端不同。
+
+| 现象 | 处理方法 |
+| --- | --- |
+| npm 显示 `download interrupted` | npm 的安装脚本还需要下载 GitHub Release 归档。可改用[预编译安装脚本或手动下载](/rpi/getting-started)。 |
+| `invalid Skill index entry` | 技能集 v0.1.5 的清单改名。按名称安装加 `--version 0.1.4`，或[校验 v0.1.5 的 ZIP 并导入](/skills/#安装技能)。 |
+| 找不到扩展版本 | 复制[扩展详情页](/extensions/catalog)的仓库和版本。扩展独立发布，预览版本需保留 `-preview`。 |
+| `CDN archive failed` 后继续下载 | 安装器可能尝试旧镜像路径或 GitHub。检查最终退出状态及 `installed` 输出。`--cdn` 只影响扩展归档，获取清单仍需访问 GitHub。 |
+| Package 下载超时 | 使用[官方镜像的发行清单](/packages/#安装与管理)。大文件可先下载清单和 ZIP，再按 [blogs 示例](/packages/blogs)从本机安装。 |
+| `links/reparse points are not owned resource paths` | 使用实际目录路径。macOS 临时目录可能经过 `/var` 链接，进入目录后用 `pwd -P` 获取物理路径。 |
+
+macOS 上，rpi 先校验发行归档及原始动态库，再对暂存的库进行本地签名。安装后的 `.dylib` 字节可能变化。核对发布来源时查看全局资源目录 `native-packages.json` 中的 `prebuilt` 记录。见[签名实现](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-cli/src/install.rs#L1705)。
+
 ## 找不到模型或接口报错
 
 1. 运行 `rpi auth check` 确认凭据来源。

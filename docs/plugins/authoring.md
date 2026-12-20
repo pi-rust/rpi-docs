@@ -214,10 +214,11 @@ python3 scripts/pack.py --target macos-aarch64
 
 在 WorkrPi「设置 → 集成 → 资源目录 → 已安装 → 插件」导入 TAR，或：
 
+使用前面清单的 ID、版本和 `--target` 举例。请按 `dist/` 中的实际文件名调整。
+
 ```sh
-rpi-work install ./my-plugin-local.tar
+rpi-work install ./dist/review-workbench-0.1.2-macos-aarch64-local.tar
 rpi-work list
-rpi-work remove my-plugin
 ```
 
 安装时核对 ID、版本、范围、归档 SHA-256、随包资源和权限。升级时递增清单版本；若更改了同名原生资源，需先通过 rpi 原生资源管理器处理已有版本与引用，或改用新资源名。

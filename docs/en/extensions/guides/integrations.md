@@ -57,7 +57,7 @@ For detailed installation, compilation, and limitations, see the [Extension Cata
 Publishes rpi as an MCP server, the reverse direction of `rpi-mcp-adapter`.
 
 ```sh
-rpi install rpi-mcp-server
+rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11
 rpi --mcp                                     # stdio (native extension entry point)
 rpi-mcp-bridge --cwd /path/to/workspace       # recommended stdio entry point
 rpi-mcp-bridge --http 127.0.0.1:8080          # Streamable HTTP, endpoint /mcp
@@ -188,7 +188,7 @@ One extension registers multiple inference providers and adds browser login to t
 | `openai-codex` | Multiple models | OAuth only |
 
 ```sh
-rpi install rpi-provider
+rpi install rpi-provider --github pi-rust/rpi-extension --version 0.1.17
 rpi --list-models
 rpi auth login --provider deepseek
 rpi auth check --provider deepseek --json
@@ -245,7 +245,7 @@ Reads and writes the currently open Excel, Word, and PowerPoint documents, bridg
 ### Usage
 
 1. Install or sideload the [pi-for-office](https://github.com/dieuluucanh/pi-for-office) add-in separately.
-2. Run `rpi install rpi-office` and restart rpi.
+2. Run `rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4` and restart rpi.
 3. Run `/office connect` in an rpi session (default port 38617).
 4. Enter that port in the Office task pane under "Settings → Connections → Local Pi agent".
 5. Use `curl http://127.0.0.1:38617/health` to check the listener and the connected panes.
@@ -267,7 +267,7 @@ Tools cover Excel (read, write, formulas, search, structural changes, formatting
 Reports sessions, model, tool, turn, and compaction events to Langfuse (OTLP over HTTP JSON).
 
 ```sh
-rpi install rpi-langfuse
+rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11
 export LANGFUSE_PUBLIC_KEY='<public-key>'
 export LANGFUSE_SECRET_KEY='<secret-key>'
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # optional

@@ -2,6 +2,12 @@
 
 `rpi-workflow` 让项目创建、修订、检查并运行可复用的工作流：定义保存在项目 `.rpi/workflows/` 下，每个修订不可变；工作流按顺序调用普通 rpi 工具，支持输入引用、前一步输出引用、检查点与显式中断恢复。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-workflow --github pi-rust/rpi-extension --version 0.1.1
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.1` |
 | crates.io 最新版本 | `0.1.1` |
 | 源码 | [packages/rpi-workflow](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-workflow) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-workflow/README.md) · [crates.io](https://crates.io/crates/rpi-workflow) |
-| 安装（推荐） | `rpi install rpi-workflow` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-workflow --github pi-rust/rpi-extension --version 0.1.1` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

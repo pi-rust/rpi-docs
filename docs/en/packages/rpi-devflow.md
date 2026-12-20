@@ -10,7 +10,13 @@
 ## Installation
 
 ```sh
-rpi package install rpi-devflow
+rpi package install rpi-devflow --version 0.1.0
+```
+
+If the GitHub download times out, use the official mirror for this release.
+
+```sh
+rpi package install rpi-devflow --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-devflow-v0.1.0/release.json
 ```
 
 Archives with prebuilt extensions support Apple Silicon macOS (`aarch64-apple-darwin`) and Windows x64 (`x86_64-pc-windows-msvc`). Local build:

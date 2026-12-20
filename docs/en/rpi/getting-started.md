@@ -4,31 +4,20 @@
 
 ### Prebuilt Binary (macOS / Linux)
 
-No Rust toolchain required:
+Choose one installation method. The prebuilt option needs `curl`, `tar` and either `sha256sum` or `shasum`. It fetches the tagged installer from the GitHub API, downloads the platform archive from the official mirror and verifies its SHA-256.
 
-```bash
-(
-  script=$(mktemp) || exit 1
-  trap 'rm -f "$script"' EXIT
-  curl -fsSL --proto '=https' --proto-redir '=https' \
-    --retry 2 --retry-max-time 30 --connect-timeout 10 --max-time 30 \
-    https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh -o "$script" || exit 1
-  sh "$script"
-)
-```
+<<< @/snippets/install-rpi.sh
 
-The install script verifies the published SHA-256 and installs to `/usr/local/bin` or `~/.local/bin`.
+The destination is `~/.local/bin`. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell startup file. If the version differs, check `command -v rpi`.
 
-- Preview installation: `sh install.sh --dry-run`
-- Specify a version: `sh install.sh --version VERSION`
-- Use a trusted mirror: `sh install.sh --cdn https://mirror.example`
+For a preview, add `--dry-run` after `sh "$script"` and remove everything after `)` on the final line. Omit `--cdn https://assets.bigfisharc.cn` to download from GitHub Releases. You can also [download the archive and checksum manually](https://github.com/bigfish1913/pi-rust/releases/tag/v1.4.0).
 
 ### Windows (x64)
 
 Run in PowerShell 5.1 or later:
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.ps1).Content))
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bigfish1913/pi-rust/v1.4.0/scripts/install.ps1).Content)) -Version 1.4.0
 ```
 
 The script verifies the SHA-256 and installs to `%LOCALAPPDATA%\Programs\rpi`, prompting you to add the directory to `PATH`. `-DryRun` previews the installation, while `-Version` and `-Dir` specify the version and directory.
@@ -38,18 +27,20 @@ The script verifies the SHA-256 and installs to `%LOCALAPPDATA%\Programs\rpi`, p
 Requires Node.js 20+, no Rust:
 
 ```bash
-npm install -g --foreground-scripts @bigfishnpm/rpi
+npm install -g --foreground-scripts @bigfishnpm/rpi@1.4.0
 rpi --version
 ```
 
 The npm installer downloads the GitHub Release binary for your platform and verifies the SHA-256 of both the archive and the executable. Supports macOS x64/ARM64, Windows x64, Linux x64 (glibc/musl), and ARM64 glibc.
+
+For `download interrupted`, check access to GitHub Release assets or use the prebuilt installer above. See [installation troubleshooting](./troubleshooting.md#install).
 
 ### Cargo
 
 Requires Rust 1.88+:
 
 ```bash
-cargo install rpi-cli
+cargo install rpi-cli --version 1.4.0 --locked
 rpi --version
 ```
 
@@ -58,7 +49,9 @@ rpi --version
 ```bash
 # Homebrew (Apple silicon macOS, Linux)
 brew tap bigfish1913/tap && brew install rpi
+```
 
+```powershell
 # Scoop (Windows)
 scoop bucket add bigfish1913 https://github.com/bigfish1913/scoop-bucket
 scoop install rpi
@@ -75,8 +68,7 @@ rpi
 By default this opens the terminal interface (TUI). The host does not install extensions automatically; it is recommended to install the official `rpi-tui` extension once:
 
 ```sh
-rpi install rpi-tui
-rpi
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
 ```
 
 If no extension is installed, rpi still uses the built-in TUI, but the built-in interface is no longer updated and will be removed in a future version. You can also use `rpi --native-tui` to select the built-in interface for a single run.

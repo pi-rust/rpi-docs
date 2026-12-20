@@ -2,6 +2,12 @@
 
 `rpi-mcp-server` 把原生 rpi Agent 发布为 MCP 服务器：推荐使用 `rpi-mcp-bridge` 可执行文件（stdio 或 Streamable HTTP），也可使用 `rpi --mcp` 扩展入口。它接受 MCP 客户端的工具调用、读取会话资源，并将会话生命周期、结算与清理交给 `rpi-extcore`。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.11` |
 | crates.io 最新版本 | `0.1.11` |
 | 源码 | [packages/rpi-mcp-server](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-mcp-server) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-mcp-server/README.md) · [crates.io](https://crates.io/crates/rpi-mcp-server) |
-| 安装（推荐） | `rpi install rpi-mcp-server` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -36,7 +40,6 @@
 | WebSocket | `--http` 监听上的 `GET /mcp/ws` | 私有，不是 MCP 传输 | 自有双向客户端 |
 
 ```sh
-rpi install rpi-mcp-server
 rpi --mcp                                         # 原生扩展入口（stdio）
 rpi-mcp-bridge --cwd /path/to/workspace           # 推荐的 stdio 入口
 rpi-mcp-bridge --http 127.0.0.1:8080 --cwd /path/to/workspace

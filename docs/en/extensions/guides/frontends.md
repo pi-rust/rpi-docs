@@ -9,7 +9,7 @@ The recommended terminal frontend, used to drive native `rpi --mode rpc` session
 ### Install and Run
 
 ```sh
-rpi install rpi-tui
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
 rpi
 ```
 
@@ -63,7 +63,7 @@ A browser workspace. You can open projects, manage sessions, watch streaming rep
 ### Install and Launch
 
 ```sh
-rpi install rpi-web
+rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview
 rpi --webserver=init    # create .rpi/web.json in the current project
 rpi --webserver         # start from this project, default http://127.0.0.1:3030
 ```
@@ -157,7 +157,7 @@ Keep the listener token private. TCP and WS carry plaintext traffic. A `sent` ac
 An API-only HTTP/SSE service that shares the configuration and routes of `rpi-httpcore` with the `rpi-http-service` standalone executable.
 
 ```sh
-rpi install rpi-http
+rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16
 rpi --http --bind 127.0.0.1 --port 3030
 rpi --http=/path/to/http.json --port 3031
 rpi --http=help
@@ -174,7 +174,7 @@ rpi --http=help
 Connects rpi to Zed, Open WebUI Computer, or other clients that support the Agent Client Protocol, with rpi acting as an ACP Agent.
 
 ```sh
-rpi install rpi-acp
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
 ```
 
 ### Configure Zed
@@ -224,7 +224,8 @@ Have Computer launch `rpi --acp` (an absolute path is recommended). The host mus
 Connects rpi to an existing Web interface through ACP; currently provides an Open WebUI adapter:
 
 ```sh
-rpi install rpi-ui-adapter
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6
 rpi --webui=openwebui
 ```
 

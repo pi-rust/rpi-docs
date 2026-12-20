@@ -2,6 +2,12 @@
 
 `rpi-permission-gate` 在可能危险的工具（`bash`、`write`、`edit`）执行前，通过宿主扩展 UI 对话框请求用户确认；用户拒绝时阻止该调用。它是通用策略层，只依赖宿主 `on("tool_call")` veto 与 `UiDialog` 能力。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-permission-gate --github pi-rust/rpi-extension --version 0.1.8
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.8` |
 | crates.io 最新版本 | `0.1.8` |
 | 源码 | [packages/rpi-permission-gate](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-permission-gate) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-permission-gate/README.md) · [crates.io](https://crates.io/crates/rpi-permission-gate) |
-| 安装（推荐） | `rpi install rpi-permission-gate` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-permission-gate --github pi-rust/rpi-extension --version 0.1.8` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

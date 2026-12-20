@@ -148,18 +148,19 @@ The build script checks: filename/version format, presence of required resources
 
 ## Local Installation and Verification
 
+For `rpi-help`, import the source from the root of the `rpi-package` repository.
+
 ```sh
-# Install local source directly
-rpi package install NAME --path "$PWD/packages/NAME" --scope global --version 0.1.0
-
-# Or serve the archive directory over local HTTP and use release.json
-rpi package install NAME --manifest http://127.0.0.1:8000/release.json
-
-# Inspect and uninstall
-rpi package list --scope global
-rpi package inspect NAME --scope global
-rpi package uninstall NAME --scope global
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
 ```
+
+To test a release archive instead, run `python3 -m http.server 8000 --bind 127.0.0.1` in the build directory containing `release.json` and the ZIP, then install from another terminal.
+
+```sh
+rpi package install rpi-help --manifest http://127.0.0.1:8000/release.json
+```
+
+Check the result with `rpi package inspect rpi-help --scope global`. Stop the local server when done.
 
 The repository provides the terminal RPC client `scripts/package_command.py` and smoke scripts (such as `scripts/smoke_blogs.py`). When running model-driven end-to-end verification, use an isolated temporary project and session, and do not call a real paid model.
 

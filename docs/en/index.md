@@ -74,11 +74,11 @@ features:
 | Composition | Made of | Artifact and entry point |
 | --- | --- | --- |
 | **Core** | Rust libraries | [SDK integration](/en/rpi/sdk): embed as dependencies, or let the CLI/WorkrPi load them |
-| **Extensions** | Rust `cdylib` that adds tools, Providers, commands, events, or services | `rpi install <name>`, see [Extension Catalog](/en/extensions/catalog) |
-| **Skills** | `SKILL.md` + references/scripts | `rpi skills install`, see [Skill Catalog](/en/skills/catalog) |
+| **Extensions** | Rust `cdylib` that adds tools, Providers, commands, events, or services | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`, see [Extension Catalog](/en/extensions/catalog) |
+| **Skills** | `SKILL.md` + references/scripts | `rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project`, see [Skill Catalog](/en/skills/catalog) |
 | **Prompts** | Persistent instructions (`SYSTEM.md`/`AGENTS.md`) and prompt commands | Project `.rpi/` or shipped inside a Package, see [Resource Management](/en/rpi/resources) |
-| **Agent Package** | **Skills + Extensions + Prompts (+ persistent instructions)** | ZIP + `rpi-package.json`; `rpi package install` or select the main package in WorkrPi, see [Packages](/en/packages/) |
-| **WorkrPi desktop plugin** | **Package + UI** (panels, entries, command templates, panel permissions) | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install`, see [Desktop Plugins](/en/plugins/) |
+| **Agent Package** | **Skills + Extensions + Prompts (+ persistent instructions)** | ZIP + `rpi-package.json`; `rpi package install rpi-help --version 0.1.0` or select the main package in WorkrPi, see [Packages](/en/packages/) |
+| **WorkrPi desktop plugin** | **Package + UI** (panels, entries, command templates, panel permissions) | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install review-workbench`, see [Desktop Plugins](/en/plugins/) |
 | **Complete Agent** | **Everything combined**: core libraries + model + tools + skills + extensions + prompts + Package + plugin + UI + sessions/collaboration | WorkrPi desktop/mobile, `rpi` CLI, Web, IDE, MCP/A2A services, chat bots |
 
 **In one sentence:** the core libraries are the engine, extensions/skills/prompts are the building blocks, **a Package is the distributable core, a plugin is the desktop productization, and everything combined is a complete Agent**.
@@ -118,7 +118,7 @@ features:
 | Built-in tools | `read`, `bash`, `edit`, `write`, `docs`, plus `powershell` on Windows; tool sets can be restricted or disabled | [Built-in Tools](/en/rpi/guide#built-in-tools) |
 | Resource management | Extensions, Agent Packages, skills, prompts, themes; project-level takes precedence over global; install/import/update/recover snapshots | [Resource Management](/en/rpi/resources) |
 | Remote and integrations | Remote terminal and TCP/WS/WSS RPC via `rpi-server`, HTTP/SSE, MCP, ACP, A2A | [Remote session guide](/en/extensions/guides/remote) · [Extensions](/en/extensions/) |
-| Extension development | `rpi dev` hot reload, `rpi dev-local` isolated debugging, `rpi package link` project linking, `rpi install --build` | [Authoring Extensions](/en/extensions/authoring) |
+| Extension development | `rpi dev` hot reload, `rpi dev-local` isolated debugging, `rpi package link` project linking, `rpi install rpi-todo --build` | [Authoring Extensions](/en/extensions/authoring) |
 | Runtime lifecycle | Startup, sessions, model turns, tool approval, retries, cancellation, run outcomes, and extension cleanup | [Runtime lifecycle](/en/rpi/lifecycle) · [Extension lifecycle and hooks](/en/extensions/lifecycle) |
 | SDK | `AgentBuilder`, Providers, tools, `rpi-harness` sessions and compaction, offline faux provider examples | [SDK Integration](/en/rpi/sdk) |
 | Desktop and mobile | WorkrPi desktop workbench, Android / iOS clients, node sharing, embedded browser, desktop plugins | [WorkrPi](/en/workrpi/) |
@@ -128,7 +128,7 @@ features:
 
 | Goal | Dependencies | Entry point |
 | --- | --- | --- |
-| Use the terminal Agent directly | Install `rpi-cli` (npm, prebuilt script, Cargo, Homebrew, Scoop) | `rpi` |
+| Use the terminal Agent directly | Install the `rpi` executable | `rpi` |
 | Embed an Agent in your own process | `rpi-agent` + `rpi-ai` + `rpi-tools` (+ `rpi-harness`) | `AgentBuilder` / event subscription |
 | Write extensions reused across sessions | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
@@ -136,20 +136,24 @@ All three share the same implementation: debug tools in an embedded Agent first,
 
 ## Quick Start
 
+On macOS or Linux, install rpi 1.4.0 into `~/.local/bin` with the command below. See [Installation and First Run](/en/rpi/getting-started) for npm (Node.js 20+), Cargo and Windows instructions.
+
+<<< @/snippets/install-rpi.sh
+
+The command sets `PATH` for this terminal. Add `~/.local/bin` to your shell startup configuration and check that `rpi --version` prints `rpi 1.4.0` in a new terminal.
+
+Optionally install the official terminal extension.
+
 ```sh
-# 1. Install rpi (choose one)
-curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
-cargo install rpi-cli
-npm install -g --foreground-scripts @bigfishnpm/rpi
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
+```
 
-# 2. Install the recommended terminal UI (optional but recommended)
-rpi install rpi-tui
-
-# 3. Configure a model (or use rpi auth login)
+```sh
+# Configure a model (or use rpi auth login)
 export ANTHROPIC_API_KEY='your-api-key'
 # or OPENAI_API_KEY='your-api-key', or see "Configuration & Models" for a custom gateway
 
-# 4. Start a session in a project directory
+# Start a session in a project directory
 rpi
 rpi -p "Summarize this project's directory structure"
 rpi --mode json -p "List the project's risks"
@@ -188,7 +192,7 @@ On top of these, the ecosystem projects handle:
 The official extension catalog contains 35 installable extensions across 4 categories. Statistics snapshot as of 2026-12-20: 12,857 total downloads on crates.io, 12,066 downloads in the last 90 days, and 1,356 downloads of platform archives for the current version's GitHub Release. The most downloaded extensions include `rpi-tui`, `rpi-web`, `rpi-http`, `rpi-acp`, `rpi-todo`, `rpi-node`, `rpi-subagents`, and `rpi-voice`.
 
 - **Every extension has a detailed page**: features, tools and parameters, installation and configuration, usage examples, limitations and security, source links, crates.io and GitHub download counts, and supported platforms, see [Extension Catalog](/en/extensions/catalog).
-- **One-command install**: `rpi install <name>` resolves the version from crates.io and installs the prebuilt library verified against a GitHub Release.
+- **Install an official extension** using the repository and version on its [catalog page](/en/extensions/catalog). Example `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`.
 - **Composable**: Extensions can be distributed with an Agent Package or a WorkrPi desktop plugin.
 - **Submittable**: Third-party extensions can be submitted to the official catalog; see [How to Submit](/en/ecosystem/submit).
 

@@ -2,6 +2,12 @@
 
 `rpi-workflow` lets projects create, revise, check, and run reusable workflows: definitions are stored under the project's `.rpi/workflows/`, and each revision is immutable; workflows invoke ordinary rpi tools in sequence, supporting input references, previous-step output references, checkpoints, and explicit interruption recovery.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-workflow --github pi-rust/rpi-extension --version 0.1.1
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.1` |
 | Latest crates.io version | `0.1.1` |
 | Source | [packages/rpi-workflow](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-workflow) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-workflow/README.md) · [crates.io](https://crates.io/crates/rpi-workflow) |
-| Installation (recommended) | `rpi install rpi-workflow` |
-| Installation (official repo / specific version) | `rpi install rpi-workflow --github pi-rust/rpi-extension --version 0.1.1` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Version

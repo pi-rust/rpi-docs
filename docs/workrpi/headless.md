@@ -16,7 +16,9 @@ WorkrPi 桌面端和 `rpi-work serve` 使用同一套本机工作区实现。无
 
 ## 启动无头节点
 
-先构建二进制：
+先从 [WorkrPi v0.1.71](https://github.com/pi-rust/rpi-work/releases/tag/v0.1.71) 下载对应平台的 `rpi-work-cli-*` 归档，核对同名 `.sha256`，解压并将 `rpi-work` 所在目录加入 `PATH`。用 `rpi-work --help` 检查。
+
+或者在 `rpi-work` 源码仓库根目录构建，使用 `target/debug/rpi-work`（Windows 为 `.exe`）。
 
 ```sh
 cargo build --locked -p work-cli --bin rpi-work
@@ -126,15 +128,14 @@ PowerShell 使用 `$env:RPI_WORK_TRANSPORT='rpc'`。不再需要直连诊断时�
 
 `rpi-work` 也提供桌面插件的安装与管理，和桌面使用同一注册表：
 
+先用 `rpi-work search review` 确认当前索引包含评审插件。以下示例用短名安装。
+
 ```sh
-rpi-work search review
 rpi-work install review-workbench
-rpi-work install ./review-workbench.tar
 rpi-work list
-rpi-work update review-workbench
-rpi-work update --all
-rpi-work remove review-workbench
 ```
+
+若索引没有目标插件，请从[插件发布页](https://github.com/pi-rust/rpi-plugins/releases)下载对应版本，校验 SHA-256，进入下载目录后用 `rpi-work install ./文件名.tar`。更新单个插件用 `rpi-work update review-workbench`，移除用 `rpi-work remove review-workbench`。
 
 `install`、`update` 和 `remove` 接受目录、TAR 或本机注册表中唯一的短名。安装包含原生资源的插件需要本机有可用的 `rpi`；如果桌面或无头节点已占用同一数据目录，请先退出本机宿主，再执行 CLI 安装或更新。详见 [桌面插件开发](/plugins/authoring)。
 

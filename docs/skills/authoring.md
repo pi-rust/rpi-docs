@@ -40,12 +40,10 @@ description: 说明这个技能解决什么问题，以及什么时候应该使�
 rpi --project-only
 ```
 
-或在目标项目中直接安装某个技能目录：
+或在目标项目中导入已准备好的 `./my-skill/SKILL.md` 所在目录：
 
 ```sh
-rpi skills install my-skill \
-  --path /path/to/rpi-skills/skills/<业务域>/my-skill \
-  --scope project
+rpi import skill my-skill --path ./my-skill --scope project
 rpi skills list --scope project
 ```
 
@@ -59,7 +57,7 @@ rpi skills list --scope project
 - `<领域>.json`：领域发行清单（名称、版本、资产、SHA-256）
 - `index.json`：标签与各领域清单索引
 
-例如 Rust 领域的包名是 `rust`。发布后可用 `rpi skills install <技能名> --version <版本>` 安装。
+rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
 
 ### CDN 镜像
 
@@ -83,7 +81,7 @@ https://assets.bigfisharc.cn/rpi-skills/releases/<标签>/
 发布物可以直接作为领域 Package 安装：
 
 ```sh
-rpi package install <清单名> --manifest <release>/<领域>.json
+rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
 ```
 
 随后在精确资源配置中选择 `main_package`（对应包名和 `scope: "global"`），并启用 `read` 工具让模型读取技能。
@@ -93,7 +91,7 @@ rpi package install <清单名> --manifest <release>/<领域>.json
 第三方可以：
 
 1. 把技能目录放进自己的项目 `.rpi/skills/`，或通过 `skillDirs` 指定目录；
-2. 用 `rpi skills install NAME --path <目录> --scope project|global` 安装；
+2. 用 `rpi import skill NAME --path <目录> --scope project|global` 安装；
 3. 把技能与指令、命令、扩展组合为 Agent Package 发布（见 [Agent Package 打包与发布](/packages/authoring)）。
 
 ## 相关阅读

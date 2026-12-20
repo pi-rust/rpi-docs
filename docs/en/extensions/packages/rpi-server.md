@@ -8,9 +8,15 @@ The `rpi-server` extension listens for network connections, authenticates client
 | Remote terminal | Built-in `rpi --connect` client | Connects over TCP, renders remote output, and forwards user input |
 | Agent execution | `rpi --mode rpc` child on the server | Each `start_session` creates a separate process using the server's project, model, and tools |
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-server --github pi-rust/rpi-extension --version 0.3.15
+```
+
 ## Start a listener and choose a transport {#transport}
 
-[Configure a model](/en/rpi/configuration) on the server and run `rpi install rpi-server --github pi-rust/rpi-extension`. Choose one option below and leave the server running. Check `address`, `transport`, and `state` in the startup output.
+[Configure a model](/en/rpi/configuration) on the server. Choose one option below and leave the server running. Check `address`, `transport`, and `state` in the startup output.
 
 | Use case | Start command | Client framing |
 | --- | --- | --- |
@@ -152,8 +158,6 @@ For Rust integrations, [`ManagedConnection::connect_with_retry`](https://github.
 | Official catalog version | `0.3.15` |
 | Latest crates.io version | `0.3.15` |
 | Source | [packages/rpi-server](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-server) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-server/README.md) · [crates.io](https://crates.io/crates/rpi-server) |
-| Installation (recommended) | `rpi install rpi-server` |
-| Installation (official repo / specific version) | `rpi install rpi-server --github pi-rust/rpi-extension --version 0.3.15` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

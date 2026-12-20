@@ -7,7 +7,7 @@ Indexes the project through the local [CodeGraph](https://www.npmjs.com/package/
 ### Installation
 
 ```sh
-rpi install rpi-codegraph
+rpi install rpi-codegraph --github pi-rust/rpi-extension --version 0.1.13
 npm install -g @colbymchenry/codegraph
 ```
 

@@ -43,9 +43,7 @@ rpi --project-only
 Or install a specific skill directory directly in the target project:
 
 ```sh
-rpi skills install my-skill \
-  --path /path/to/rpi-skills/skills/<domain>/my-skill \
-  --scope project
+rpi import skill my-skill --path ./my-skill --scope project
 rpi skills list --scope project
 ```
 
@@ -59,7 +57,7 @@ The GitHub Actions workflow in `rpi-skills` validates and packages on PRs; after
 - `<domain>.json`: domain release manifest (name, version, asset, SHA-256)
 - `index.json`: tag and domain manifest index
 
-For example, the Rust domain package name is `rust`. After release, install with `rpi skills install <skill-name> --version <version>`.
+For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
 
 ### CDN Mirroring
 
@@ -83,7 +81,7 @@ The pipeline downloads each CDN file to verify its SHA-256, and finally verifies
 Release artifacts can be installed directly as a domain Package:
 
 ```sh
-rpi package install <manifest-name> --manifest <release>/<domain>.json
+rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
 ```
 
 Then select `main_package` (corresponding to the package name and `scope: "global"`) in the exact resource configuration, and enable the `read` tool so the model can read skills.
@@ -93,7 +91,7 @@ Then select `main_package` (corresponding to the package name and `scope: "globa
 Third parties can:
 
 1. Place skill directories in their own project's `.rpi/skills/`, or specify directories via `skillDirs`;
-2. Install with `rpi skills install NAME --path <directory> --scope project|global`;
+2. Install with `rpi import skill NAME --path <directory> --scope project|global`;
 3. Combine skills with instructions, commands, and extensions into an Agent Package and publish it (see [Agent Package Packaging and Release](/en/packages/authoring)).
 
 ## Related Reading

@@ -2,6 +2,12 @@
 
 `rpi-office` uses the pi-for-office task pane add-in and a local loopback WebSocket bridge (protocol v3) to let rpi read and edit currently open Excel, Word, and PowerPoint documents. The extension includes an Office.js operations capability catalog; the add-in must be installed or sideloaded separately.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.4` |
 | Latest crates.io version | `0.1.4` |
 | Source | [packages/rpi-office](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-office) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-office/README.md) · [crates.io](https://crates.io/crates/rpi-office) |
-| Install (recommended) | `rpi install rpi-office` |
-| Install (official repo / specific version) | `rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -28,10 +32,6 @@
 > Download data comes from statistical snapshots of the crates.io API and GitHub Releases API and keeps changing as releases and usage continue. For live data, visit the crates.io page or the GitHub Release page listed above.
 
 ## Installation and Connection
-
-```sh
-rpi install rpi-office
-```
 
 1. Install or sideload the [pi-for-office](https://github.com/dieuluucanh/pi-for-office) add-in separately.
 2. Restart rpi and run `/office connect` in an interactive session (default port 38617).

@@ -4,15 +4,13 @@
 
 ## 快速安装
 
-```sh
-# 从 crates.io 解析最新稳定版并安装预编译扩展
-rpi install <名称>
+下面示例安装 `rpi-todo`。其他扩展请打开下表的详情页，复制对应的安装命令。
 
-# 显式从官方仓库安装 / 固定版本
-rpi install <名称> --github pi-rust/rpi-extension --version <版本>
+```sh
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
 
-安装器会解析 crates.io 版本与仓库，读取 `<名称>-v<版本>` Release 的 `rpi-extension.json`，按当前平台三元组选择归档，校验归档与动态库 SHA-256、平台架构和 SDK ABI 后，以事务方式写入 `~/.rpi/agent/extensions`。详见 [扩展概览与安装](/extensions/)。
+`--github` 直接指定扩展仓库，`--version` 使用扩展自己的版本号。安装器读取对应标签的 `rpi-extension.json`，选择当前平台并校验归档、动态库和 SDK ABI。重启 rpi 后加载。省略版本时只选择稳定标签，安装 `rpi-web` 预览版需保留版本号。详见[扩展安装机制](./index.md#安装机制)。
 
 ## 目录统计快照
 

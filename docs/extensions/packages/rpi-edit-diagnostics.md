@@ -2,6 +2,12 @@
 
 `rpi-edit-diagnostics` 注册一个同名 `edit` 工具，覆盖内置实现。工具名、Schema 形状与 `oldText` / `newText` / `replaceAll` 字段保持不变，但匹配失败时像编译器一样报告最近的真实文本、精确差异与行号，而不是猜测位置直接改写。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-edit-diagnostics --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.6` |
 | crates.io 最新版本 | `0.1.6` |
 | 源码 | [packages/rpi-edit-diagnostics](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-edit-diagnostics) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-edit-diagnostics/README.md) · [crates.io](https://crates.io/crates/rpi-edit-diagnostics) |
-| 安装（推荐） | `rpi install rpi-edit-diagnostics` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-edit-diagnostics --github pi-rust/rpi-extension --version 0.1.6` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

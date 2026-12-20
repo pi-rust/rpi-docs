@@ -2,6 +2,12 @@
 
 `rpi-codegraph` 通过本地 CodeGraph CLI 索引并同步项目，让模型使用 8 个 `codegraph_*` 工具查询符号、调用关系、依赖影响、源码探索与索引状态。每次调用都会自动初始化并同步索引。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-codegraph --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.13` |
 | crates.io 最新版本 | `0.1.13` |
 | 源码 | [packages/rpi-codegraph](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-codegraph) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-codegraph/README.md) · [crates.io](https://crates.io/crates/rpi-codegraph) |
-| 安装（推荐） | `rpi install rpi-codegraph` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-codegraph --github pi-rust/rpi-extension --version 0.1.13` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -30,7 +34,6 @@
 ## 前置要求与安装
 
 ```sh
-rpi install rpi-codegraph
 npm install -g @colbymchenry/codegraph
 ```
 

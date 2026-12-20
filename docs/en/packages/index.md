@@ -27,7 +27,7 @@ When installing extensions or skills individually, users need to assemble instru
 
 - Contents: `instructions/SYSTEM.md`, `commands/rpi-help.md`, skill `rpi-help` (including `references/SOURCES.md`, `HELP.md`, `TOOLS.md`).
 - Tools: `read`, `docs`, `bash`; command: `rpi-help` (`question` argument).
-- Install: `rpi package install rpi-help --path "$PWD/packages/rpi-help" --scope global --version 0.1.0` or, once released, install by name.
+- Install the release with `rpi package install rpi-help --version 0.1.0`.
 - Maintenance: use `python3 scripts/sync_help_reference.py --workspace /path/to/rpi-projects` to update the snapshots of upstream docs and source index.
 
 ### rpi-devflow
@@ -51,27 +51,33 @@ When installing extensions or skills individually, users need to assemble instru
 
 ## Installation and Management
 
+Choose one installation source. These examples use `rpi-help`.
+
 ```sh
-# Install from a published release (global scope by default)
-rpi install NAME --kind package
-rpi package install NAME
-
-# Specify a version / release manifest
-rpi package install NAME --version 0.1.0
-rpi package install NAME --manifest https://example.com/release.json
-
-# Install from local source
-rpi package install NAME --path "$PWD/packages/NAME" --scope global --version 0.1.0
-
-# Manage snapshots
-rpi package list --scope global
-rpi package inspect NAME --scope global
-rpi package update NAME --scope global
-rpi package reinstall NAME --scope global
-rpi package uninstall NAME --scope global
-rpi package recover --scope global
+rpi package install rpi-help --version 0.1.0
 ```
 
+If the GitHub download times out, use the official mirror for this release.
+
+```sh
+rpi package install rpi-help --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-help-v0.1.0/release.json
+```
+
+For a local snapshot, run this from the root of a [rpi-package](https://github.com/pi-rust/rpi-package) checkout.
+
+```sh
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
+```
+
+Check the installed resource and version.
+
+```sh
+rpi package inspect rpi-help --scope global
+```
+
+- Named and manifest installs are global. Use either `--manifest` or `--version`. For a named install, update with `rpi package update rpi-help --scope global`. For a custom manifest, supply `--manifest` again when updating.
+- Reinstalling a local snapshot requires its source directory, for example `rpi package reinstall rpi-help --path ./packages/rpi-help --scope global --version 0.1.0`.
+- To uninstall, use `rpi package uninstall rpi-help --scope global`. Use `rpi package recover --scope global` only for interrupted transactions.
 - When `--kind` is omitted, `rpi install NAME` queries both Agent Packages and extensions; if both have a release with the same name, use `--kind package` or `--kind extension`.
 - Package snapshots are immutable copies; install, update, and remove operations use leases and rollback logs; resource changes only affect subsequent starts.
 - Scopes: `--scope global` installs to `~/.rpi/agent/packages/NAME/`; `project` installs to `<cwd>/.rpi/packages/NAME/`.
@@ -150,10 +156,10 @@ For all fields, `extensions.lock.json`, the build script (`scripts/build_package
 
 | Concept | Contents | Installation | Where Used |
 | --- | --- | --- | --- |
-| Agent Package | Primary package: a combination of instructions, skills, commands, and optional extensions | `rpi install NAME --kind package` / `rpi package install` | rpi sessions, WorkrPi resource configuration, `rpi run package` |
-| Skill | A single `SKILL.md` skill directory | `rpi skills install NAME` / `rpi import skill` | Automatic/explicit invocation in sessions |
-| Extension | Rust `cdylib` that adds tools/commands/Providers/services | `rpi install NAME` | Global or project resources |
-| WorkrPi desktop plugin | TAR archive: desktop UI contributions + optional resources | WorkrPi TAR import / `rpi-work install` | WorkrPi desktop workbench |
+| Agent Package | Primary package: a combination of instructions, skills, commands, and optional extensions | `rpi install NAME --kind package` / `rpi package install NAME` | rpi sessions, WorkrPi resource configuration, `rpi run package` |
+| Skill | A single `SKILL.md` skill directory | `rpi install NAME --kind skill --version 0.1.4` / `rpi import skill` | Automatic/explicit invocation in sessions |
+| Extension | Rust `cdylib` that adds tools/commands/Providers/services | `rpi install NAME --kind extension` | Global prebuilt extensions |
+| WorkrPi desktop plugin | TAR archive: desktop UI contributions + optional resources | WorkrPi TAR import / `rpi-work install ./plugin.tar` | WorkrPi desktop workbench |
 
 ## Related Reading
 

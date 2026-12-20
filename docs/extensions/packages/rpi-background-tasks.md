@@ -2,6 +2,12 @@
 
 `rpi-background-tasks` 让长命令（开发服务器、监听进程、大型构建、完整测试套件）在工具调用返回后继续运行：`background` 启动并立即返回任务 ID，`jobs` 用于列出、读取最近输出或停止任务。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-background-tasks --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.6` |
 | crates.io 最新版本 | `0.1.6` |
 | 源码 | [packages/rpi-background-tasks](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-background-tasks) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-background-tasks/README.md) · [crates.io](https://crates.io/crates/rpi-background-tasks) |
-| 安装（推荐） | `rpi install rpi-background-tasks` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-background-tasks --github pi-rust/rpi-extension --version 0.1.6` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

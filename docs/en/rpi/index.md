@@ -20,7 +20,7 @@
 
 | Goal | Dependencies | Entry point |
 | --- | --- | --- |
-| Use the terminal Agent directly | None (install `rpi-cli`) | `rpi` |
+| Use the terminal Agent directly | None (install `rpi`) | `rpi` |
 | Embed an Agent in your own process | `rpi-agent` + `rpi-ai` + `rpi-tools` | `AgentBuilder` + event subscription |
 | Write extensions reused across sessions | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
@@ -63,7 +63,7 @@ All three share the same implementation: debug tools in an embedded Agent first,
 
 - Resource types: extensions, Agent Packages, skills, prompt templates, and themes.
 - Locations: project `.rpi/` and global `~/.rpi/agent/`; project resources win on name conflicts.
-- Installation: `rpi install` (prebuilt/packages/skills), `rpi import` (local skill directories, compiled extensions, unpacked packages), `rpi skills install`, `rpi extension update`; scope via `--scope project|global` (default global).
+- Use `rpi install` for releases and `rpi import` for local snapshots. Prebuilt extensions and published packages install globally. Skills support `--scope project`. Local imports require an explicit scope.
 - Snapshots and transactions: `rpi package list|inspect|update|reinstall|remove|recover`, with resource leases and rollback logs.
 - Exact resource mode: `--resource-config FILE`, `main_package`, instruction allowlist, and exact tool sets.
 - See [Resource Management](/en/rpi/resources) for details.
@@ -107,20 +107,11 @@ For a minimal example, offline testing with the faux provider, and tool and Prov
 
 ## Installation Overview
 
-```sh
-# Prebuilt script (macOS / Linux)
-curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
+On macOS or Linux, install rpi 1.4.0 into `~/.local/bin` with the command below. See [Installation and First Run](/en/rpi/getting-started) for npm (Node.js 20+), Cargo and Windows instructions.
 
-# Cargo (Rust 1.88+)
-cargo install rpi-cli
+<<< @/snippets/install-rpi.sh
 
-# npm (Node.js 20+)
-npm install -g --foreground-scripts @bigfishnpm/rpi
-
-# See the installation docs for Homebrew (Apple silicon macOS / Linux) and Scoop (Windows)
-```
-
-For the Windows PowerShell install script, versions, custom Providers, and common questions, see [Installation & First Run](/en/rpi/getting-started).
+The command sets `PATH` for this terminal. Add `~/.local/bin` to your shell startup configuration and check that `rpi --version` prints `rpi 1.4.0` in a new terminal.
 
 ## Documentation Map
 

@@ -2,6 +2,12 @@
 
 `rpi-websearch` 提供无 API Key 的公开参考查询工具 `websearch`：默认使用 DuckDuckGo Instant Answer 并在结果不足时用英文 Wikipedia 补充；`github` 来源使用 GitHub 公共未认证 REST 搜索。它不是完整通用搜索，也不是交互式浏览器。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-websearch --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.13` |
 | crates.io 最新版本 | `0.1.13` |
 | 源码 | [packages/rpi-websearch](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-websearch) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-websearch/README.md) · [crates.io](https://crates.io/crates/rpi-websearch) |
-| 安装（推荐） | `rpi install rpi-websearch` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-websearch --github pi-rust/rpi-extension --version 0.1.13` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

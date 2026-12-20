@@ -2,6 +2,12 @@
 
 `rpi-acp` lets rpi run as an external Agent in Zed, Open WebUI Computer, or other clients that support the Agent Client Protocol (ACP), providing streaming replies, tool-call interaction, permission requests, session persistence, resume, and cancellation.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.29` |
 | Latest version on crates.io | `0.2.29` |
 | Source | [packages/rpi-acp](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-acp) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-acp/README.md) · [crates.io](https://crates.io/crates/rpi-acp) |
-| Install (recommended) | `rpi install rpi-acp` |
-| Install (official repo / specific version) | `rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -39,12 +43,6 @@
 - **Tool-name fidelity**: Native programmatic tool names are preserved verbatim in `ToolCall.name` and updates without inventing aliases; missing, null, or non-string names are omitted.
 
 ## Installation and Integration
-
-```sh
-rpi install rpi-acp
-# or from repository source
-task install
-```
 
 **Zed**: Add a custom external Agent in Zed's `settings.json` (`agent: open settings` → External Agents → Add Agent → Custom):
 

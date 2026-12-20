@@ -1,6 +1,12 @@
 # 技能目录
 
-本页列出 `rpi-skills` 四个业务域中的全部 54 个技能。安装方式见 [技能概览](./index.md#安装技能)：已发布技能可用 `rpi skills install <名称>`，本地目录可用 `rpi skills install <名称> --path <目录> --scope project`。
+本页列出 `rpi-skills` 四个业务域中的全部 54 个技能。安装方式见 [技能概览](./index.md#安装技能)。
+
+rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
+
+```sh
+rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
+```
 
 ## rpi
 

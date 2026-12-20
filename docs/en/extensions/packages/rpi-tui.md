@@ -2,6 +2,12 @@
 
 `rpi-tui` is the recommended terminal frontend for driving native `rpi --mode rpc` sessions. It handles the editor, input loop, completion, and rendering, while the Agent, tools, permissions, and conversation records remain owned by the native RPC host, sharing `rpi-extcore`'s session and event services with Web and ACP.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.24.4` |
 | Latest crates.io version | `1.4.0` |
 | Source | [packages/rpi-tui](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-tui) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-tui/README.md) · [crates.io](https://crates.io/crates/rpi-tui) |
-| Installation (recommended) | `rpi install rpi-tui` |
-| Installation (official repo / specific version) | `rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4` |
 | Official build platforms | 5: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Version
@@ -25,7 +29,7 @@
 | Release published | 2026-12-15 |
 | Statistics as of | 2026-12-20 |
 
-> Version note: the latest version on crates.io is `1.4.0`, while the version currently recorded in the official catalog is `0.24.4`; the prebuilt Release (`rpi-tui-v0.24.4`) corresponds to the catalog version. To install a pinned version, use `--version 0.24.4`; without `--github`, `rpi install rpi-tui` resolves the latest stable version from crates.io.
+> For prebuilt `rpi-tui` installs, rpi 1.4.0 defaults to the official extension repository. The `rpi-tui 1.4.0` crate is the host terminal library. The extension has its own versions.
 
 > Download data comes from statistical snapshots of the crates.io API and GitHub Releases API and changes continuously with releases and usage. For real-time data, visit the crates.io page or GitHub Release page above.
 
@@ -45,10 +49,10 @@
 ## Launch Methods and Common Options
 
 ```sh
-# Install and launch
-rpi install rpi-tui
 rpi
+```
 
+```sh
 # Run from source (requires a configured model and rpi)
 cargo build --locked --manifest-path packages/rpi-tui/Cargo.toml
 ./target/debug/rpi-tui --rpi /path/to/rpi

@@ -2,6 +2,12 @@
 
 `rpi-mcp-adapter` 让 rpi 消费 MCP（Model Context Protocol）服务器：通过持久 stdio 或 Streamable HTTP 连接，把远程工具、资源和更新转换为模型可调用工具。共享连接运行时由 `rpi-mcp-core` 提供，负责连接、资源订阅、有界队列、取消与进程树清理。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-mcp-adapter --github pi-rust/rpi-extension --version 0.2.17
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.17` |
 | crates.io 最新版本 | `0.2.17` |
 | 源码 | [packages/rpi-mcp-adapter](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-mcp-adapter) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-mcp-adapter/README.md) · [crates.io](https://crates.io/crates/rpi-mcp-adapter) |
-| 安装（推荐） | `rpi install rpi-mcp-adapter` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-mcp-adapter --github pi-rust/rpi-extension --version 0.2.17` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

@@ -43,20 +43,21 @@ Plugins with only UI contributions and no native resources can be registered dir
 
 ### Installing with the CLI
 
+Download the `rpi-work-cli-*` archive for your platform from [WorkrPi v0.1.71](https://github.com/pi-rust/rpi-work/releases/tag/v0.1.71). Verify it against the matching `.sha256`, extract it and add the directory containing `rpi-work` to `PATH`. Check with `rpi-work --help`.
+
+Use `rpi-work search review` to confirm the review plugin is in the active index. Install it by short name.
+
 ```sh
-rpi-work search review
 rpi-work install review-workbench
-rpi-work install ./review-workbench.tar
 rpi-work list
-rpi-work update review-workbench
-rpi-work update --all
-rpi-work remove review-workbench
 ```
 
-Plugins with panel permissions can be granted authorization during installation:
+If the plugin is missing from the index, download its TAR from [plugin releases](https://github.com/pi-rust/rpi-plugins/releases), verify the SHA-256 and run `rpi-work install ./filename.tar` with the actual filename from the download directory. Use `rpi-work update review-workbench` to update it or `rpi-work remove review-workbench` to remove it.
+
+For example, download and verify the TAR from [Token Usage 1.2.2](https://github.com/pi-rust/rpi-plugins/releases/tag/token-usage-v1.2.2), then grant the required permissions from the download directory.
 
 ```sh
-rpi-work install token-usage-1.2.2.tar \
+rpi-work install ./token-usage-1.2.2.tar \
   --grant-panel desktop.usageNodes \
   --grant-panel desktop.queryUsageEntries \
   --grant-panel desktop.storage.get \

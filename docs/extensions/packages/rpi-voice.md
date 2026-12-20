@@ -2,6 +2,12 @@
 
 `rpi-voice` 为现有终端会话叠加语音能力：助手回复可以用 Microsoft Edge TTS 朗读（可选自动朗读），用户可以用 `/voice` 录音或按键说话（PTT）把语音转写为草稿或直接发送，默认使用嵌入式 SenseVoice 离线识别。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-voice --github pi-rust/rpi-extension --version 0.3.20
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.3.20` |
 | crates.io 最新版本 | `0.3.20` |
 | 源码 | [packages/rpi-voice](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-voice) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-voice/README.md) · [crates.io](https://crates.io/crates/rpi-voice) |
-| 安装（推荐） | `rpi install rpi-voice` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-voice --github pi-rust/rpi-extension --version 0.3.20` |
 | 官方构建平台 | 5 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

@@ -57,7 +57,7 @@
 把 rpi 发布为 MCP 服务器，与 `rpi-mcp-adapter` 方向相反。
 
 ```sh
-rpi install rpi-mcp-server
+rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11
 rpi --mcp                                     # stdio（原生扩展入口）
 rpi-mcp-bridge --cwd /path/to/workspace       # 推荐的 stdio 入口
 rpi-mcp-bridge --http 127.0.0.1:8080          # Streamable HTTP，端点 /mcp
@@ -188,7 +188,7 @@ rpi --im-message-server --im-profile feishu-main
 | `openai-codex` | 多个模型 | 仅 OAuth |
 
 ```sh
-rpi install rpi-provider
+rpi install rpi-provider --github pi-rust/rpi-extension --version 0.1.17
 rpi --list-models
 rpi auth login --provider deepseek
 rpi auth check --provider deepseek --json
@@ -245,7 +245,7 @@ WorkrPi 用户也可以在「设置 → 模型 → 添加供应商」中使用�
 ### 使用
 
 1. 单独安装或旁加载 [pi-for-office](https://github.com/dieuluucanh/pi-for-office) 加载项。
-2. 运行 `rpi install rpi-office` 并重启 rpi。
+2. 运行 `rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4` 并重启 rpi。
 3. 在 rpi 会话中运行 `/office connect`（默认端口 38617）。
 4. 在 Office 任务窗格「Settings → Connections → Local Pi agent」填入该端口。
 5. 用 `curl http://127.0.0.1:38617/health` 检查监听器和已连接窗格。
@@ -267,7 +267,7 @@ WorkrPi 用户也可以在「设置 → 模型 → 添加供应商」中使用�
 把会话、模型、工具、轮次和压缩事件上报 Langfuse（OTLP over HTTP JSON）。
 
 ```sh
-rpi install rpi-langfuse
+rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11
 export LANGFUSE_PUBLIC_KEY='<public-key>'
 export LANGFUSE_SECRET_KEY='<secret-key>'
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # 可选

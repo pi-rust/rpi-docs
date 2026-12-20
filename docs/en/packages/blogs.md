@@ -4,10 +4,24 @@
 
 ## Installation and Usage
 
+The release supports Apple Silicon macOS and Windows x64. Open a terminal in your writing project.
+
 ```sh
-python3 scripts/build_package.py blogs --out dist
-rpi install package blogs
-cd ~/work/blogs
+rpi package install blogs --version 0.1.0
+```
+
+If the GitHub download times out, use the official mirror for this release.
+
+```sh
+rpi package install blogs --manifest https://assets.bigfisharc.cn/rpi-package/releases/blogs-v0.1.0/release.json
+```
+
+On a slow connection, download `release.json` and the ZIP for your platform from [blogs-v0.1.0](https://github.com/pi-rust/rpi-package/releases/tag/blogs-v0.1.0). Put both files in an empty directory under their original names and run `python3 -m http.server 8000 --bind 127.0.0.1` there. In your project terminal, run `rpi package install blogs --manifest http://127.0.0.1:8000/release.json`, then stop the server.
+
+After installation, inspect the package and start a JSONL RPC session.
+
+```sh
+rpi package inspect blogs --scope global
 rpi run package blogs
 ```
 

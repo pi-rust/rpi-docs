@@ -2,6 +2,12 @@
 
 `rpi-codemode` 在当前调用的工具目录上执行有界的 JavaScript 异步函数体：QuickJS 运行在扩展内部，通过宿主 ToolProgram 桥调用原生工具，用代码组合多步探索、并行读取与结构化汇总。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-codemode --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.21` |
 | crates.io 最新版本 | `0.1.21` |
 | 源码 | [packages/rpi-codemode](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-codemode) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-codemode/README.md) · [crates.io](https://crates.io/crates/rpi-codemode) |
-| 安装（推荐） | `rpi install rpi-codemode` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-codemode --github pi-rust/rpi-extension --version 0.1.21` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

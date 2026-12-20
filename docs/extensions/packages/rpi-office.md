@@ -2,6 +2,12 @@
 
 `rpi-office` 通过 pi-for-office 任务窗格加载项与本地回环 WebSocket 桥（协议 v3），让 rpi 读取和编辑当前打开的 Excel、Word 与 PowerPoint 文档。扩展内包含 Office.js 操作能力目录，加载项需单独安装或旁加载。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.4` |
 | crates.io 最新版本 | `0.1.4` |
 | 源码 | [packages/rpi-office](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-office) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-office/README.md) · [crates.io](https://crates.io/crates/rpi-office) |
-| 安装（推荐） | `rpi install rpi-office` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-office --github pi-rust/rpi-extension --version 0.1.4` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -28,10 +32,6 @@
 > 下载量数据来自 crates.io API 与 GitHub Releases API 的统计快照，会随发布和使用持续变化。实时数据可访问上述 crates.io 页面或 GitHub Release 页查看。
 
 ## 安装与连接
-
-```sh
-rpi install rpi-office
-```
 
 1. 单独安装或旁加载 [pi-for-office](https://github.com/dieuluucanh/pi-for-office) 加载项。
 2. 重启 rpi，在交互会话中运行 `/office connect`（默认端口 38617）。

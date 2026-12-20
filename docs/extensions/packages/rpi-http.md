@@ -2,6 +2,12 @@
 
 `rpi-http` 以 HTTP/SSE API 提供共享运行时（无前端）。扩展入口 `rpi --http` 与独立可执行文件 `rpi-http-service` 共用 `rpi-httpcore` 的配置、路由、Cookie 认证和 Host/Origin 检查。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.16` |
 | crates.io 最新版本 | `0.2.16` |
 | 源码 | [packages/rpi-http](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-http) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-http/README.md) · [crates.io](https://crates.io/crates/rpi-http) |
-| 安装（推荐） | `rpi install rpi-http` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -30,7 +34,6 @@
 ## 启动与配置
 
 ```sh
-rpi install rpi-http
 rpi --http --bind 127.0.0.1 --port 3030
 rpi --http=/path/to/http.json --port 3031
 rpi --http=help

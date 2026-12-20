@@ -8,9 +8,15 @@
 | 远程终端 | rpi 自带的 `--connect` 客户端 | 通过 TCP 连接，显示远端输出并转发用户输入 |
 | Agent 执行 | 服务端的 `rpi --mode rpc` 子进程 | 每次 `start_session` 启动一个独立进程，使用服务端项目、模型和工具 |
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-server --github pi-rust/rpi-extension --version 0.3.15
+```
+
 ## 启动监听器与选择传输 {#transport}
 
-先在服务端[配置模型](/rpi/configuration)并运行 `rpi install rpi-server --github pi-rust/rpi-extension`。选择下表中的一种方式启动，保持服务端进程运行。启动成功后检查输出中的 `address`、`transport` 和 `state`。
+在服务端[配置模型](/rpi/configuration)。选择下表中的一种方式启动，保持服务端进程运行。启动成功后检查输出中的 `address`、`transport` 和 `state`。
 
 | 场景 | 启动方式 | 客户端如何发送消息 |
 | --- | --- | --- |
@@ -152,8 +158,6 @@ rpi --server --server-ws --port 9802 \
 | 官方目录版本 | `0.3.15` |
 | crates.io 最新版本 | `0.3.15` |
 | 源码 | [packages/rpi-server](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-server) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-server/README.md) · [crates.io](https://crates.io/crates/rpi-server) |
-| 安装（推荐） | `rpi install rpi-server` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-server --github pi-rust/rpi-extension --version 0.3.15` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

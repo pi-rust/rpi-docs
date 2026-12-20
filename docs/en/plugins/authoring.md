@@ -214,10 +214,11 @@ Stable releases require complete screenshots; preview versions can release the i
 
 Import the TAR in WorkrPi "Settings → Integrations → Resource Catalog → Installed → Plugins", or:
 
+The filename below uses the sample manifest ID, version and `--target` above. Substitute the actual file name in `dist/`.
+
 ```sh
-rpi-work install ./my-plugin-local.tar
+rpi-work install ./dist/review-workbench-0.1.2-macos-aarch64-local.tar
 rpi-work list
-rpi-work remove my-plugin
 ```
 
 During installation, verify the ID, version, scope, archive SHA-256, bundled resources, and permissions. When upgrading, increment the manifest version; if you changed a native resource with the same name, first handle existing versions and references through the rpi native resource manager, or use a new resource name.

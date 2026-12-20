@@ -2,6 +2,12 @@
 
 `rpi-ask-user` 提供 `ask_user` 工具，用于工作流需要用户明确决策的场景：可以提问单个问题或最多 3 个顺序问题，支持选项、多选、自由文本与确认，并返回结构化答案。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-ask-user --github pi-rust/rpi-extension --version 0.1.14
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.14` |
 | crates.io 最新版本 | `0.1.14` |
 | 源码 | [packages/rpi-ask-user](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-ask-user) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-ask-user/README.md) · [crates.io](https://crates.io/crates/rpi-ask-user) |
-| 安装（推荐） | `rpi install rpi-ask-user` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-ask-user --github pi-rust/rpi-extension --version 0.1.14` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

@@ -2,6 +2,12 @@
 
 `rpi-webfetch` provides the `webfetch` tool to retrieve bounded text from public HTTP(S) URLs. It requires no API key, browser session, or JavaScript execution; results are truncated by a character budget, making it suitable for letting the model quickly read public page excerpts.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-webfetch --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.13` |
 | Latest crates.io version | `0.1.13` |
 | Source | [packages/rpi-webfetch](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-webfetch) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-webfetch/README.md) · [crates.io](https://crates.io/crates/rpi-webfetch) |
-| Installation (recommended) | `rpi install rpi-webfetch` |
-| Installation (official repo / specific version) | `rpi install rpi-webfetch --github pi-rust/rpi-extension --version 0.1.13` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Version

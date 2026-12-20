@@ -2,6 +2,12 @@
 
 `rpi-todo` 为当前会话提供 Pi 兼容的待办清单：模型用 `todo` 工具跟踪待处理、进行中和已完成的任务，用户可用 `/todos` 查看同一分支的状态。状态保存在会话分支中，fork 与分支切换各自恢复。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.3.7` |
 | crates.io 最新版本 | `0.3.7` |
 | 源码 | [packages/rpi-todo](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-todo) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-todo/README.md) · [crates.io](https://crates.io/crates/rpi-todo) |
-| 安装（推荐） | `rpi install rpi-todo` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

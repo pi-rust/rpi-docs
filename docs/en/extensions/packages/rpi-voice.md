@@ -2,6 +2,12 @@
 
 `rpi-voice` layers voice capabilities onto an existing terminal session: assistant replies can be read aloud with Microsoft Edge TTS (optionally auto-read), and users can record with `/voice` or use push-to-talk (PTT) to transcribe speech into a draft or send it directly, using embedded SenseVoice offline recognition by default.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-voice --github pi-rust/rpi-extension --version 0.3.20
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.3.20` |
 | Latest crates.io version | `0.3.20` |
 | Source | [packages/rpi-voice](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-voice) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-voice/README.md) · [crates.io](https://crates.io/crates/rpi-voice) |
-| Installation (recommended) | `rpi install rpi-voice` |
-| Installation (official repo / specific version) | `rpi install rpi-voice --github pi-rust/rpi-extension --version 0.3.20` |
 | Official build platforms | 5: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Version

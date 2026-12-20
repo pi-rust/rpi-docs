@@ -2,6 +2,12 @@
 
 Before potentially dangerous tools (`bash`, `write`, `edit`) execute, `rpi-permission-gate` requests user confirmation through a host extension UI dialog; if the user declines, the call is blocked. It is a generic policy layer that relies only on the host's `on("tool_call")` veto and `UiDialog` capability.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-permission-gate --github pi-rust/rpi-extension --version 0.1.8
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@ Before potentially dangerous tools (`bash`, `write`, `edit`) execute, `rpi-permi
 | Official catalog version | `0.1.8` |
 | Latest crates.io version | `0.1.8` |
 | Source | [packages/rpi-permission-gate](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-permission-gate) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-permission-gate/README.md) · [crates.io](https://crates.io/crates/rpi-permission-gate) |
-| Installation (recommended) | `rpi install rpi-permission-gate` |
-| Installation (official repo / specific version) | `rpi install rpi-permission-gate --github pi-rust/rpi-extension --version 0.1.8` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

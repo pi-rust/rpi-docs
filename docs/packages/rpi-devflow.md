@@ -10,7 +10,13 @@
 ## 安装
 
 ```sh
-rpi package install rpi-devflow
+rpi package install rpi-devflow --version 0.1.0
+```
+
+如果 GitHub 下载超时，可改用该版本的官方镜像清单。
+
+```sh
+rpi package install rpi-devflow --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-devflow-v0.1.0/release.json
 ```
 
 带预构建扩展的归档支持 Apple Silicon macOS（`aarch64-apple-darwin`）和 Windows x64（`x86_64-pc-windows-msvc`）。本地构建：

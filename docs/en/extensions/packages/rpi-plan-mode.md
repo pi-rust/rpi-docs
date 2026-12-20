@@ -2,6 +2,12 @@
 
 `rpi-plan-mode` adds a CodeX-like plan mode to rpi: first explore requirements read-only, then submit a reviewable Markdown implementation plan, without modifying code during planning. It is a design/approval workflow, not a task scheduler, sub-agent dispatcher, or execution orchestration DAG.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-plan-mode --github pi-rust/rpi-extension --version 0.2.6
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.6` |
 | Latest crates.io version | `0.2.6` |
 | Source | [packages/rpi-plan-mode](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-plan-mode) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-plan-mode/README.md) · [crates.io](https://crates.io/crates/rpi-plan-mode) |
-| Installation (recommended) | `rpi install rpi-plan-mode` |
-| Installation (official repo / specific version) | `rpi install rpi-plan-mode --github pi-rust/rpi-extension --version 0.2.6` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

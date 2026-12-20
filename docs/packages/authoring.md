@@ -148,18 +148,19 @@ python3 scripts/build_package.py blogs --out dist
 
 ## 本地安装与验证
 
+以 `rpi-help` 为例，在 `rpi-package` 仓库根目录中从源码导入。
+
 ```sh
-# 直接安装本地源码
-rpi package install NAME --path "$PWD/packages/NAME" --scope global --version 0.1.0
-
-# 或通过本机 HTTP 提供归档目录，使用 release.json
-rpi package install NAME --manifest http://127.0.0.1:8000/release.json
-
-# 查看与卸载
-rpi package list --scope global
-rpi package inspect NAME --scope global
-rpi package uninstall NAME --scope global
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
 ```
+
+要测试发行归档，可改为在含 `release.json` 与 ZIP 的构建目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，再在另一终端安装。
+
+```sh
+rpi package install rpi-help --manifest http://127.0.0.1:8000/release.json
+```
+
+用 `rpi package inspect rpi-help --scope global` 检查结果。完成后关闭本地服务。
 
 仓库提供终端 RPC 客户端 `scripts/package_command.py` 与冒烟脚本（如 `scripts/smoke_blogs.py`）。测试模型驱动的端到端验证时使用隔离的临时项目和会话，不要调用真实付费模型。
 

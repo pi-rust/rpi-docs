@@ -2,6 +2,12 @@
 
 `rpi-optchat` ports the OptChat memory model: it records the current session branch's messages and tool activity as an append-only log, folds it into a bounded summary view, and provides `zoom` and `search` tools plus the `/optchat` command for reviewing history. Memory is stored with the session branch and requires no background worker.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-optchat --github pi-rust/rpi-extension --version 0.1.5
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.5` |
 | Latest crates.io version | `0.1.5` |
 | Source | [packages/rpi-optchat](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-optchat) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-optchat/README.md) · [crates.io](https://crates.io/crates/rpi-optchat) |
-| Installation (recommended) | `rpi install rpi-optchat` |
-| Installation (official repo / specific version) | `rpi install rpi-optchat --github pi-rust/rpi-extension --version 0.1.5` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Versions

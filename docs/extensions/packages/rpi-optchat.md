@@ -2,6 +2,12 @@
 
 `rpi-optchat` 移植了 OptChat 的记忆模型：把当前会话分支的消息与工具活动记录为只追加日志，折叠成有界摘要视图，并提供 `zoom`、`search` 工具与 `/optchat` 命令回看历史。记忆随会话分支保存，不需要后台工作器。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-optchat --github pi-rust/rpi-extension --version 0.1.5
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.5` |
 | crates.io 最新版本 | `0.1.5` |
 | 源码 | [packages/rpi-optchat](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-optchat) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-optchat/README.md) · [crates.io](https://crates.io/crates/rpi-optchat) |
-| 安装（推荐） | `rpi install rpi-optchat` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-optchat --github pi-rust/rpi-extension --version 0.1.5` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

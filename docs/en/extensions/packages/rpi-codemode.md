@@ -2,6 +2,12 @@
 
 `rpi-codemode` executes a bounded JavaScript async function body against the tool catalog of the current call: QuickJS runs inside the extension and calls native tools through the host ToolProgram bridge, using code to compose multi-step exploration, parallel reads, and structured summaries.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-codemode --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.21` |
 | Latest version on crates.io | `0.1.21` |
 | Source | [packages/rpi-codemode](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-codemode) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-codemode/README.md) · [crates.io](https://crates.io/crates/rpi-codemode) |
-| Install (recommended) | `rpi install rpi-codemode` |
-| Install (official repo / specific version) | `rpi install rpi-codemode --github pi-rust/rpi-extension --version 0.1.21` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

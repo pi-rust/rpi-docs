@@ -2,6 +2,12 @@
 
 `rpi-subagents` 注册 `delegate_task` 工具，用宿主的 `IndependentRun` 能力在**当前宿主进程内**创建受管的内存子会话，流式返回进度并在结束时交付结构化报告。它不是子进程工具，也不创建 worktree 或文件系统沙箱。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-subagents --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.21` |
 | crates.io 最新版本 | `0.1.21` |
 | 源码 | [packages/rpi-subagents](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-subagents) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-subagents/README.md) · [crates.io](https://crates.io/crates/rpi-subagents) |
-| 安装（推荐） | `rpi install rpi-subagents` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-subagents --github pi-rust/rpi-extension --version 0.1.21` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

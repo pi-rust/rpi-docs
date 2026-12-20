@@ -148,10 +148,7 @@ The catalog discovers repositories through the `rpi-skills` topic, reads domains
 
 ```sh
 # Download and verify the ZIP, extract it, then install a single skill
-rpi skills install demo-skill --path PATH/skills/demo-skill --scope project --version 0.1.0
-
-# Published skills in the official repository can be installed directly by name
-rpi skills install NAME
+rpi import skill demo-skill --path PATH/skills/demo-skill --scope project --version 0.1.0
 ```
 
 Actually invoke the skill in a test session to confirm it works. For the official `pi-rust/rpi-skills` pipeline and layout, see [Skills Authoring and Publishing](/en/skills/authoring).

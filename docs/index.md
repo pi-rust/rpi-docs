@@ -74,11 +74,11 @@ features:
 | 组合 | 由什么组成 | 产物与入口 |
 | --- | --- | --- |
 | **核心** | Rust 库 | [SDK 集成](/rpi/sdk)：作为依赖嵌入，或由 CLI/WorkrPi 加载 |
-| **扩展** | Rust `cdylib`，增加工具、Provider、命令、事件或服务 | `rpi install <名称>`，见 [扩展目录](/extensions/catalog) |
-| **技能** | `SKILL.md` + 参考资料/脚本 | `rpi skills install`，见 [技能目录](/skills/catalog) |
+| **扩展** | Rust `cdylib`，增加工具、Provider、命令、事件或服务 | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`，见 [扩展目录](/extensions/catalog) |
+| **技能** | `SKILL.md` + 参考资料/脚本 | `rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project`，见 [技能目录](/skills/catalog) |
 | **提示词** | 常驻指令（`SYSTEM.md`/`AGENTS.md`）、prompt commands | 项目 `.rpi/` 或随 Package 分发，见 [资源管理](/rpi/resources) |
-| **Agent Package** | **技能 + 扩展 + 提示词（+ 常驻指令）** | ZIP + `rpi-package.json`；`rpi package install` 或在 WorkrPi 选择主包，见 [Packages](/packages/) |
-| **WorkrPi 桌面插件** | **Package + UI**（面板、入口、命令模板、面板权限） | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install`，见 [桌面插件](/plugins/) |
+| **Agent Package** | **技能 + 扩展 + 提示词（+ 常驻指令）** | ZIP + `rpi-package.json`；`rpi package install rpi-help --version 0.1.0` 或在 WorkrPi 选择主包，见 [Packages](/packages/) |
+| **WorkrPi 桌面插件** | **Package + UI**（面板、入口、命令模板、面板权限） | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install review-workbench`，见 [桌面插件](/plugins/) |
 | **完整 Agent** | **所有加在一起**：核心库 + 模型 + 工具 + 技能 + 扩展 + 提示词 + Package + 插件 + UI + 会话/协同 | WorkrPi 桌面/移动、`rpi` CLI、Web、IDE、MCP/A2A 服务、聊天机器人 |
 
 **一句话理解**：核心库是引擎，扩展/技能/提示词是积木，**Package 是可分发内核，插件是桌面产品化，全部组合起来就是完整 Agent**。
@@ -118,7 +118,7 @@ features:
 | 内置工具 | `read`、`bash`、`edit`、`write`、`docs`，Windows 额外提供 `powershell`；可限制或禁用工具集 | [内置工具](/rpi/guide#内置工具) |
 | 资源管理 | 扩展、Agent Package、技能、提示词、主题；项目级优先于全局；安装/导入/更新/恢复快照 | [资源管理](/rpi/resources) |
 | 远程与集成 | `rpi-server` 远程终端与 TCP/WS/WSS RPC、HTTP/SSE、MCP、ACP、A2A | [远程会话指南](/extensions/guides/remote) · [扩展](/extensions/) |
-| 扩展开发 | `rpi dev` 热重载、`rpi dev-local` 隔离调试、`rpi package link` 项目链接、`rpi install --build` | [扩展编写](/extensions/authoring) |
+| 扩展开发 | `rpi dev` 热重载、`rpi dev-local` 隔离调试、`rpi package link` 项目链接、`rpi install rpi-todo --build` | [扩展编写](/extensions/authoring) |
 | 运行生命周期 | 启动与会话、模型回合、工具审批、重试与中止、运行结果、扩展清理 | [运行生命周期](/rpi/lifecycle) · [扩展生命周期与事件钩子](/extensions/lifecycle) |
 | SDK | `AgentBuilder`、Provider、工具、`rpi-harness` 会话与压缩、离线 faux provider 示例 | [SDK 集成](/rpi/sdk) |
 | 桌面与移动 | WorkrPi 桌面工作台、Android / iOS 客户端、节点共享、内嵌浏览器、桌面插件 | [WorkrPi](/workrpi/) |
@@ -128,7 +128,7 @@ features:
 
 | 目标 | 依赖 | 入口 |
 | --- | --- | --- |
-| 直接使用终端 Agent | 安装 `rpi-cli`（npm、预编译脚本、Cargo、Homebrew、Scoop） | `rpi` |
+| 直接使用终端 Agent | 安装 `rpi` 可执行文件 | `rpi` |
 | 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai` + `rpi-tools`（+ `rpi-harness`） | `AgentBuilder` / 事件订阅 |
 | 编写跨会话复用的扩展 | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
@@ -136,20 +136,24 @@ features:
 
 ## 快速开始
 
+macOS / Linux 可用以下命令安装 rpi 1.4.0 到 `~/.local/bin`。其他安装方式（npm、Cargo、Windows 等）见[安装与第一次运行](/rpi/getting-started)。
+
+<<< @/snippets/install-rpi.sh
+
+这段命令只为当前终端设置 `PATH`。请将 `~/.local/bin` 加入 shell 的启动配置，确保新终端中的 `rpi --version` 输出 `rpi 1.4.0`。
+
+可选，安装官方终端扩展。
+
 ```sh
-# 1. 安装 rpi（任选其一）
-curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
-cargo install rpi-cli
-npm install -g --foreground-scripts @bigfishnpm/rpi
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
+```
 
-# 2. 安装推荐终端界面（可选但推荐）
-rpi install rpi-tui
-
-# 3. 配置模型（或使用 rpi auth login）
+```sh
+# 配置模型（或使用 rpi auth login）
 export ANTHROPIC_API_KEY='your-api-key'
 # 或 OPENAI_API_KEY='your-api-key'，或参考「配置与模型」使用自定义网关
 
-# 4. 在项目目录开始会话
+# 在项目目录开始会话
 rpi
 rpi -p "总结这个项目的目录结构"
 rpi --mode json -p "列出项目的风险"
@@ -188,7 +192,7 @@ rpi 采用分层 crate 架构，依赖方向单一，核心库保持轻盈：
 官方扩展目录收录 35 个可安装扩展，覆盖 4 个分类。截止 2026-12-20 的统计快照：crates.io 累计下载 12,857 次、近 90 天下载 12,066 次、当前版本 GitHub Release 平台归档下载 1,356 次。下载量最高的扩展包括 `rpi-tui`、`rpi-web`、`rpi-http`、`rpi-acp`、`rpi-todo`、`rpi-node`、`rpi-subagents` 与 `rpi-voice`。
 
 - **每个扩展都有详细介绍页**：功能、工具与参数、安装配置、使用示例、限制与安全、源码地址、crates.io 与 GitHub 下载量、支持平台，见 [扩展目录](/extensions/catalog)。
-- **一键安装**：`rpi install <名称>` 从 crates.io 解析版本并通过 GitHub Release 校验安装预编译库。
+- **安装官方扩展**：参考[扩展目录](/extensions/catalog)中每个扩展对应的版本和仓库。示例 `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`。
 - **可组合**：扩展可以随 Agent Package 或 WorkrPi 桌面插件一起分发。
 - **可收录**：第三方扩展可提交到官网目录，流程见 [如何收录](/ecosystem/submit)。
 

@@ -2,6 +2,12 @@
 
 `rpi-a2a` 通过 A2A 1.0 JSON-RPC 提供文本任务：独立 `rpi-a2a` 可执行文件与原生 `rpi --a2a` 扩展共享回环监听器与内存任务后端。每个任务使用隔离的临时目录和精确资源选择（无工具、无技能、无扩展）启动原生 RPC 子会话。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-a2a --github pi-rust/rpi-extension --version 0.1.5
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.5` |
 | crates.io 最新版本 | `0.1.5` |
 | 源码 | [packages/rpi-a2a](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-a2a) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-a2a/README.md) · [crates.io](https://crates.io/crates/rpi-a2a) |
-| 安装（推荐） | `rpi install rpi-a2a` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-a2a --github pi-rust/rpi-extension --version 0.1.5` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -30,8 +34,7 @@
 ## 启动与配置
 
 ```sh
-rpi install rpi-a2a --github pi-rust/rpi-extension
-export RPI_A2A_TOKEN=<private-bearer-token>
+export RPI_A2A_TOKEN="$(openssl rand -hex 32)"
 export RPI_A2A_PROVIDER=anthropic
 export RPI_A2A_MODEL=claude-sonnet-4-5
 rpi --a2a

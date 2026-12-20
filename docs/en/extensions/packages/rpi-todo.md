@@ -2,6 +2,12 @@
 
 `rpi-todo` provides a Pi-compatible todo list for the current session: the model uses the `todo` tool to track pending, in-progress, and completed tasks, and users can use `/todos` to view the state of the same branch. State is saved in the session branch, and fork and branch switches restore separately.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.3.7` |
 | Latest crates.io version | `0.3.7` |
 | Source | [packages/rpi-todo](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-todo) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-todo/README.md) · [crates.io](https://crates.io/crates/rpi-todo) |
-| Installation (recommended) | `rpi install rpi-todo` |
-| Installation (official repo / specific version) | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Version

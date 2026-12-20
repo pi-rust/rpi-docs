@@ -2,6 +2,12 @@
 
 `rpi-langfuse` reports native rpi session, model, tool, turn, and compaction observations to Langfuse via OTLP over HTTP JSON (with the Langfuse v4 ingestion version header), and provides the `langfuse_score`, `langfuse_prompt`, and `langfuse_trace` tools to read and write the same Langfuse project.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.4.11` |
 | Latest crates.io version | `0.4.11` |
 | Source | [packages/rpi-langfuse](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-langfuse) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-langfuse/README.md) · [crates.io](https://crates.io/crates/rpi-langfuse) |
-| Install (recommended) | `rpi install rpi-langfuse` |
-| Install (official repo / specific version) | `rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -30,7 +34,6 @@
 ## Installation and Configuration
 
 ```sh
-rpi install rpi-langfuse --github pi-rust/rpi-extension
 export LANGFUSE_PUBLIC_KEY='<public-key>'
 export LANGFUSE_SECRET_KEY='<secret-key>'
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # Optional, defaults to the official cloud

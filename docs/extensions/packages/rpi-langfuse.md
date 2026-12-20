@@ -2,6 +2,12 @@
 
 `rpi-langfuse` 把原生 rpi 的会话、模型、工具、轮次与压缩观察通过 OTLP over HTTP JSON 上报到 Langfuse（携带 Langfuse v4 ingestion 版本头），并提供 `langfuse_score`、`langfuse_prompt`、`langfuse_trace` 工具读写同一 Langfuse 项目。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.4.11` |
 | crates.io 最新版本 | `0.4.11` |
 | 源码 | [packages/rpi-langfuse](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-langfuse) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-langfuse/README.md) · [crates.io](https://crates.io/crates/rpi-langfuse) |
-| 安装（推荐） | `rpi install rpi-langfuse` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-langfuse --github pi-rust/rpi-extension --version 0.4.11` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -30,7 +34,6 @@
 ## 安装与配置
 
 ```sh
-rpi install rpi-langfuse --github pi-rust/rpi-extension
 export LANGFUSE_PUBLIC_KEY='<public-key>'
 export LANGFUSE_SECRET_KEY='<secret-key>'
 export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # 可选，默认官方云

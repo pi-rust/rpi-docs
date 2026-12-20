@@ -2,6 +2,12 @@
 
 `rpi-lens` 提供有界诊断工具 `code_lens`，只运行白名单中的一项检查：`git diff --check`、`cargo check`、`cargo fmt -- --check` 或 `cargo clippy -- -D warnings`。它不运行测试、不接收任意命令或参数、不应用格式化、不修复诊断。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-lens --github pi-rust/rpi-extension --version 0.1.20
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.20` |
 | crates.io 最新版本 | `0.1.20` |
 | 源码 | [packages/rpi-lens](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-lens) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-lens/README.md) · [crates.io](https://crates.io/crates/rpi-lens) |
-| 安装（推荐） | `rpi install rpi-lens` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-lens --github pi-rust/rpi-extension --version 0.1.20` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本

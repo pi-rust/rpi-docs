@@ -2,6 +2,12 @@
 
 `rpi-provider` registers multiple inference providers with a single native extension and adds browser login for the host's OpenAI Responses provider. Models and credentials remain in `models.json` and `auth.json` under their respective Provider IDs; use `/providers` to view IDs, maintainers, and protocols.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-provider --github pi-rust/rpi-extension --version 0.1.17
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.17` |
 | Latest crates.io version | `0.1.17` |
 | Source | [packages/rpi-provider](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-provider) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-provider/README.md) · [crates.io](https://crates.io/crates/rpi-provider) |
-| Installation (recommended) | `rpi install rpi-provider` |
-| Installation (official repo / specific version) | `rpi install rpi-provider --github pi-rust/rpi-extension --version 0.1.17` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -45,9 +49,6 @@
 ## Installation and Model Selection
 
 ```sh
-rpi install rpi-provider
-# Or explicitly install a prebuilt archive from the official repository
-rpi install rpi-provider --github pi-rust/rpi-extension
 rpi --list-models
 rpi auth login --provider deepseek
 rpi auth check --provider deepseek --json
@@ -61,8 +62,8 @@ rpi --provider proxy --model default --base-url http://localhost:8080/v1
 
 - Credential resolution order: `--api-key` → `auth.json` → `models.json` → provider environment variable; each credential belongs to its Provider ID, and logging in again replaces the saved credential for that ID.
 - For API key providers, `rpi auth login --provider <id> --no-extensions` can use the host's manual key-entry flow.
-- Use `rpi update` for prebuilt upgrades.
-- **Migrating from legacy `rpi-providers`**: run `rpi uninstall rpi-providers` followed by `rpi install rpi-provider`; existing credentials and model configuration are preserved. Remove the old source link with `rpi package unlink providers`; remove the old single-provider package before linking the bundle (the host keeps the first registration for each Provider ID).
+- Use `rpi extension update rpi-provider` for prebuilt upgrades.
+- **Migrating from legacy `rpi-providers`**: run `rpi uninstall rpi-providers` followed by `rpi install rpi-provider --github pi-rust/rpi-extension --version 0.1.17`; existing credentials and model configuration are preserved. Remove the old source link with `rpi package unlink providers`; remove the old single-provider package before linking the bundle (the host keeps the first registration for each Provider ID).
 - Source link example: `cargo run -p rpi-provider --bin rpi-llama -- status` checks the local llama integration; after modifying the linked source, run `/reload` or restart; switch to another provider before removing the bundle from an active session. `/provider remove <id>` removes a Provider configuration.
 - WorkrPi's "Settings → Models → Add Provider" directly integrates these providers and browser login, and nodes can install `rpi-provider` on demand.
 

@@ -2,6 +2,12 @@
 
 `rpi-permissions` 管理兼容 Pi 的工具权限规则：把 `Tool(pattern)` 规则保存在项目 `.pi/permissions.json` 或全局 `~/.pi/agent/permissions.json`，并通过 `permissions` 工具执行 `list`、`check`、`grant`、`revoke`。策略决策由宿主 `before_tool_call` 钩子执行。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-permissions --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.13` |
 | crates.io 最新版本 | `0.1.13` |
 | 源码 | [packages/rpi-permissions](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-permissions) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-permissions/README.md) · [crates.io](https://crates.io/crates/rpi-permissions) |
-| 安装（推荐） | `rpi install rpi-permissions` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-permissions --github pi-rust/rpi-extension --version 0.1.13` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

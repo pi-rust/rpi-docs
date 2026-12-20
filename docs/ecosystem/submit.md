@@ -148,10 +148,7 @@ ZIP 根目录的运行时清单示例（领域 `demo`、版本 `0.1.0`）：
 
 ```sh
 # 下载并校验 ZIP 后解压，安装单个技能
-rpi skills install demo-skill --path PATH/skills/demo-skill --scope project --version 0.1.0
-
-# 官方仓库的已发布技能可直接按名称安装
-rpi skills install NAME
+rpi import skill demo-skill --path PATH/skills/demo-skill --scope project --version 0.1.0
 ```
 
 在测试会话中实际调用该技能确认可用。官方 `pi-rust/rpi-skills` 的流水线与布局见[技能编写与发布](/skills/authoring)。

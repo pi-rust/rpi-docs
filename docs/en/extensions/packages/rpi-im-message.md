@@ -2,6 +2,12 @@
 
 `rpi-im-message` connects to Feishu/Lark and WeCom intelligent bots through official WebSocket long connections, requiring no public callback address. It provides the `im_message_server` tool (start, status, send/receive messages, stop) and a headless service mode, supporting text, Markdown, interactive cards, and optional auto-reply.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-im-message --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.21` |
 | Latest crates.io version | `0.1.21` |
 | Source | [packages/rpi-im-message](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-im-message) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-im-message/README.md) · [crates.io](https://crates.io/crates/rpi-im-message) |
-| Install (recommended) | `rpi install rpi-im-message` |
-| Install (official repo / specific version) | `rpi install rpi-im-message --github pi-rust/rpi-extension --version 0.1.21` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

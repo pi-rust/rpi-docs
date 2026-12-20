@@ -17,12 +17,10 @@ Resources in rpi include extensions, Agent Packages, skills, prompt templates, a
 ## Installing Published Extensions
 
 ```sh
-rpi install rpi-todo
-rpi install rpi-todo --version 0.2.0
-rpi install rpi-todo --force          # same-version reinstall or downgrade
-rpi install rpi-websearch             # enables web search after installation
-rpi install rpi-mcp-adapter           # connects to MCP servers
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+Restart rpi and enter `/todos`. See the [extension catalog](/en/extensions/catalog) for other install commands.
 
 `rpi install NAME` recognizes both published Agent Packages and Rust extensions:
 
@@ -32,8 +30,8 @@ rpi install rpi-mcp-adapter           # connects to MCP servers
 
 ### Prebuilt Installation Flow
 
-1. Select the latest non-yanked stable version from crates.io.
-2. Locate the GitHub repository via the package's `repository` metadata.
+1. `--github` selects the repository directly. Otherwise the installer normally resolves the version and `repository` via crates.io. Prebuilt `rpi-tui` installs default to the official extension repository.
+2. `--version` pins an exact release. Automatic selection considers stable releases, so specify preview versions explicitly.
 3. Read `rpi-extension.json` from the `<package-name>-v<version>` release.
 4. Match the prebuilt artifact for the current target triple and verify:
    - Archive size and SHA-256
@@ -71,8 +69,7 @@ Some extensions ship runtime files alongside the library file, such as the Node 
 ### Building from Source
 
 ```sh
-rpi install rpi-todo --build
-rpi install rpi-todo --build --version 0.2.0 --force
+rpi install rpi-todo --build --version 0.3.7
 rpi install my-extension --path ../my-rpi-extension --force
 ```
 
@@ -104,12 +101,7 @@ Project packages are trusted local Rust dynamic libraries, not npm / Node Pi pac
 
 ## Updating and Uninstalling Extensions
 
-```sh
-rpi extension update              # update all eligible extensions
-rpi extension update rpi-todo
-rpi extension update --cdn https://cdn.example/   # download archives via HTTPS CDN, fall back to GitHub on failure
-rpi uninstall rpi-todo
-```
+Update one extension with `rpi extension update rpi-todo`. Append `--cdn https://assets.bigfisharc.cn` to use the official mirror. To uninstall, run `rpi uninstall rpi-todo`.
 
 - `rpi extension update` covers project-linked extensions and global registry / prebuilt extensions.
 - `--cdn` only affects prebuilt archives; the manifest is still fetched from GitHub, and it does not affect project-linked or Cargo-built extensions.
@@ -121,41 +113,38 @@ rpi uninstall rpi-todo
 ### Installing from the Official Skill Library
 
 ```sh
-rpi install rust-borrow-triage --kind skill
 rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
-rpi skill install rust-borrow-triage
-rpi skills install rust-borrow-triage
+rpi skill inspect rust-borrow-triage --scope project
 ```
 
-- The `rpi skill` / `rpi skills` commands also install published skills, sourced from [pi-rust/rpi-skills](https://github.com/pi-rust/rpi-skills).
-- Installs to the global scope by default; `--scope project` installs into the project.
-- `--version` selects the skill library release version.
-- The installer reads `index.json` from the release, verifies the corresponding domain archive against the release manifest, and then installs the requested skill as an independent snapshot.
+For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
+
+`--version` selects the collection release. Omitting `--scope project` installs globally. In that case inspect with `--scope global`.
+
+See [skill installation and ZIP verification](/en/skills/#installing-skills).
 
 ### Importing Local Skills
 
 ```sh
-rpi import skill NAME --path ./my-skill --scope project
-rpi import skill NAME --path ./my-skill --scope global
+rpi import skill my-skill --path ./my-skill --scope project
 ```
 
-`--path` points to a directory containing `SKILL.md`. `rpi skills install` also accepts `--path`.
+`--path` points to a directory containing `SKILL.md`. For a global import use `--scope global`.
 
 ## Installing Agent Packages
 
 ```sh
-rpi install NAME --kind package
-rpi install NAME --kind package --version 0.1.0
-rpi install NAME --manifest https://example.com/release.json
-rpi package install NAME
+rpi package install rpi-help --version 0.1.0
 ```
 
 Manage published package snapshots:
 
+- Update with `rpi package update rpi-help --scope global`.
+- Remove with `rpi package uninstall rpi-help --scope global`.
+- Check the installed package and version.
+
 ```sh
-rpi package update NAME --scope global
-rpi package inspect NAME --scope global
-rpi package uninstall NAME --scope global   # same as package remove
+rpi package inspect rpi-help --scope global
 rpi package list --scope global
 ```
 
@@ -176,7 +165,7 @@ rpi import package NAME --path PATH --scope project
 
 All three resource kinds support scoped management commands:
 
-```sh
+```text
 rpi package list --scope project|global
 rpi package inspect NAME --scope project|global
 rpi package update NAME --path PATH --scope project|global [--version TEXT]
@@ -186,7 +175,7 @@ rpi package uninstall NAME --scope project|global
 rpi package recover --scope project|global
 ```
 
-Replace `rpi package` with `rpi skill` / `rpi skills` or `rpi extension` to manage snapshots of that kind. `rpi resource list --scope project|global` still provides a single catalog covering all kinds.
+Choose either `project` or `global`. Brackets denote optional arguments. For skill and extension snapshots, replace `package` with `skill` or `extension` and use `remove` for removal. Keep the `package` prefix for the `uninstall` alias and the `recover` command. Use `rpi resource list --scope project` to list all project resources.
 
 Key points:
 

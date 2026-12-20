@@ -2,6 +2,12 @@
 
 `rpi-goal` sets a goal for the current session branch, and the Agent automatically continues after each settlement until the goal completes, becomes blocked, waits for an external event, or hits budget/safety limits. Goal state, usage, and waiting state survive reloads and context compaction.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-goal --github pi-rust/rpi-extension --version 0.2.8
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.2.8` |
 | Latest version on crates.io | `0.2.8` |
 | Source | [packages/rpi-goal](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-goal) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-goal/README.md) · [crates.io](https://crates.io/crates/rpi-goal) |
-| Install (recommended) | `rpi install rpi-goal` |
-| Install (official repo / specific version) | `rpi install rpi-goal --github pi-rust/rpi-extension --version 0.2.8` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-unknown-linux-musl` |
 
 ## Downloads and Versions

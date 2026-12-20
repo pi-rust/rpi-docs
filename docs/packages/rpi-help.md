@@ -12,10 +12,20 @@
 
 ## 安装与运行
 
-在仓库根目录安装本地源码并启动（启动时切换到实际要查看的工作区）：
+```sh
+rpi package install rpi-help --version 0.1.0
+```
+
+如果 GitHub 下载超时，可改用该版本的官方镜像清单。
 
 ```sh
-rpi package install rpi-help --path "$PWD/packages/rpi-help" --scope global --version 0.1.0
+rpi package install rpi-help --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-help-v0.1.0/release.json
+```
+
+安装完成后切换到要查看的工作区，检查并运行包。
+
+```sh
+rpi package inspect rpi-help --scope global
 rpi run package rpi-help
 ```
 
@@ -71,12 +81,12 @@ python3 scripts/sync_help_reference.py --workspace /path/to/rpi-projects
 
 ## 构建与发布
 
+开发时从 `rpi-package` 仓库根目录导入本地版本，或单独运行打包命令。
+
 ```sh
-python3 scripts/build_package.py rpi-help --out dist/rpi-help
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
 ```
 
-推送 `rpi-help-v0.1.0` 标签会触发公开发布。发布后可按包名安装：
-
 ```sh
-rpi package install rpi-help
+python3 scripts/build_package.py rpi-help --out dist/rpi-help
 ```

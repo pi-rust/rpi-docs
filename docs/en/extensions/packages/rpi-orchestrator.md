@@ -2,6 +2,12 @@
 
 `rpi-orchestrator` provides three tools: `subagent`, `plan`, and `dispatch`. It starts independent `rpi -p` subprocesses to execute tasks, maintains a task-dependency DAG within the session, and dispatches concurrently in ready waves. Unlike `rpi-subagents`'s host in-memory child sessions, it is also distinct from `rpi-plan-mode`'s read-only design workflow.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-orchestrator --github pi-rust/rpi-extension --version 0.1.21
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.21` |
 | Latest crates.io version | `0.1.21` |
 | Source | [packages/rpi-orchestrator](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-orchestrator) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-orchestrator/README.md) · [crates.io](https://crates.io/crates/rpi-orchestrator) |
-| Installation (recommended) | `rpi install rpi-orchestrator` |
-| Installation (official repo / specific version) | `rpi install rpi-orchestrator --github pi-rust/rpi-extension --version 0.1.21` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

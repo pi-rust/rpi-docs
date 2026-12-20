@@ -2,6 +2,12 @@
 
 `rpi-tui` 是推荐的终端前端，用于驱动原生 `rpi --mode rpc` 会话。它负责编辑器、输入循环、补全与渲染，而 Agent、工具、权限和对话记录仍由原生 RPC 宿主持有，与 Web、ACP 共享 `rpi-extcore` 的会话与事件服务。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.24.4` |
 | crates.io 最新版本 | `1.4.0` |
 | 源码 | [packages/rpi-tui](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-tui) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-tui/README.md) · [crates.io](https://crates.io/crates/rpi-tui) |
-| 安装（推荐） | `rpi install rpi-tui` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4` |
 | 官方构建平台 | 5 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -25,7 +29,7 @@
 | Release 发布时间 | 2026-12-15 |
 | 统计时间 | 2026-12-20 |
 
-> 版本说明：crates.io 最新版本为 `1.4.0`，官方目录当前记录的版本为 `0.24.4`，预编译 Release（`rpi-tui-v0.24.4`）对应目录版本。安装固定版本请使用 `--version 0.24.4`；不带 `--github` 时 `rpi install rpi-tui` 会从 crates.io 解析最新稳定版。
+> rpi 1.4.0 对 `rpi-tui` 的预编译安装默认使用官方扩展仓库。crates.io 上的 `rpi-tui 1.4.0` 是宿主的终端库，扩展有独立的版本号。
 
 > 下载量数据来自 crates.io API 与 GitHub Releases API 的统计快照，会随发布和使用持续变化。实时数据可访问上述 crates.io 页面或 GitHub Release 页查看。
 
@@ -45,10 +49,10 @@
 ## 启动方式与常用参数
 
 ```sh
-# 安装并启动
-rpi install rpi-tui
 rpi
+```
 
+```sh
 # 从源码运行（需先配置好模型与 rpi）
 cargo build --locked --manifest-path packages/rpi-tui/Cargo.toml
 ./target/debug/rpi-tui --rpi /path/to/rpi

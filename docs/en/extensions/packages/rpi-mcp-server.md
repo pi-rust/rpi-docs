@@ -2,6 +2,12 @@
 
 `rpi-mcp-server` exposes the native rpi Agent as an MCP server: the recommended entry point is the `rpi-mcp-bridge` executable (stdio or Streamable HTTP), or the `rpi --mcp` extension entry point. It accepts tool calls from MCP clients and reads session resources, delegating session lifecycle, settlement, and cleanup to `rpi-extcore`.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11
+```
+
 ## Basic Information
 
 | Item | Details |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.11` |
 | Latest crates.io version | `0.1.11` |
 | Source | [packages/rpi-mcp-server](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-mcp-server) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-mcp-server/README.md) · [crates.io](https://crates.io/crates/rpi-mcp-server) |
-| Install (recommended) | `rpi install rpi-mcp-server` |
-| Install (official repo / specific version) | `rpi install rpi-mcp-server --github pi-rust/rpi-extension --version 0.1.11` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -36,7 +40,6 @@
 | WebSocket | `GET /mcp/ws` on the `--http` listener | Private, not an MCP transport | Custom bidirectional clients |
 
 ```sh
-rpi install rpi-mcp-server
 rpi --mcp                                         # Native extension entry point (stdio)
 rpi-mcp-bridge --cwd /path/to/workspace           # Recommended stdio entry point
 rpi-mcp-bridge --http 127.0.0.1:8080 --cwd /path/to/workspace

@@ -50,68 +50,38 @@
 
 ## 安装技能
 
-### 1. 从发布版本安装（最简单）
+### 1. 按名称安装一个技能
 
 ```sh
-rpi install rust-borrow-triage --kind skill
 rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
-rpi skill install rust-borrow-triage
-rpi skills install rust-borrow-triage
+rpi skill inspect rust-borrow-triage --scope project
 ```
 
-- 安装器读取 `pi-rust/rpi-skills` 最新稳定发布（或 `--version` 指定版本）的 `index.json`，按发行清单校验对应领域归档，再把请求的技能安装为独立快照。
-- 默认全局；`--scope project` 安装到当前项目。
-- 安装后在下次启动 rpi 时发现；`rpi skills list --scope project` 查看结果。
-- 官方技能发布同时提供领域 ZIP 与清单，详见 [编写与发布](./authoring.md#构建与发布)。
+rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
 
-### 2. 从本地仓库安装
+`--version` 指技能集的版本。省略 `--scope project` 会安装到全局，检查时改用 `--scope global`。
+
+### 2. 从本地仓库导入
+
+在目标项目中执行。示例假定官方仓库已检出到相邻的 `../rpi-skills`，路径必须指向含 `SKILL.md` 的目录。
 
 ```sh
-rpi skills install rust-borrow-triage \
-  --path /path/to/rpi-skills/skills/rust/rust-borrow-triage \
-  --scope project
+rpi import skill rust-borrow-triage --path ../rpi-skills/skills/rust/rust-borrow-triage --scope project
 ```
 
-适合本地开发与修改后测试。使用 `rpi skill` 子命令的旧版本把 `rpi skills` 改为 `rpi skill` 即可。
+### 3. 从 v0.1.5 领域 ZIP 导入
 
-### 3. 从领域 ZIP 安装
+以下脚本把 Rust 领域的 17 个技能作为独立快照导入当前项目。需要 `curl`、`jq`、`shasum`、`unzip`。如只需要单个技能，把循环中的 `"$work"/skills/*/` 改为 `"$work"/skills/rust-borrow-triage/`。
 
-在 [GitHub Releases](https://github.com/pi-rust/rpi-skills/releases) 选择版本，从 `index.json` 找到领域清单，下载并校验 ZIP：
+<<< @/snippets/install-skills.sh
+
+也可把 `zone` 改成 `rpi`、`writing` 或 `blogs`。使用官方镜像时设置 `release="https://assets.bigfisharc.cn/rpi-skills/releases/v$version"`。
+
+如果希望在 WorkrPi 中选择整个领域作为主包，可单独安装为全局 Package，选择 `rust` 并启用 `read`。
 
 ```sh
-tag=v0.1.X                                   # 替换为发布标签
-release="https://github.com/pi-rust/rpi-skills/releases/download/$tag"
-zone=rpi                                     # rpi / rust / writing / blogs
-version=${tag#v}
-work=$(mktemp -d "${TMPDIR:-/tmp}/rpi-skills.XXXXXX")
-
-manifest=$(curl -fsSL "$release/index.json" | jq -er --arg tag "$tag" --arg zone "$zone" '
-  select(.tag == $tag) | .zones[$zone].manifest
-  | select(. == ($zone + ".json") or . == ("rpi-skills-" + $zone + ".json"))
-') &&
-curl -fsSL "$release/$manifest" -o "$work/$manifest" &&
-name=${manifest%.json} &&
-asset="$name-$version.zip" &&
-digest=$(jq -er --arg name "$name" --arg version "$version" --arg asset "$asset" '
-  select(.name == $name and .version == $version and .asset == $asset)
-  | .sha256 | select(test("^[0-9a-f]{64}$"))
-' "$work/$manifest") &&
-curl -fsSL "$release/$asset" -o "$work/$asset" &&
-printf '%s  %s\n' "$digest" "$work/$asset" | shasum -a 256 -c
-
-(
-  set -eu
-  unzip -oq "$work/$asset" 'skills/*' -d "$work"
-  for directory in "$work"/skills/*/; do
-    skill=$(basename "$directory")
-    rpi skills install "$skill" --path "$directory" --scope project --version "$version"
-  done
-)
+rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
 ```
-
-- 安装单个技能时只解压 `skills/<技能名>/*` 并按同样方式安装该目录。
-- 国内可用 CDN 前缀替换 `release`：`https://assets.bigfisharc.cn/rpi-skills/releases/$tag/`。
-- 也可以把整个领域安装为全局 Package：`rpi package install "$name" --manifest "$release/$manifest"`，然后在精确资源配置中将 `main_package` 指向对应包名与 `scope: "global"`，并启用 `read` 工具让模型读取技能。
 
 ### 4. 直接在项目中使用
 
@@ -122,12 +92,16 @@ printf '%s  %s\n' "$digest" "$work/$asset" | shasum -a 256 -c
 ```sh
 rpi skills list --scope project
 rpi skills list --scope global
-rpi skill inspect NAME --scope project
-rpi skill update NAME --scope project
-rpi skills reinstall NAME --path ./my-skill --scope project
-rpi skill remove NAME --scope project
-rpi package recover --scope project     # 事务中断后的恢复
 ```
+
+对从目录导入的 `my-skill`，在项目目录中按需执行以下命令。
+
+| 操作 | 命令 |
+| --- | --- |
+| 检查 | `rpi skill inspect my-skill --scope project` |
+| 更新 | `rpi skill update my-skill --path ./my-skill --scope project` |
+| 重装 | `rpi skill reinstall my-skill --path ./my-skill --scope project` |
+| 移除 | `rpi skill remove my-skill --scope project` |
 
 - 技能作为不可变快照安装；修改源目录后需重新 `update`/`reinstall`。
 - 移除前核对项目默认配置、现有与归档会话的引用；事务中断用 `rpi package recover` 回滚。

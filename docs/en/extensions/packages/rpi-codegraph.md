@@ -2,6 +2,12 @@
 
 `rpi-codegraph` indexes and synchronizes projects through the local CodeGraph CLI, letting the model query symbols, call relationships, dependency impact, source exploration, and index status with 8 `codegraph_*` tools. Every call automatically initializes and syncs the index.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-codegraph --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.13` |
 | Latest version on crates.io | `0.1.13` |
 | Source | [packages/rpi-codegraph](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-codegraph) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-codegraph/README.md) · [crates.io](https://crates.io/crates/rpi-codegraph) |
-| Install (recommended) | `rpi install rpi-codegraph` |
-| Install (official repo / specific version) | `rpi install rpi-codegraph --github pi-rust/rpi-extension --version 0.1.13` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions
@@ -30,7 +34,6 @@
 ## Prerequisites and Installation
 
 ```sh
-rpi install rpi-codegraph
 npm install -g @colbymchenry/codegraph
 ```
 

@@ -20,7 +20,7 @@
 
 | 目标 | 依赖 | 入口 |
 | --- | --- | --- |
-| 直接使用终端 Agent | 无（安装 `rpi-cli`） | `rpi` |
+| 直接使用终端 Agent | 无（安装 `rpi`） | `rpi` |
 | 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai` + `rpi-tools` | `AgentBuilder` + 事件订阅 |
 | 编写跨会话复用的扩展 | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
@@ -63,7 +63,7 @@
 
 - 资源类型：扩展（Extension）、Agent Package、技能（Skill）、提示词模板、主题。
 - 位置：项目 `.rpi/` 与全局 `~/.rpi/agent/`；同名资源项目优先。
-- 安装：`rpi install`（预编译/包/技能）、`rpi import`（本地技能目录、编译扩展、解压包）、`rpi skills install`、`rpi extension update`；作用域 `--scope project|global`（默认全局）。
+- 安装已发布的扩展、包或技能用 `rpi install`，本地快照用 `rpi import`。预编译扩展与已发布的包安装到全局。技能可指定 `--scope project`，本地导入须显式给出作用域。
 - 快照与事务：`rpi package list|inspect|update|reinstall|remove|recover`，带资源租约与回滚日志。
 - 精确资源模式：`--resource-config FILE`、`main_package`、指令白名单和精确工具集。
 - 详见 [资源管理](/rpi/resources)。
@@ -107,20 +107,11 @@
 
 ## 安装速览
 
-```sh
-# 预编译脚本（macOS / Linux）
-curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
+macOS / Linux 可用以下命令安装 rpi 1.4.0 到 `~/.local/bin`。其他安装方式（npm、Cargo、Windows 等）见[安装与第一次运行](/rpi/getting-started)。
 
-# Cargo（Rust 1.88+）
-cargo install rpi-cli
+<<< @/snippets/install-rpi.sh
 
-# npm（Node.js 20+）
-npm install -g --foreground-scripts @bigfishnpm/rpi
-
-# Homebrew（Apple silicon macOS / Linux）与 Scoop（Windows）见安装文档
-```
-
-Windows PowerShell 安装脚本、各版本、自定义 Provider 与常见问题见 [安装与第一次运行](/rpi/getting-started)。
+这段命令只为当前终端设置 `PATH`。请将 `~/.local/bin` 加入 shell 的启动配置，确保新终端中的 `rpi --version` 输出 `rpi 1.4.0`。
 
 ## 文档地图
 

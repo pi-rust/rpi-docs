@@ -17,12 +17,10 @@ rpi 中的资源包括扩展（Extension）、Agent Package、技能（Skill）�
 ## 安装已发布的扩展
 
 ```sh
-rpi install rpi-todo
-rpi install rpi-todo --version 0.2.0
-rpi install rpi-todo --force          # 同版本重装或降级
-rpi install rpi-websearch             # 安装后可联网搜索
-rpi install rpi-mcp-adapter           # 连接 MCP 服务器
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+重启 rpi，输入 `/todos`。其他官方扩展的命令见[扩展目录](/extensions/catalog)。
 
 `rpi install NAME` 同时识别已发布的 Agent Package 与 Rust 扩展：
 
@@ -32,8 +30,8 @@ rpi install rpi-mcp-adapter           # 连接 MCP 服务器
 
 ### 预编译安装流程
 
-1. 从 crates.io 选择最新未撤回的稳定版本。
-2. 通过包的 `repository` 元数据找到 GitHub 仓库。
+1. `--github` 直接指定仓库，跳过 crates.io。否则通常从 crates.io 解析版本及 `repository`，`rpi-tui` 预编译安装默认使用官方扩展仓库。
+2. `--version` 指定精确版本。省略时自动选择稳定版本，预览版需显式指定。
 3. 读取 `<包名>-v<版本>` Release 中的 `rpi-extension.json`。
 4. 按当前目标三元组匹配预编译文件，并校验：
    - 压缩包大小与 SHA-256
@@ -71,8 +69,7 @@ rpi install my-extension --github https://github.com/owner/repo
 ### 源码构建安装
 
 ```sh
-rpi install rpi-todo --build
-rpi install rpi-todo --build --version 0.2.0 --force
+rpi install rpi-todo --build --version 0.3.7
 rpi install my-extension --path ../my-rpi-extension --force
 ```
 
@@ -104,12 +101,7 @@ rpi package unlink my-extension
 
 ## 更新与卸载扩展
 
-```sh
-rpi extension update              # 更新全部符合条件的扩展
-rpi extension update rpi-todo
-rpi extension update --cdn https://cdn.example/   # 通过 HTTPS CDN 下载归档，失败回退 GitHub
-rpi uninstall rpi-todo
-```
+更新指定扩展可用 `rpi extension update rpi-todo`，使用官方镜像时在末尾加 `--cdn https://assets.bigfisharc.cn`。要卸载，执行 `rpi uninstall rpi-todo`。
 
 - `rpi extension update` 覆盖项目链接扩展和全局 registry / prebuilt 扩展。
 - `--cdn` 只影响预编译归档，manifest 仍从 GitHub 获取；不影响项目链接或 Cargo 构建扩展。
@@ -121,41 +113,38 @@ rpi uninstall rpi-todo
 ### 从官方技能库安装
 
 ```sh
-rpi install rust-borrow-triage --kind skill
 rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
-rpi skill install rust-borrow-triage
-rpi skills install rust-borrow-triage
+rpi skill inspect rust-borrow-triage --scope project
 ```
 
-- `rpi skill` / `rpi skills` 命令安装的也是已发布技能，来源为 [pi-rust/rpi-skills](https://github.com/pi-rust/rpi-skills)。
-- 默认安装到全局作用域；`--scope project` 安装到项目。
-- `--version` 选择技能库发布版本。
-- 安装器读取发布中的 `index.json`，按发行清单校验对应领域压缩包，再把请求的技能安装为独立快照。
+rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
+
+`--version` 指技能集的版本。省略 `--scope project` 会安装到全局，检查时改用 `--scope global`。
+
+参见[技能安装与 ZIP 校验](/skills/#安装技能)。
 
 ### 导入本地技能
 
 ```sh
-rpi import skill NAME --path ./my-skill --scope project
-rpi import skill NAME --path ./my-skill --scope global
+rpi import skill my-skill --path ./my-skill --scope project
 ```
 
-`--path` 指向包含 `SKILL.md` 的目录。`rpi skills install` 也接受 `--path`。
+`--path` 指向包含 `SKILL.md` 的目录。全局导入时改用 `--scope global`。
 
 ## 安装 Agent Package
 
 ```sh
-rpi install NAME --kind package
-rpi install NAME --kind package --version 0.1.0
-rpi install NAME --manifest https://example.com/release.json
-rpi package install NAME
+rpi package install rpi-help --version 0.1.0
 ```
 
 管理已发布的 Package 快照：
 
+- 更新用 `rpi package update rpi-help --scope global`。
+- 移除用 `rpi package uninstall rpi-help --scope global`。
+- 检查已安装的包和版本。
+
 ```sh
-rpi package update NAME --scope global
-rpi package inspect NAME --scope global
-rpi package uninstall NAME --scope global   # 等同于 package remove
+rpi package inspect rpi-help --scope global
 rpi package list --scope global
 ```
 
@@ -176,7 +165,7 @@ rpi import package NAME --path PATH --scope project
 
 三种资源都支持带范围的管理命令：
 
-```sh
+```text
 rpi package list --scope project|global
 rpi package inspect NAME --scope project|global
 rpi package update NAME --path PATH --scope project|global [--version TEXT]
@@ -186,7 +175,7 @@ rpi package uninstall NAME --scope project|global
 rpi package recover --scope project|global
 ```
 
-把 `rpi package` 换成 `rpi skill` / `rpi skills` 或 `rpi extension` 即可管理对应种类的快照。`rpi resource list --scope project|global` 仍提供所有种类的单次目录。
+`project|global` 表示二选一，方括号表示可选参数。管理技能和扩展快照时，将 `package` 换成 `skill` 或 `extension`，移除用 `remove`。`uninstall` 别名和 `recover` 恢复命令保留 `package` 前缀。用 `rpi resource list --scope project` 查看项目内的所有资源。
 
 要点：
 

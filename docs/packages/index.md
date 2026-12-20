@@ -27,7 +27,7 @@ Agent Package 是一个独立发布的完整 Agent：把常驻指令（instructi
 
 - 内容：`instructions/SYSTEM.md`、`commands/rpi-help.md`、技能 `rpi-help`（含 `references/SOURCES.md`、`HELP.md`、`TOOLS.md`）。
 - 工具：`read`、`docs`、`bash`；命令：`rpi-help`（`question` 参数）。
-- 安装：`rpi package install rpi-help --path "$PWD/packages/rpi-help" --scope global --version 0.1.0` 或发布后按名称安装。
+- 安装发行版用 `rpi package install rpi-help --version 0.1.0`。
 - 维护：用 `python3 scripts/sync_help_reference.py --workspace /path/to/rpi-projects` 更新上游文档与源码索引快照。
 
 ### rpi-devflow
@@ -51,27 +51,33 @@ Agent Package 是一个独立发布的完整 Agent：把常驻指令（instructi
 
 ## 安装与管理
 
+下面以 `rpi-help` 为例。选择一种安装来源。
+
 ```sh
-# 从已发布版本安装（默认全局作用域）
-rpi install NAME --kind package
-rpi package install NAME
-
-# 指定版本 / 发行清单
-rpi package install NAME --version 0.1.0
-rpi package install NAME --manifest https://example.com/release.json
-
-# 从本地源码安装
-rpi package install NAME --path "$PWD/packages/NAME" --scope global --version 0.1.0
-
-# 管理快照
-rpi package list --scope global
-rpi package inspect NAME --scope global
-rpi package update NAME --scope global
-rpi package reinstall NAME --scope global
-rpi package uninstall NAME --scope global
-rpi package recover --scope global
+rpi package install rpi-help --version 0.1.0
 ```
 
+如果 GitHub 下载超时，可改用该版本的官方镜像清单。
+
+```sh
+rpi package install rpi-help --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-help-v0.1.0/release.json
+```
+
+若已经检出 [rpi-package](https://github.com/pi-rust/rpi-package)，可从仓库根目录导入本地快照。
+
+```sh
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
+```
+
+安装后检查资源和版本。
+
+```sh
+rpi package inspect rpi-help --scope global
+```
+
+- 按名称安装和 `--manifest` 都写入全局。`--manifest` 与 `--version` 互斥。按名称安装后用 `rpi package update rpi-help --scope global` 更新，来自自定义清单的包更新时需要再次指定 `--manifest`。
+- 本地快照重装需要源目录，例如 `rpi package reinstall rpi-help --path ./packages/rpi-help --scope global --version 0.1.0`。
+- 卸载用 `rpi package uninstall rpi-help --scope global`。仅当事务中断时使用 `rpi package recover --scope global`。
 - `rpi install NAME` 不指定 `--kind` 时会同时查询 Agent Package 与扩展；两者都有同名发布时使用 `--kind package` 或 `--kind extension`。
 - Package 快照是不可变复制副本，安装/更新/移除带租约与回滚日志；资源变更只影响之后的启动。
 - 作用域：`--scope global` 安装到 `~/.rpi/agent/packages/NAME/`；`project` 安装到 `<cwd>/.rpi/packages/NAME/`。
@@ -150,10 +156,10 @@ packages/<name>/
 
 | 概念 | 内容 | 安装方式 | 使用位置 |
 | --- | --- | --- | --- |
-| Agent Package | 主包：指令、技能、命令、可选扩展的组合 | `rpi install NAME --kind package` / `rpi package install` | rpi 会话、WorkrPi 资源配置、`rpi run package` |
-| Skill | 单个 `SKILL.md` 技能目录 | `rpi skills install NAME` / `rpi import skill` | 会话中自动/显式调用 |
-| Extension | Rust `cdylib`，增加工具/命令/Provider/服务 | `rpi install NAME` | 全局或项目资源 |
-| WorkrPi 桌面插件 | TAR 归档：桌面界面贡献 + 可选资源 | WorkrPi 导入 TAR / `rpi-work install` | WorkrPi 桌面工作台 |
+| Agent Package | 主包：指令、技能、命令、可选扩展的组合 | `rpi install NAME --kind package` / `rpi package install NAME` | rpi 会话、WorkrPi 资源配置、`rpi run package` |
+| Skill | 单个 `SKILL.md` 技能目录 | `rpi install NAME --kind skill --version 0.1.4` / `rpi import skill` | 会话中自动/显式调用 |
+| Extension | Rust `cdylib`，增加工具/命令/Provider/服务 | `rpi install NAME --kind extension` | 全局预编译扩展 |
+| WorkrPi 桌面插件 | TAR 归档：桌面界面贡献 + 可选资源 | WorkrPi 导入 TAR / `rpi-work install ./plugin.tar` | WorkrPi 桌面工作台 |
 
 ## 相关阅读
 

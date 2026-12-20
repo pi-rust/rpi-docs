@@ -2,6 +2,12 @@
 
 `rpi-acp` 让 rpi 作为外部 Agent 运行在 Zed、Open WebUI Computer 或其他支持 Agent Client Protocol（ACP）的客户端中，提供流式回复、工具调用交互、权限请求、会话持久化、恢复与取消。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.29` |
 | crates.io 最新版本 | `0.2.29` |
 | 源码 | [packages/rpi-acp](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-acp) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-acp/README.md) · [crates.io](https://crates.io/crates/rpi-acp) |
-| 安装（推荐） | `rpi install rpi-acp` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -39,12 +43,6 @@
 - **工具名称保真**：原生程序化工具名在 `ToolCall.name` 与更新中原样保留，不发明别名；缺失、null 或非字符串名称被省略。
 
 ## 安装与接入
-
-```sh
-rpi install rpi-acp
-# 或从仓库源码
-task install
-```
 
 **Zed**：在 Zed 的 `settings.json` 中添加自定义外部 Agent（`agent: open settings` → External Agents → Add Agent → Custom）：
 

@@ -9,7 +9,7 @@
 ### 安装与运行
 
 ```sh
-rpi install rpi-tui
+rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
 rpi
 ```
 
@@ -63,7 +63,7 @@ cargo build --locked --manifest-path packages/rpi-tui/Cargo.toml
 ### 安装与启动
 
 ```sh
-rpi install rpi-web
+rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview
 rpi --webserver=init    # 在当前项目创建 .rpi/web.json
 rpi --webserver         # 从该项目启动，默认 http://127.0.0.1:3030
 ```
@@ -157,7 +157,7 @@ rpi-web --project /work/my-project --rpi-bin /path/to/rpi --bind 0.0.0.0 --port 
 仅 API 的 HTTP/SSE 服务，与 `rpi-http-service` 独立可执行文件共享 `rpi-httpcore` 的配置和路由。
 
 ```sh
-rpi install rpi-http
+rpi install rpi-http --github pi-rust/rpi-extension --version 0.2.16
 rpi --http --bind 127.0.0.1 --port 3030
 rpi --http=/path/to/http.json --port 3031
 rpi --http=help
@@ -174,7 +174,7 @@ rpi --http=help
 把 rpi 作为 ACP Agent 接入 Zed、Open WebUI Computer 或其他支持 Agent Client Protocol 的客户端。
 
 ```sh
-rpi install rpi-acp
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
 ```
 
 ### 配置 Zed
@@ -224,7 +224,8 @@ rpi install rpi-acp
 通过 ACP 把 rpi 连接到现有 Web 界面，目前提供 Open WebUI 适配器：
 
 ```sh
-rpi install rpi-ui-adapter
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6
 rpi --webui=openwebui
 ```
 

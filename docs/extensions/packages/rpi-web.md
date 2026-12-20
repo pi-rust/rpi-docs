@@ -2,6 +2,12 @@
 
 `rpi-web` 是 rpi 的浏览器工作区：在浏览器中打开项目与会话、流式查看回复、回答工具审批、检查文件与 Git 差异。它支持原生扩展入口和独立可执行文件两种形态，当前发布线为 `0.2.x-preview` 预览版。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.2.4-preview` |
 | crates.io 最新版本 | `0.2.0` |
 | 源码 | [packages/rpi-web](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-web) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-web/README.md) · [crates.io](https://crates.io/crates/rpi-web) |
-| 安装（推荐） | `rpi install rpi-web` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-web --github pi-rust/rpi-extension --version 0.2.4-preview` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -25,7 +29,7 @@
 | Release 发布时间 | 2026-12-15 |
 | 统计时间 | 2026-12-20 |
 
-> 版本说明：crates.io 最新版本为 `0.2.0`，官方目录当前记录的版本为 `0.2.4-preview`，预编译 Release（`rpi-web-v0.2.4-preview`）对应目录版本。安装固定版本请使用 `--version 0.2.4-preview`；不带 `--github` 时 `rpi install rpi-web` 会从 crates.io 解析最新稳定版。
+> 本页介绍 `0.2.4-preview`。自动选择稳定版会跳过预览标签，请保留命令中的 `--version 0.2.4-preview`。
 
 > 下载量数据来自 crates.io API 与 GitHub Releases API 的统计快照，会随发布和使用持续变化。实时数据可访问上述 crates.io 页面或 GitHub Release 页查看。
 
@@ -43,7 +47,6 @@
 ## 安装与启动
 
 ```sh
-rpi install rpi-web
 rpi --webserver=init    # 在当前项目创建 .rpi/web.json
 rpi --webserver         # 默认 http://127.0.0.1:3030
 ```

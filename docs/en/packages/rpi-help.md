@@ -12,10 +12,20 @@ The package stores official docs, skill documentation, the tool catalog, the plu
 
 ## Installation and Running
 
-Install from local source in the repository root and start it (when starting, switch to the workspace you actually want to inspect):
+```sh
+rpi package install rpi-help --version 0.1.0
+```
+
+If the GitHub download times out, use the official mirror for this release.
 
 ```sh
-rpi package install rpi-help --path "$PWD/packages/rpi-help" --scope global --version 0.1.0
+rpi package install rpi-help --manifest https://assets.bigfisharc.cn/rpi-package/releases/rpi-help-v0.1.0/release.json
+```
+
+After installation, switch to the workspace you want to inspect and run the package.
+
+```sh
+rpi package inspect rpi-help --scope global
 rpi run package rpi-help
 ```
 
@@ -71,12 +81,12 @@ The build uses the snapshots already saved in the repository directly. For the r
 
 ## Building and Publishing
 
+For development, import a local copy from the `rpi-package` repository root or build a distribution separately.
+
 ```sh
-python3 scripts/build_package.py rpi-help --out dist/rpi-help
+rpi import package rpi-help --path ./packages/rpi-help --scope global --version 0.1.0
 ```
 
-Pushing the `rpi-help-v0.1.0` tag triggers a public release. After release, install by package name:
-
 ```sh
-rpi package install rpi-help
+python3 scripts/build_package.py rpi-help --out dist/rpi-help
 ```

@@ -2,6 +2,12 @@
 
 `rpi-webfetch` 提供 `webfetch` 工具，从公开 HTTP(S) URL 获取有界文本。不需要 API Key、浏览器会话或 JavaScript 执行；结果按字符预算截断，适合让模型快速阅读公开页面片段。
 
+安装本页对应的官方预编译版本，完成后重新启动 rpi。
+
+```sh
+rpi install rpi-webfetch --github pi-rust/rpi-extension --version 0.1.13
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +17,6 @@
 | 官方目录版本 | `0.1.13` |
 | crates.io 最新版本 | `0.1.13` |
 | 源码 | [packages/rpi-webfetch](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-webfetch) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-webfetch/README.md) · [crates.io](https://crates.io/crates/rpi-webfetch) |
-| 安装（推荐） | `rpi install rpi-webfetch` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-webfetch --github pi-rust/rpi-extension --version 0.1.13` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-apple-darwin`、`aarch64-apple-darwin`、`x86_64-unknown-linux-musl` |
 
 ## 下载量与版本

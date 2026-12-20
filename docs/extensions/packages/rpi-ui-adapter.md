@@ -2,6 +2,13 @@
 
 `rpi-ui-adapter` 把 rpi 连接到已有的 Open WebUI 实例：安装受管的 Pipe、把事件桥接到 ACP，并为原生 rpi 会话启动 ACP 进程。文档化的集成版本为 Open WebUI 0.12.2。
 
+先安装 ACP 依赖，再安装适配器，然后重新启动 rpi。
+
+```sh
+rpi install rpi-acp --github pi-rust/rpi-extension --version 0.2.29
+rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## 基本信息
 
 | 项目 | 内容 |
@@ -11,8 +18,6 @@
 | 官方目录版本 | `0.1.6` |
 | crates.io 最新版本 | `0.1.6` |
 | 源码 | [packages/rpi-ui-adapter](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-ui-adapter) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-ui-adapter/README.md) · [crates.io](https://crates.io/crates/rpi-ui-adapter) |
-| 安装（推荐） | `rpi install rpi-ui-adapter` |
-| 安装（官方仓库 / 指定版本） | `rpi install rpi-ui-adapter --github pi-rust/rpi-extension --version 0.1.6` |
 | 官方构建平台 | 6 个：`x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-musl`、`x86_64-apple-darwin`、`aarch64-apple-darwin` |
 
 ## 下载量与版本
@@ -38,8 +43,6 @@
 ## 安装与配置
 
 ```sh
-rpi install rpi-acp --github pi-rust/rpi-extension
-rpi install rpi-ui-adapter --github pi-rust/rpi-extension
 rpi --webui=openwebui
 ```
 

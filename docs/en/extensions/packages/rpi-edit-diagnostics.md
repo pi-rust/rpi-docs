@@ -2,6 +2,12 @@
 
 `rpi-edit-diagnostics` registers an `edit` tool of the same name, overriding the built-in implementation. The tool name, schema shape, and `oldText` / `newText` / `replaceAll` fields stay unchanged, but on a failed match it reports like a compiler: the nearest actual text, precise differences, and line numbers, instead of guessing a location and rewriting directly.
 
+Install the official prebuilt version covered here, then restart rpi.
+
+```sh
+rpi install rpi-edit-diagnostics --github pi-rust/rpi-extension --version 0.1.6
+```
+
 ## Basic Information
 
 | Item | Content |
@@ -11,8 +17,6 @@
 | Official catalog version | `0.1.6` |
 | Latest version on crates.io | `0.1.6` |
 | Source | [packages/rpi-edit-diagnostics](https://github.com/pi-rust/rpi-extension/tree/main/packages/rpi-edit-diagnostics) · [README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-edit-diagnostics/README.md) · [crates.io](https://crates.io/crates/rpi-edit-diagnostics) |
-| Install (recommended) | `rpi install rpi-edit-diagnostics` |
-| Install (official repo / specific version) | `rpi install rpi-edit-diagnostics --github pi-rust/rpi-extension --version 0.1.6` |
 | Official build platforms | 6: `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin` |
 
 ## Downloads and Versions

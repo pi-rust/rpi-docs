@@ -64,32 +64,26 @@ rpi extensions are capability-based: they call only the optional capabilities th
 ### Common commands
 
 ```sh
-# Install the latest stable version (crates.io → repository metadata → GitHub Release prebuilt)
-rpi install rpi-mcp-adapter
-
-# Pin a version, or name the official repository explicitly
-rpi install rpi-todo --version 0.3.7
-rpi install rpi-goal --github pi-rust/rpi-extension
-
-# Update and uninstall
-rpi extension update                 # Update all extensions with available updates
-rpi extension update rpi-todo       # Update a specific extension
-rpi extension update --cdn https://cdn.example/
-rpi uninstall rpi-todo
-
-# Install from local source and debug
-rpi install my-extension --path ../my-extension --force
-rpi install my-extension --build --force
-rpi dev                              # watch + hot reload inside an extension source directory
-rpi dev-local                        # isolated mode
-rpi package link --path ../my-extension --package my-extension
+rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7
 ```
+
+Restart rpi and enter `/todos` to verify the install. Omit `--version` to select the latest stable tag for that extension. On slow connections, append `--cdn https://assets.bigfisharc.cn` to use the archive mirror. Manifests still come from GitHub.
+
+Use `rpi extension update rpi-todo` for one extension or `rpi extension update` for all eligible extensions. To remove the extension, run `rpi uninstall rpi-todo`.
+
+To build and install a trusted local extension, run this in its crate directory.
+
+```sh
+rpi install --path .
+```
+
+During development use `rpi dev` for hot reloading, `rpi dev-local` for isolated testing or `rpi package link` to link into a project.
 
 After installing, restart `rpi` or run `/reload`; the extension loads in subsequent sessions. See [rpi resource management](/en/rpi/resources) for more on resource management.
 
 ### Prebuilt installation pipeline
 
-1. Resolve the package and version from crates.io (picking the newest non-yanked stable version when no version is specified), and locate the GitHub repository via the package's `repository` metadata.
+1. Use the repository selected by `--github`. Otherwise the installer normally reads `repository` from crates.io. Prebuilt `rpi-tui` installs default to the official extension repository.
 2. Read `rpi-extension.json` (schema v1) from the `<package>-v<version>` Release.
 3. Match the prebuilt archive by exact target triple (GNU and musl are separate, MSVC and GNU are separate, x86_64 and aarch64 are separate).
 4. Verify `name`, `version`, `repository`, `tag`, `source_commit`, the SDK version, and `plugin_abi`.
