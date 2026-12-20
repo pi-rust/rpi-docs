@@ -1,6 +1,7 @@
 :root {
   --vp-layout-max-width: 1440px;
   --vp-sidebar-width: 288px;
+  --vp-nav-logo-height: 26px;
   --vp-content-width: 860px;
   --vp-c-brand-1: #0f766e;
   --vp-c-brand-2: #0d9488;
@@ -17,6 +18,25 @@
   --vp-c-brand-soft: rgb(45 212 191 / 16%);
   --vp-home-hero-name-color: #5eead4;
   --vp-home-hero-name-background: linear-gradient(120deg, #5eead4 20%, #7dd3fc 90%);
+}
+
+.VPNavBarTitle .logo {
+  width: var(--vp-nav-logo-height);
+}
+
+.VPHero .name::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.24em;
+  vertical-align: -0.14em;
+  background: url('/logo.png') center / contain no-repeat;
+}
+
+.dark .VPNavBarTitle .logo,
+.dark .VPHero .name::before {
+  filter: invert(1);
 }
 
 .VPNavBar .container,

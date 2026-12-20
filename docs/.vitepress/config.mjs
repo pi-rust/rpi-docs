@@ -4,6 +4,7 @@ const umamiScriptUrl = process.env.UMAMI_SCRIPT_URL || 'https://stat.laofu.onlin
 const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID || '5e4dbde3-8599-4aa2-92d8-efde90a24077'
 const umamiDomains = process.env.UMAMI_DOMAINS || 'rpi-docs.bigfisharc.cn'
 const head = [
+  ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png' }],
   ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
   ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
   ['meta', { name: 'theme-color', content: '#0f766e' }],
@@ -279,6 +280,7 @@ export default defineConfig({
   title: 'rpi 文档',
   description: 'rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布文档',
   head,
+  themeConfig: { logo: '/logo.png' },
   locales: {
     root: {
       label: '简体中文',
