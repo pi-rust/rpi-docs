@@ -10,7 +10,7 @@
 | --- | --- |
 | **Rust native, single binary** | Download a standalone binary and run it with no Node/runtime dependency; low startup and tool-loop overhead. |
 | **Resumable sessions** | Sessions are persisted as JSONL and recover from the last committed frame after a crash mid-run instead of replaying the whole turn. |
-| **Complete Agent loop** | Streaming model responses, tool execution lifecycle, cancellation and settlement, retries, context compaction, token budgets, and error handling. |
+| **[Complete Agent loop](/en/rpi/lifecycle)** | Streaming model responses, tool execution lifecycle, cancellation and settlement, retries, context compaction, token budgets, and error handling. |
 | **Stable plugin ABI** | `rpi-plugin-sdk` exposes tools, events, Providers, resource discovery, commands, completion, and UI components; 35 official extensions are already published. |
 | **Multiple providers and protocols** | Anthropic, OpenAI-compatible, DeepSeek, OpenRouter, GitHub Copilot, OpenAI Codex, llama.cpp, and more; extensions provide MCP, ACP, remote RPC, HTTP/SSE, and A2A. |
 | **Embeddable SDK** | `rpi-agent`, `rpi-ai`, `rpi-tools`, and `rpi-harness` can be depended on individually; the built-in faux provider enables deterministic offline testing. |
@@ -128,6 +128,7 @@ For the Windows PowerShell install script, versions, custom Providers, and commo
 | --- | --- |
 | Installation and first run | [getting-started](/en/rpi/getting-started) |
 | Terminal usage (commands, modes, slash commands, tools, themes, history) | [guide](/en/rpi/guide) |
+| Sessions, runs, turns, messages, and tool events | [Runtime lifecycle](/en/rpi/lifecycle) · [Extension lifecycle and hooks](/en/extensions/lifecycle) |
 | Models, credentials, settings.json, compaction, timeouts, diagnostics | [configuration](/en/rpi/configuration) |
 | Resource installation, updates, local import, snapshots, and exact resources | [resources](/en/rpi/resources) |
 | SDK integration and crate map | [sdk](/en/rpi/sdk) |

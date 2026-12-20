@@ -16,6 +16,8 @@
 | `rpi @文件 "问题"` | 把文件内容放进第一条消息 |
 | `rpi --connect` | 连接已加载 `rpi-server` 扩展的 TCP 服务，见[远程会话指南](/extensions/guides/remote) |
 
+从输入提示到模型调用、工具执行与会话恢复的完整过程，见[运行生命周期](/rpi/lifecycle)。
+
 ## 常用全局选项
 
 ```text

@@ -119,6 +119,7 @@ features:
 | 资源管理 | 扩展、Agent Package、技能、提示词、主题；项目级优先于全局；安装/导入/更新/恢复快照 | [资源管理](/rpi/resources) |
 | 远程与集成 | `rpi-server` 远程终端与 TCP/WS/WSS RPC、HTTP/SSE、MCP、ACP、A2A | [远程会话指南](/extensions/guides/remote) · [扩展](/extensions/) |
 | 扩展开发 | `rpi dev` 热重载、`rpi dev-local` 隔离调试、`rpi package link` 项目链接、`rpi install --build` | [扩展编写](/extensions/authoring) |
+| 运行生命周期 | 启动与会话、模型回合、工具审批、重试与中止、运行结果、扩展清理 | [运行生命周期](/rpi/lifecycle) · [扩展生命周期与事件钩子](/extensions/lifecycle) |
 | SDK | `AgentBuilder`、Provider、工具、`rpi-harness` 会话与压缩、离线 faux provider 示例 | [SDK 集成](/rpi/sdk) |
 | 桌面与移动 | WorkrPi 桌面工作台、Android / iOS 客户端、节点共享、内嵌浏览器、桌面插件 | [WorkrPi](/workrpi/) |
 | 生态与发布 | 官网扩展目录、审核后台、Agent Package 镜像、技能发布流水线、桌面插件 Release | [生态与收录](/ecosystem/) |

@@ -47,6 +47,7 @@ rpi events tail
 - 日志默认写入 `~/.rpi/logs/events.jsonl`，可用 `RPI_EVENT_LOG_PATH` 覆盖。
 - 查看每次处理器调用的 `result` 是 `Continue`、`Error`、`Abort`、`Panic` 还是 `Timeout`。
 - 如果 `BeforeTuiStart` 阶段有扩展返回 veto（`EVENT_HANDLER_ABORT`），CLI 会以退出码 `3` 中止启动并打印原因。
+- 没看到事件时，先对照[宿主与模式差异](/extensions/lifecycle#startup)，再用[最小观察扩展](/extensions/lifecycle#example)验证注册与分发。
 
 ## 资源没有出现在欢迎页
 

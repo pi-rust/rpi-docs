@@ -10,7 +10,7 @@
 | --- | --- |
 | **Rust 原生，单一二进制** | 下载独立二进制即可运行，无 Node/运行时依赖；启动与工具循环开销低。 |
 | **会话可恢复** | 会话以 JSONL 持久化，运行中途崩溃后从最后一个已提交帧恢复，而不是重放整轮。 |
-| **完整的 Agent 循环** | 流式模型响应、工具执行生命周期、取消与结算、重试、上下文压缩、Token 预算与错误处理。 |
+| **[完整的 Agent 循环](/rpi/lifecycle)** | 流式模型响应、工具执行生命周期、取消与结算、重试、上下文压缩、Token 预算与错误处理。 |
 | **稳定的插件 ABI** | `rpi-plugin-sdk` 暴露工具、事件、Provider、资源发现、命令、补全与 UI 组件；官方已发布 35 个扩展。 |
 | **多供应商与多协议** | Anthropic、OpenAI-compatible、DeepSeek、OpenRouter、GitHub Copilot、OpenAI Codex、llama.cpp 等；通过扩展接入 MCP、ACP、远程 RPC、HTTP/SSE、A2A。 |
 | **可嵌入的 SDK** | `rpi-agent`、`rpi-ai`、`rpi-tools`、`rpi-harness` 可单独依赖；内置 faux provider 支持无网络确定性测试。 |
@@ -128,6 +128,7 @@ Windows PowerShell 安装脚本、各版本、自定义 Provider 与常见问题
 | --- | --- |
 | 安装与首次运行 | [getting-started](/rpi/getting-started) |
 | 终端使用（命令、模式、斜杠命令、工具、主题、历史） | [guide](/rpi/guide) |
+| 会话、运行、回合、消息和工具事件 | [运行生命周期](/rpi/lifecycle) · [扩展生命周期与事件钩子](/extensions/lifecycle) |
 | 模型、凭据、settings.json、压缩、超时、诊断 | [configuration](/rpi/configuration) |
 | 资源安装、更新、本地导入、快照与精确资源 | [resources](/rpi/resources) |
 | SDK 集成与 crate 地图 | [sdk](/rpi/sdk) |

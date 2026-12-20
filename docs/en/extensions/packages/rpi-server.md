@@ -132,7 +132,7 @@ Send the following request on a connection subscribed to a live session. Replace
 ```
 
 1. Check the outer `error` or `result` for `id: 8`. Read `method: "event"` notifications concurrently and route them by `params.subscriptionId`. The native event is in `params.event`.
-2. Track `agent_start`, `turn_start`, `message_update`, `message_end`, `tool_execution_start`, `tool_execution_update`, `tool_execution_end`, and `turn_end`. A task can span multiple turns. Use `agent_end` and the `response` for `id: "task-1"` to determine completion and outcome. `session_end` marks the end of the child output stream.
+2. Track `agent_start`, `turn_start`, `message_update`, `message_end`, `tool_execution_start`, `tool_execution_update`, `tool_execution_end`, and `turn_end`. A task can span multiple turns. For rpi v1.4.0, the `response` with `id: "task-1"` confirms command admission. For a directly started prompt, wait for `agent_settled` with `requestId: "task-1"` and inspect `outcome` and `error`. Retries can produce multiple `agent_end` events. See [completion signals](/en/rpi/lifecycle#wire). `session_end` marks the end of the child output stream.
 3. To adjust a session, set `command.type` to `set_model` with `model`, `set_thinking_level` with `level`, or `set_active_tools` with a replacement `tools` array. `abort` requests cancellation, `stop` asks the native loop to exit, and the outer `stop_session` reaps the handle.
 
 Recent native versions default to `compact-deltas`. If you receive `ready`, check `semantics.messageUpdates`. A legacy `ready` without this field indicates `snapshot`. A subscription can miss `ready`, so handle the actual event shape too.

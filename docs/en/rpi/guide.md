@@ -16,6 +16,8 @@ This page covers day-to-day use of rpi: command-line options, the interactive in
 | `rpi @file "question"` | Puts file contents into the first message |
 | `rpi --connect` | Connect to the TCP listener provided by the `rpi-server` extension. See the [Remote session guide](/en/extensions/guides/remote). |
 
+Follow a prompt through model requests, tool calls, and session recovery in the [Runtime lifecycle](/en/rpi/lifecycle) guide.
+
 ## Common Global Options
 
 ```text

@@ -132,7 +132,7 @@ rpi --server --server-ws --port 9802 \
 ```
 
 1. 检查外层 `id: 8` 对应的 `error` 或 `result`。并行读取 `method: "event"` 通知，按 `params.subscriptionId` 分流。`params.event` 才是原生事件。
-2. 跟踪 `agent_start`、`turn_start`、`message_update`、`message_end`、`tool_execution_start`、`tool_execution_update`、`tool_execution_end` 和 `turn_end`。一次任务可能有多轮，结合 `agent_end` 和 `id: "task-1"` 的 `response` 判断结束与成败。`session_end` 表示子进程输出流结束。
+2. 跟踪 `agent_start`、`turn_start`、`message_update`、`message_end`、`tool_execution_start`、`tool_execution_update`、`tool_execution_end` 和 `turn_end`。一次任务可能有多轮，对于 rpi v1.4.0，`id: "task-1"` 的 `response` 确认命令是否被接受。对直接启动的提示，等待 `requestId: "task-1"` 的 `agent_settled` 并检查 `outcome` 与 `error`。重试期间可能出现多次 `agent_end`。参阅[输出模式与完成信号](/rpi/lifecycle#wire)。`session_end` 表示子进程输出流结束。
 3. 需要调整会话时，`command.type` 可使用 `set_model`（`model`）、`set_thinking_level`（`level`）或 `set_active_tools`（`tools` 数组，整体替换）。`abort` 请求中止运行，`stop` 请求退出原生循环，外层 `stop_session` 负责回收句柄。
 
 新版原生进程默认使用 `compact-deltas`。如果收到 `ready`，查看 `semantics.messageUpdates`。旧版 `ready` 缺少此字段时按 `snapshot` 处理。订阅可能错过 `ready`，也要能按实际事件结构处理。

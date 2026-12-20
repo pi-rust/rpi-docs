@@ -119,6 +119,7 @@ features:
 | Resource management | Extensions, Agent Packages, skills, prompts, themes; project-level takes precedence over global; install/import/update/recover snapshots | [Resource Management](/en/rpi/resources) |
 | Remote and integrations | Remote terminal and TCP/WS/WSS RPC via `rpi-server`, HTTP/SSE, MCP, ACP, A2A | [Remote session guide](/en/extensions/guides/remote) · [Extensions](/en/extensions/) |
 | Extension development | `rpi dev` hot reload, `rpi dev-local` isolated debugging, `rpi package link` project linking, `rpi install --build` | [Authoring Extensions](/en/extensions/authoring) |
+| Runtime lifecycle | Startup, sessions, model turns, tool approval, retries, cancellation, run outcomes, and extension cleanup | [Runtime lifecycle](/en/rpi/lifecycle) · [Extension lifecycle and hooks](/en/extensions/lifecycle) |
 | SDK | `AgentBuilder`, Providers, tools, `rpi-harness` sessions and compaction, offline faux provider examples | [SDK Integration](/en/rpi/sdk) |
 | Desktop and mobile | WorkrPi desktop workbench, Android / iOS clients, node sharing, embedded browser, desktop plugins | [WorkrPi](/en/workrpi/) |
 | Ecosystem and publishing | Official extension catalog, review backend, Agent Package mirror, skills publishing pipeline, desktop plugin Releases | [Ecosystem & Submission](/en/ecosystem/) |

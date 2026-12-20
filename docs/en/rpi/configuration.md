@@ -111,11 +111,14 @@ Thinking level is set with `--thinking <level>` or toggled in the TUI; it suppor
 Set these in the `compat` object of a model entry:
 
 ```json
-"compat": {
-  "thinkingFormat": "deepseek",
-  "requiresReasoningContent": true,
-  "supportsReasoningEffort": false,
-  "requiresThinkingAsText": false
+{
+  "id": "custom-model",
+  "compat": {
+    "thinkingFormat": "deepseek",
+    "requiresReasoningContent": true,
+    "supportsReasoningEffort": false,
+    "requiresThinkingAsText": false
+  }
 }
 ```
 
@@ -202,6 +205,28 @@ rpi --timeout 600 --stream-idle-timeout 300 -p "reproduce the issue"
 - A stream stall produces a retryable error, and the retry policy decides whether to retry; a healthy stream may run longer than the idle timeout but never beyond the overall deadline.
 - HTTP error responses retain at most 16 KiB of body for diagnostics; if the body stalls, the original status and the text received so far are reported.
 - `httpIdleTimeout` only affects the idle connection pool, not responses in progress.
+
+### Model request retries {#retry}
+
+Configure `retry` in `settings.json`. The following values are the [v1.4.0 harness defaults](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/types.rs). Override only the fields you need.
+
+```json
+{
+  "retry": {
+    "enabled": true,
+    "maxRetries": 10,
+    "baseDelayMs": 2000,
+    "maxAgentDelayMs": 60000
+  }
+}
+```
+
+- `maxRetries` excludes the first attempt. An ordinary run can make up to 11 attempts when retries are enabled and every error qualifies. `enabled: false` or `maxRetries: 0` disables this retry layer.
+- The wait before retry `n` is `min(baseDelayMs × 2^(n-1), maxAgentDelayMs)`. The default waits are 2, 4, 8, 16, 32, and 60 seconds, then at most 60 seconds per wait. The cap applies to each delay. Cancellation or a stop at the turn boundary can prevent the next attempt.
+- The assistant message must end with `error` and qualify as transient. Interrupted streams can qualify. Exhausted quotas, billing errors, or expired tokens requiring reauthentication need corrective action. When continuing tool calls from a deferred response, the host avoids retrying the batch of tools already processed.
+- `retry.provider` is a compatibility field. rpi does not use it to enable an additional provider SDK retry loop. Model retries and [interrupted run continuations](/en/rpi/lifecycle#recovery) have separate counters.
+
+[Settings resolution](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-cli/src/settings.rs) · [Error classification](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/compaction/compaction.rs) · [Backoff and cancellation](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/agent_harness.rs)
 
 ## Diagnostics and Event Logs
 

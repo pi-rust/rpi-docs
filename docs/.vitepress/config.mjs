@@ -209,6 +209,7 @@ function makeSidebar(prefix, en) {
       text: en ? 'Authoring & Release' : '开发与发布',
       items: [
         { text: en ? 'Extension Authoring Guide' : '扩展编写指南', link: link('/extensions/authoring') },
+        { text: en ? 'Extension Lifecycle & Hooks' : '扩展生命周期与事件钩子', link: link('/extensions/lifecycle') },
         { text: en ? 'Packaging & Publishing' : '打包与发布', link: link('/extensions/publishing') },
       ],
     },
@@ -221,6 +222,7 @@ function makeSidebar(prefix, en) {
         { text: en ? 'rpi Docs' : 'rpi 文档', link: link('/rpi/') },
         { text: en ? 'Install & First Run' : '安装与第一次运行', link: link('/rpi/getting-started') },
         { text: en ? 'Terminal User Guide' : '终端使用指南', link: link('/rpi/guide') },
+        { text: en ? 'Runtime Lifecycle' : '运行生命周期', link: link('/rpi/lifecycle') },
       ],
     },
     {

@@ -111,11 +111,14 @@ rpi --list-models
 在模型条目的 `compat` 对象中设置：
 
 ```json
-"compat": {
-  "thinkingFormat": "deepseek",
-  "requiresReasoningContent": true,
-  "supportsReasoningEffort": false,
-  "requiresThinkingAsText": false
+{
+  "id": "custom-model",
+  "compat": {
+    "thinkingFormat": "deepseek",
+    "requiresReasoningContent": true,
+    "supportsReasoningEffort": false,
+    "requiresThinkingAsText": false
+  }
 }
 ```
 
@@ -202,6 +205,28 @@ rpi --timeout 600 --stream-idle-timeout 300 -p "复现问题"
 - 流停顿会产生可重试错误，由重试策略决定是否重试；健康的流可以长于空闲超时，但不会超过总截止时间。
 - HTTP 错误响应最多保留 16 KiB 正文用于诊断；正文卡住时会报告原始状态和已收到的文本。
 - `httpIdleTimeout` 只影响空闲连接池，不影响正在进行的响应。
+
+### 模型请求重试策略 {#retry}
+
+在 `settings.json` 的 `retry` 对象中配置。以下为 [v1.4.0 的 Harness 默认值](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/types.rs)，只需覆盖要更改的字段。
+
+```json
+{
+  "retry": {
+    "enabled": true,
+    "maxRetries": 10,
+    "baseDelayMs": 2000,
+    "maxAgentDelayMs": 60000
+  }
+}
+```
+
+- `maxRetries` 不计首次尝试。启用重试且每次错误均满足条件时，一次普通运行最多尝试 11 次。`enabled: false` 或 `maxRetries: 0` 关闭这一层重试。
+- 第 `n` 次重试前的等待时间为 `min(baseDelayMs × 2^(n-1), maxAgentDelayMs)`。默认依次等待 2、4、8、16、32、60 秒，之后每次最多 60 秒。上限只针对单次等待。取消或请求在回合边界停止时，下一次尝试可能不会发出。
+- 只有助手消息以 `error` 结束且被判定为暂时性错误时才进入这条路径。流传输中断可能重试。额度耗尽、计费错误、令牌过期要求重新认证等需要先处理原因。由延期响应返回的助手工具调用继续执行时，宿主会避免重试这一批已处理的工具。
+- `retry.provider` 是兼容字段，当前 rpi 不据此开启第二层供应商 SDK 重试。模型重试与[中断任务续跑](/rpi/lifecycle#recovery)各自计数。
+
+[设置解析](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-cli/src/settings.rs) · [错误分类](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/compaction/compaction.rs) · [退避与取消实现](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/agent_harness.rs)
 
 ## 诊断与事件日志
 

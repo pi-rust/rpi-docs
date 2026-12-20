@@ -91,7 +91,7 @@ rpi_plugin_sdk::export_plugin!(|api| {
 
 ## 工具生命周期
 
-工具通过 `execute → poll → cancel → destroy` 驱动：
+通常按 `execute → poll → destroy` 驱动。只有取消分支才在销毁前调用 `cancel`。参阅[工具审批与单次调用](/extensions/lifecycle#tools)。
 
 - `execute` 启动工作并返回 handle/状态，不阻塞。
 - `poll` 非阻塞地汇报进度、部分结果或最终结果。
@@ -124,7 +124,7 @@ rpi_plugin_sdk::export_plugin!(|api| {
 
 | 能力 | 用途 |
 | --- | --- |
-| 事件处理器 | 监听会话、工具、回合、TUI 生命周期等事件；可返回 veto（`EVENT_HANDLER_ABORT`）阻止操作 |
+| 事件处理器 | 监听会话、工具、回合与界面事件。否决能否阻止操作取决于[分发路径](/extensions/lifecycle#veto) |
 | 工具 | 注册模型可调用的工具 |
 | 资源发现 | 动态提供技能、提示词、主题路径等 |
 | Provider / 渲染器 | 增加模型供应商与界面渲染 |
@@ -133,6 +133,8 @@ rpi_plugin_sdk::export_plugin!(|api| {
 | Runtime actions | 调用宿主提供的 Abort、AppendEntry、UiDialog、ToolProgram 等能力 |
 
 `BeforeTuiStart` 阶段返回 veto 会让 CLI 以退出码 3 中止启动并打印原因。调试事件处理器可设置 `RPI_EVENT_LOG=1`，用 `rpi events tail` 查看每次调用结果。
+
+完整的 38 个事件标签、注册示例、处理器超时和热重载清理步骤见[扩展生命周期与事件钩子](/extensions/lifecycle)。
 
 ## 本地开发循环
 

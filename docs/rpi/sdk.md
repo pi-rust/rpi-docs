@@ -29,46 +29,41 @@ Rust API 文档：
 - <https://docs.rs/rpi-ai>
 - <https://docs.rs/rpi-plugin-sdk>
 
-## 最小 Agent
+## 最小 Agent 与事件订阅 {#agent-events}
 
-```rust
-use rpi_agent::{AgentBuilder, AgentEvent};
-use rpi_ai::providers::faux::{FauxProvider, FauxScript};
-use rpi_ai::Provider;
+这个示例使用本地 `FauxProvider`，无需模型密钥。它在提交提示前订阅事件，输出[一次循环的事件顺序](/rpi/lifecycle#events)。
 
-#[tokio::main]
-async fn main() {
-    let provider = FauxProvider::new(
-        FauxScript::new().with_text("Hello from the faux provider!"),
-    );
-    let model = provider.default_model().clone();
+以下示例使用 Rust 1.88 或更新版本。将 [pi-rust v1.4.0](https://github.com/bigfish1913/pi-rust/tree/v1.4.0) 源码目录命名为 `pi-rust`。在它的上级目录运行 `cargo new --edition 2021 event-demo`，进入 `event-demo`，将以下三项加入 `Cargo.toml` 的 `[dependencies]`。
 
-    let agent = AgentBuilder::new()
-        .model(model)
-        .system_prompt("You are a helpful assistant.")
-        .stream_fn(make_stream_fn(provider))
-        .build()
-        .expect("agent builds");
-
-    let mut events = agent.subscribe();
-    agent.prompt("Hello!").await.expect("prompt succeeds");
-
-    while let Some(event) = events.recv().await {
-        if matches!(event, AgentEvent::AgentEnd { .. }) {
-            break;
-        }
-    }
-}
+```toml
+rpi-agent = { path = "../pi-rust/crates/rpi-agent" }
+rpi-ai = { path = "../pi-rust/crates/rpi-ai" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
 ```
 
-`FauxProvider` 返回确定性的本地响应，不需要 API Key 或网络，适合学习事件流、写测试和验证工具循环。
+用以下内容替换 `src/main.rs`，然后运行 `cargo run`。
 
-仓库自带离线示例：
+<<< @/snippets/agent-events.rs
 
-```sh
-cargo run -p minimal          # 无 API key、无网络
-cargo run -p tools-example    # 真实工具往返，写入 out.txt
+输出从 `agent_start`、`turn_start` 开始，经过用户和助手消息，以 `turn_end`、`agent_end` 结束。这个短示例使用 Tokio 多线程运行时和同步流适配器，等提示完成后读取缓冲中的事件。长任务请并发读取 `recv().await` 的 `Result`，遇到 `Lagged` 时刷新状态。参阅[工具回合示例](/rpi/lifecycle#trace)和[扩展事件订阅](/extensions/lifecycle#example)。
+
+## 订阅 Harness 运行并核对持久化结果 {#harness-events}
+
+`AgentEvent` 适合渲染增量消息。需要区分运行终态和单次循环结束时，用 `AgentHarness`。在上例 `event-demo` 的 `[dependencies]` 中追加以下依赖。
+
+```toml
+rpi-harness = { path = "../pi-rust/crates/rpi-harness" }
 ```
+
+在项目中创建 `examples/settlement.rs`，复制下方代码，运行 `cargo run --example settlement`。
+
+<<< @/snippets/harness-events.rs
+
+该示例验证同一 `lane`、同一 `run_id`、终态 `Completed` 和可回读的结果。输出依次为 `main`、本次运行 ID 和 `completed`。这里使用默认示例会话，回读只证明结果已进入当前会话记录。要跨进程恢复，还要配置持久化会话存储。
+
+- `events().on()` 返回订阅守卫。示例保留 `_start_guard` 与 `_end_guard`，丢弃守卫就会退订。注册前的事件不会补发。
+- 回调同步执行。示例只把事件副本发到通道，等待 `prompt_text` 返回后再检查。生产代码需要按[运行结果](/rpi/lifecycle#settlement)处理所有分支，避免在回调里阻塞或重入同一通道。
+- 需要先展示快照再接收增量时，可使用 `events().watch(...)`。宿主先开始缓冲再采集快照，读取 `snapshot()` 后调用 `start()` 排空缓冲并进入实时接收，结束后调用 `unsubscribe()`。参阅[事件总线实现](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/events.rs)。
 
 ## 工具与执行环境
 
@@ -86,7 +81,7 @@ cargo run -p tools-example    # 真实工具往返，写入 out.txt
 
 扩展可以注册：
 
-- 工具（`execute → poll → cancel → destroy` 生命周期）
+- 工具（[执行、取消与销毁](/extensions/lifecycle#tools)）
 - 事件处理器（会话、工具、TUI 生命周期等）
 - Provider 与渲染器
 - 资源发现（技能目录、提示词、主题等）

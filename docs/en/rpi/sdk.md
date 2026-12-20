@@ -29,46 +29,41 @@ Rust API documentation:
 - <https://docs.rs/rpi-ai>
 - <https://docs.rs/rpi-plugin-sdk>
 
-## Minimal Agent
+## Minimal agent and event subscription {#agent-events}
 
-```rust
-use rpi_agent::{AgentBuilder, AgentEvent};
-use rpi_ai::providers::faux::{FauxProvider, FauxScript};
-use rpi_ai::Provider;
+This example uses the local `FauxProvider` and needs no model key. It subscribes before submitting the prompt and prints the [events in one loop](/en/rpi/lifecycle#events).
 
-#[tokio::main]
-async fn main() {
-    let provider = FauxProvider::new(
-        FauxScript::new().with_text("Hello from the faux provider!"),
-    );
-    let model = provider.default_model().clone();
+Use Rust 1.88 or later. Name your [pi-rust v1.4.0 checkout](https://github.com/bigfish1913/pi-rust/tree/v1.4.0) `pi-rust`. Run `cargo new --edition 2021 event-demo` in its parent directory, enter `event-demo`, and add these three entries under `[dependencies]` in `Cargo.toml`.
 
-    let agent = AgentBuilder::new()
-        .model(model)
-        .system_prompt("You are a helpful assistant.")
-        .stream_fn(make_stream_fn(provider))
-        .build()
-        .expect("agent builds");
-
-    let mut events = agent.subscribe();
-    agent.prompt("Hello!").await.expect("prompt succeeds");
-
-    while let Some(event) = events.recv().await {
-        if matches!(event, AgentEvent::AgentEnd { .. }) {
-            break;
-        }
-    }
-}
+```toml
+rpi-agent = { path = "../pi-rust/crates/rpi-agent" }
+rpi-ai = { path = "../pi-rust/crates/rpi-ai" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
 ```
 
-`FauxProvider` returns deterministic local responses and needs no API key or network, making it suitable for learning the event stream, writing tests, and verifying the tool loop.
+Replace `src/main.rs` with the following code and run `cargo run`.
 
-The repository ships offline examples:
+<<< @/snippets/agent-events.rs
 
-```sh
-cargo run -p minimal          # no API key, no network
-cargo run -p tools-example    # real tool round trip, writes out.txt
+Output starts with `agent_start` and `turn_start`, passes through user and assistant messages, and ends with `turn_end` and `agent_end`. This short example uses Tokio's multithreaded runtime and a synchronous stream adapter, then drains the buffer after the prompt completes. For long tasks, consume the `Result` from `recv().await` concurrently and refresh state on `Lagged`. See the [tool trace](/en/rpi/lifecycle#trace) and [extension observer](/en/extensions/lifecycle#example).
+
+## Subscribe to harness runs and verify recorded results {#harness-events}
+
+Use `AgentEvent` for streaming messages and `AgentHarness` to distinguish a terminal run from the end of one loop. Add this dependency to `[dependencies]` in the preceding `event-demo` project.
+
+```toml
+rpi-harness = { path = "../pi-rust/crates/rpi-harness" }
 ```
+
+Create `examples/settlement.rs` in the project, copy the following code, and run `cargo run --example settlement`.
+
+<<< @/snippets/harness-events.rs
+
+This verifies matching `lane` and `run_id` values, a `Completed` outcome, and a readable result. Output contains `main`, the generated run ID, and `completed`. The example uses the default session. Reading back the result proves it is in the current session records. Cross-process recovery also requires persistent session storage.
+
+- `events().on()` returns a subscription guard. The example retains `_start_guard` and `_end_guard`. Dropping a guard unsubscribes it. Earlier events are not replayed.
+- Callbacks run synchronously. The example only sends event copies to channels and checks them after `prompt_text` returns. Production code should handle all [run outcomes](/en/rpi/lifecycle#settlement). Avoid blocking callbacks or reentering the same lane.
+- To show a snapshot before live events, use `events().watch(...)`. The host starts buffering before taking the snapshot. Read `snapshot()`, call `start()` to drain buffered events and switch to live delivery, then call `unsubscribe()` when done. See the [event bus implementation](https://github.com/bigfish1913/pi-rust/blob/v1.4.0/crates/rpi-harness/src/events.rs).
 
 ## Tools and the Execution Environment
 
@@ -86,7 +81,7 @@ The same tool code can be packaged in two ways:
 
 Extensions can register:
 
-- Tools (with the `execute → poll → cancel → destroy` lifecycle)
+- Tools with [execution, cancellation, and cleanup](/en/extensions/lifecycle#tools)
 - Event handlers (session, tool, TUI lifecycle, and more)
 - Providers and renderers
 - Resource discovery (skill directories, prompts, themes, and more)

@@ -47,6 +47,7 @@ rpi events tail
 - Logs are written to `~/.rpi/logs/events.jsonl` by default and can be overridden with `RPI_EVENT_LOG_PATH`.
 - Check whether each handler invocation's `result` is `Continue`, `Error`, `Abort`, `Panic`, or `Timeout`.
 - If an extension returns a veto (`EVENT_HANDLER_ABORT`) during the `BeforeTuiStart` phase, the CLI aborts startup with exit code `3` and prints the reason.
+- If events are missing, check [host and mode coverage](/en/extensions/lifecycle#startup), then verify registration and delivery with the [observer example](/en/extensions/lifecycle#example).
 
 ## Resources Do Not Appear on the Welcome Page
 

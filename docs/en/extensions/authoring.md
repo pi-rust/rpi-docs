@@ -91,7 +91,7 @@ Rules:
 
 ## Tool lifecycle
 
-Tools are driven by `execute → poll → cancel → destroy`:
+The normal path is `execute → poll → destroy`. Only the cancellation path calls `cancel` before destruction. See [tool approval and invocation](/en/extensions/lifecycle#tools).
 
 - `execute` starts the work and returns a handle/state without blocking.
 - `poll` reports progress, partial results, or the final result in a non-blocking way.
@@ -124,7 +124,7 @@ Capabilities that can be registered through `PluginApi` (check as needed):
 
 | Capability | Purpose |
 | --- | --- |
-| Event handler | Listen for session, tool, turn, TUI lifecycle, and other events; can return a veto (`EVENT_HANDLER_ABORT`) to block an operation |
+| Event handler | Observe session, tool, turn, and UI events. The [dispatch path](/en/extensions/lifecycle#veto) determines whether a veto can block an operation |
 | Tool | Register tools the model can call |
 | Resource discovery | Dynamically supply skill, prompt, theme paths, and so on |
 | Provider / renderer | Add model providers and UI rendering |
@@ -133,6 +133,8 @@ Capabilities that can be registered through `PluginApi` (check as needed):
 | Runtime actions | Call host-provided capabilities such as Abort, AppendEntry, UiDialog, and ToolProgram |
 
 Returning a veto during `BeforeTuiStart` makes the CLI abort startup with exit code 3 and print the reason. To debug event handlers, set `RPI_EVENT_LOG=1` and use `rpi events tail` to inspect each call's result.
+
+See [Extension lifecycle and hooks](/en/extensions/lifecycle) for all 38 tags, a registration example, callback timeouts, and reload cleanup.
 
 ## Local development loop
 

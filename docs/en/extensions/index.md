@@ -21,9 +21,9 @@ rpi extensions are capability-based: they call only the optional capabilities th
 
 | Capability | Description | Representative extensions |
 | --- | --- | --- |
-| Tool | Register tools the model can call, running through the `execute → poll → cancel → destroy` lifecycle | `rpi-todo`, `rpi-mcp-adapter`, `rpi-websearch` |
+| Tool | Register model tools and manage [execution, cancellation, and cleanup](/en/extensions/lifecycle#tools) | `rpi-todo`, `rpi-mcp-adapter`, `rpi-websearch` |
 | Command and completion | Register slash commands and input completions to wire templates or actions into the interactive UI | `rpi-plan-mode`, `rpi-btw`, `rpi-optchat` |
-| Event handler | Listen for session, tool, turn, and TUI lifecycle events; can return a veto to block an operation | `rpi-permission-gate`, `rpi-langfuse` |
+| Event handler | Observe [lifecycle events](/en/extensions/lifecycle) and use startup or tool approval hooks to block specific actions | `rpi-permission-gate`, `rpi-langfuse` |
 | Resource discovery | Dynamically supply paths for skills, prompts, themes, and more | `rpi-tui`, theme extensions |
 | Model provider | Register new model providers, catalogs, and authentication strategies | `rpi-provider` |
 | Renderers and UI components | Add status lines, panels, dialogs, or UI entry points | `rpi-run-stats`, `rpi-voice` |

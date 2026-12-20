@@ -21,9 +21,9 @@ rpi 扩展基于能力检测：只调用宿主明确提供的可选能力，缺�
 
 | 能力 | 说明 | 代表扩展 |
 | --- | --- | --- |
-| 工具（Tool） | 注册模型可调用的工具，通过 `execute → poll → cancel → destroy` 生命周期运行 | `rpi-todo`、`rpi-mcp-adapter`、`rpi-websearch` |
+| 工具（Tool） | 注册模型工具，管理[执行、取消和释放](/extensions/lifecycle#tools) | `rpi-todo`、`rpi-mcp-adapter`、`rpi-websearch` |
 | 命令与补全（Command） | 注册斜杠命令和输入补全，把模板或动作接入交互界面 | `rpi-plan-mode`、`rpi-btw`、`rpi-optchat` |
-| 事件处理器（Event Handler） | 监听会话、工具、回合与 TUI 生命周期事件，可返回 veto 阻止操作 | `rpi-permission-gate`、`rpi-langfuse` |
+| 事件处理器（Event Handler） | 监听[生命周期事件](/extensions/lifecycle)，在启动检查或工具审批时阻止特定操作 | `rpi-permission-gate`、`rpi-langfuse` |
 | 资源发现（Resources） | 动态提供技能、提示词、主题等路径 | `rpi-tui`、主题扩展 |
 | 模型供应商（Provider） | 注册新的模型供应商、目录与认证策略 | `rpi-provider` |
 | 渲染器与 UI 组件 | 增加状态行、面板、对话框或界面入口 | `rpi-run-stats`、`rpi-voice` |
