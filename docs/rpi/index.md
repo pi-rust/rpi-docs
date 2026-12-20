@@ -12,7 +12,7 @@
 | **会话可恢复** | 会话以 JSONL 持久化，运行中途崩溃后从最后一个已提交帧恢复，而不是重放整轮。 |
 | **完整的 Agent 循环** | 流式模型响应、工具执行生命周期、取消与结算、重试、上下文压缩、Token 预算与错误处理。 |
 | **稳定的插件 ABI** | `rpi-plugin-sdk` 暴露工具、事件、Provider、资源发现、命令、补全与 UI 组件；官方已发布 35 个扩展。 |
-| **多供应商与多协议** | Anthropic、OpenAI-compatible、DeepSeek、OpenRouter、GitHub Copilot、OpenAI Codex、llama.cpp 等；支持 MCP、ACP、远程 RPC、HTTP/SSE、A2A。 |
+| **多供应商与多协议** | Anthropic、OpenAI-compatible、DeepSeek、OpenRouter、GitHub Copilot、OpenAI Codex、llama.cpp 等；通过扩展接入 MCP、ACP、远程 RPC、HTTP/SSE、A2A。 |
 | **可嵌入的 SDK** | `rpi-agent`、`rpi-ai`、`rpi-tools`、`rpi-harness` 可单独依赖；内置 faux provider 支持无网络确定性测试。 |
 | **开放生态** | 扩展目录、Agent Packages、技能库、WorkrPi 桌面/移动端、桌面插件与官网收录流程。 |
 
@@ -79,12 +79,11 @@
 
 每个扩展都有独立详情页（功能、工具/参数、安装配置、示例、限制与安全、源码、下载量），见 [扩展目录](/extensions/catalog)。编写新扩展从 [扩展编写指南](/extensions/authoring) 开始。
 
-### 远程、协议与集成
+### 通过扩展接入远程服务与协议
 
 | 能力 | 入口 | 文档 |
 | --- | --- | --- |
-| 远程 TUI 服务端 | `rpi --server` / `rpi --connect` | [远程模式](/rpi/remote) |
-| TCP/WS/WSS RPC 服务 | 扩展 `rpi-server`、`--server` | [rpi-server](/extensions/packages/rpi-server) |
+| 远程终端与 TCP/WS/WSS RPC | 扩展 `rpi-server` | [远程会话指南](/extensions/guides/remote) · [rpi-server](/extensions/packages/rpi-server) |
 | HTTP/SSE API | 扩展 `rpi-http`、`rpi --http`、`rpi-http-service` | [rpi-http](/extensions/packages/rpi-http) |
 | 浏览器工作区 | 扩展 `rpi-web`、`rpi --webserver` | [rpi-web](/extensions/packages/rpi-web) |
 | ACP 客户端 | 扩展 `rpi-acp`、`rpi --acp` | [rpi-acp](/extensions/packages/rpi-acp) |
@@ -131,7 +130,6 @@ Windows PowerShell 安装脚本、各版本、自定义 Provider 与常见问题
 | 终端使用（命令、模式、斜杠命令、工具、主题、历史） | [guide](/rpi/guide) |
 | 模型、凭据、settings.json、压缩、超时、诊断 | [configuration](/rpi/configuration) |
 | 资源安装、更新、本地导入、快照与精确资源 | [resources](/rpi/resources) |
-| 远程模式（服务端、客户端、JSONL 协议） | [remote](/rpi/remote) |
 | SDK 集成与 crate 地图 | [sdk](/rpi/sdk) |
 | 故障排查与诊断开关 | [troubleshooting](/rpi/troubleshooting) |
 | 扩展详解、编写与发布 | [扩展](/extensions/) · [编写](/extensions/authoring) · [发布](/extensions/publishing) |

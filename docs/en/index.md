@@ -17,12 +17,12 @@ hero:
 features:
   - icon: ⌨️
     title: rpi
-    details: "Library-first Rust Agent core: terminal UI, sessions, model configuration, resources, remote mode, SDK, and troubleshooting."
+    details: "Library-first Rust Agent core: terminal UI, sessions, model configuration, resources, SDK, and troubleshooting."
     link: /en/rpi/
     linkText: Open rpi Docs
   - icon: 🧩
     title: Extensions
-    details: 35 installable extensions covering terminal UI, service entry points, workflows, code tools, and model/platform integrations, each with detailed docs, source, and download counts.
+    details: 35 installable extensions covering terminal UI, remote sessions, service entry points, workflows, code tools, and model/platform integrations, each with detailed docs, source, and download counts.
     link: /en/extensions/
     linkText: Browse Extension Catalog
   - icon: 📦
@@ -117,7 +117,7 @@ features:
 | Models and providers | `models.json`, `auth.json`, environment-variable credential precedence, custom gateways, model prices, and `compat` compatibility options | [Model Configuration](/en/rpi/configuration#models-and-credentials) |
 | Built-in tools | `read`, `bash`, `edit`, `write`, `docs`, plus `powershell` on Windows; tool sets can be restricted or disabled | [Built-in Tools](/en/rpi/guide#built-in-tools) |
 | Resource management | Extensions, Agent Packages, skills, prompts, themes; project-level takes precedence over global; install/import/update/recover snapshots | [Resource Management](/en/rpi/resources) |
-| Remote and integrations | `--server` / `--connect` remote TUI, TCP/WS/WSS RPC, HTTP/SSE, MCP, ACP, A2A | [Remote Mode](/en/rpi/remote) · [Extensions](/en/extensions/) |
+| Remote and integrations | Remote terminal and TCP/WS/WSS RPC via `rpi-server`, HTTP/SSE, MCP, ACP, A2A | [Remote session guide](/en/extensions/guides/remote) · [Extensions](/en/extensions/) |
 | Extension development | `rpi dev` hot reload, `rpi dev-local` isolated debugging, `rpi package link` project linking, `rpi install --build` | [Authoring Extensions](/en/extensions/authoring) |
 | SDK | `AgentBuilder`, Providers, tools, `rpi-harness` sessions and compaction, offline faux provider examples | [SDK Integration](/en/rpi/sdk) |
 | Desktop and mobile | WorkrPi desktop workbench, Android / iOS clients, node sharing, embedded browser, desktop plugins | [WorkrPi](/en/workrpi/) |
@@ -169,7 +169,7 @@ rpi uses a layered crate architecture with a single dependency direction, keepin
 | Runtime orchestration | `rpi-harness` | Sessions, compaction, skills, context files, and resource management |
 | Plugin boundary | `rpi-plugin-sdk` / `rpi-extensions` | Stable ABI and dynamic library loading |
 | Terminal UI | `rpi-tui` | Terminal frontend (can also be replaced with the built-in UI or console) |
-| Entry point | `rpi-cli` | `rpi` command, mode dispatch, and remote support |
+| Entry point | `rpi-cli` | `rpi` command, mode dispatch, and the `--connect` terminal client |
 
 On top of these, the ecosystem projects handle:
 

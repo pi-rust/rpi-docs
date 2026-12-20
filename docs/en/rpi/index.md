@@ -12,7 +12,7 @@
 | **Resumable sessions** | Sessions are persisted as JSONL and recover from the last committed frame after a crash mid-run instead of replaying the whole turn. |
 | **Complete Agent loop** | Streaming model responses, tool execution lifecycle, cancellation and settlement, retries, context compaction, token budgets, and error handling. |
 | **Stable plugin ABI** | `rpi-plugin-sdk` exposes tools, events, Providers, resource discovery, commands, completion, and UI components; 35 official extensions are already published. |
-| **Multiple providers and protocols** | Anthropic, OpenAI-compatible, DeepSeek, OpenRouter, GitHub Copilot, OpenAI Codex, llama.cpp, and more; supports MCP, ACP, remote RPC, HTTP/SSE, and A2A. |
+| **Multiple providers and protocols** | Anthropic, OpenAI-compatible, DeepSeek, OpenRouter, GitHub Copilot, OpenAI Codex, llama.cpp, and more; extensions provide MCP, ACP, remote RPC, HTTP/SSE, and A2A. |
 | **Embeddable SDK** | `rpi-agent`, `rpi-ai`, `rpi-tools`, and `rpi-harness` can be depended on individually; the built-in faux provider enables deterministic offline testing. |
 | **Open ecosystem** | Extension catalog, Agent Packages, skills library, WorkrPi desktop/mobile, desktop plugins, and the official submission workflow. |
 
@@ -79,12 +79,11 @@ The official catalog provides 35 installable extensions (statistics snapshot as 
 
 Each extension has its own detail page (features, tools/parameters, installation and configuration, examples, limitations and security, source, download counts); see [Extension Catalog](/en/extensions/catalog). Start writing new extensions from the [Extension Authoring Guide](/en/extensions/authoring).
 
-### Remote, Protocols, and Integrations
+### Remote access and protocols through extensions
 
 | Capability | Entry point | Docs |
 | --- | --- | --- |
-| Remote TUI server | `rpi --server` / `rpi --connect` | [Remote Mode](/en/rpi/remote) |
-| TCP/WS/WSS RPC service | Extension `rpi-server`, `--server` | [rpi-server](/en/extensions/packages/rpi-server) |
+| Remote terminal and TCP/WS/WSS RPC | `rpi-server` extension | [Remote session guide](/en/extensions/guides/remote) · [rpi-server](/en/extensions/packages/rpi-server) |
 | HTTP/SSE API | Extension `rpi-http`, `rpi --http`, `rpi-http-service` | [rpi-http](/en/extensions/packages/rpi-http) |
 | Browser workspace | Extension `rpi-web`, `rpi --webserver` | [rpi-web](/en/extensions/packages/rpi-web) |
 | ACP client | Extension `rpi-acp`, `rpi --acp` | [rpi-acp](/en/extensions/packages/rpi-acp) |
@@ -131,7 +130,6 @@ For the Windows PowerShell install script, versions, custom Providers, and commo
 | Terminal usage (commands, modes, slash commands, tools, themes, history) | [guide](/en/rpi/guide) |
 | Models, credentials, settings.json, compaction, timeouts, diagnostics | [configuration](/en/rpi/configuration) |
 | Resource installation, updates, local import, snapshots, and exact resources | [resources](/en/rpi/resources) |
-| Remote mode (server, client, JSONL protocol) | [remote](/en/rpi/remote) |
 | SDK integration and crate map | [sdk](/en/rpi/sdk) |
 | Troubleshooting and diagnostic switches | [troubleshooting](/en/rpi/troubleshooting) |
 | Extension details, authoring, and publishing | [Extensions](/en/extensions/) · [Authoring](/en/extensions/authoring) · [Publishing](/en/extensions/publishing) |

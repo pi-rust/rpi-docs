@@ -25,8 +25,8 @@ npm run docs:preview
 | 分区 | 目录 | 内容 |
 | --- | --- | --- |
 | WorkrPi | `docs/workrpi/` | 桌面工作台、移动端、工作协同、无头节点、更新与开发 |
-| rpi | `docs/rpi/` | 安装、终端使用、配置、资源、远程模式、SDK、排错 |
-| 扩展 | `docs/extensions/` | 35 个扩展详解页（功能、源码、版本、crates.io 与 GitHub 下载量）、分类指南、编写与发布 |
+| rpi | `docs/rpi/` | 安装、终端使用、配置、资源、SDK、排错 |
+| 扩展 | `docs/extensions/` | 35 个扩展详解页（功能、源码、版本、crates.io 与 GitHub 下载量）、远程会话、分类指南、编写与发布 |
 | Agent Packages | `docs/packages/` | Package 概念、rpi-help、rpi-devflow、blogs、blog-writer、打包发布 |
 | 技能 | `docs/skills/` | 技能概览、54 个技能目录、编写与发布 |
 | 桌面插件 | `docs/plugins/` | 20 个 WorkrPi 插件目录、安装与编写发布 |

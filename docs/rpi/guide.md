@@ -14,7 +14,7 @@
 | `rpi --mode rpc` | 以 JSONL RPC 方式运行，供程序驱动 |
 | `rpi --mini -p "问题"` | 一次性运行，使用内存会话、不持久化 |
 | `rpi @文件 "问题"` | 把文件内容放进第一条消息 |
-| `rpi --server` / `rpi --connect` | 无头服务端与远程 TUI，见[远程模式](./remote.md) |
+| `rpi --connect` | 连接已加载 `rpi-server` 扩展的 TCP 服务，见[远程会话指南](/extensions/guides/remote) |
 
 ## 常用全局选项
 
@@ -223,14 +223,3 @@ RPI_CODING_AGENT_SESSION_DIR=/work/sessions rpi
 3. 主题目录发现：`~/.rpi/agent/themes/*.json` 和 `.rpi/themes/*.json`（项目优先于全局）
 
 `/theme` 选择器在三个内置项之后列出发现的主题，选中即生效并持久化；`/theme <名字>` 直接应用。扩展包也可以通过资源发现声明 `themePaths`。`--no-themes` 关闭目录发现与扩展主题。不受信任的项目不会加载 `.rpi/themes/`，`/reload` 会重建主题列表。
-
-## 远程模式
-
-把 Agent 运行在无头服务端，用另一个进程的 TUI 远程驱动：
-
-```sh
-rpi --server --port 9899
-rpi --connect 127.0.0.1:9899 --token <token>
-```
-
-服务端默认启用 token 认证，客户端没有任何本地 Agent 资源。完整协议、可用命令与限制见[远程模式](./remote.md)。

@@ -184,5 +184,5 @@ If rpi crashes mid-run, it recovers from the last committed frame instead of rep
 - [Terminal Usage Guide](./guide.md): slash commands, keyboard shortcuts, tools, themes, history, and skills
 - [Configuration & Models](./configuration.md): full model configuration, `settings.json`, compaction, and timeouts
 - [Resource Management](./resources.md): installing extensions, Packages, and skills
-- [Remote Mode](./remote.md): headless server + remote TUI
+- [Remote session guide](/en/extensions/guides/remote) (`rpi-server` extension)
 - [SDK Integration](./sdk.md): embedding the Agent in your Rust project

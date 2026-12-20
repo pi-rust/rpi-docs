@@ -17,12 +17,12 @@ hero:
 features:
   - icon: ⌨️
     title: rpi
-    details: 库优先的 Rust Agent 内核：终端界面、会话、模型配置、资源、远程模式、SDK 与排错。
+    details: 库优先的 Rust Agent 内核：终端界面、会话、模型配置、资源、SDK 与排错。
     link: /rpi/
     linkText: 打开 rpi 文档
   - icon: 🧩
     title: 扩展
-    details: 35 个可安装扩展：终端界面、服务入口、工作流、代码工具、模型与平台集成，每个都有详细介绍、源码与下载量。
+    details: 35 个可安装扩展：终端界面、远程会话、服务入口、工作流、代码工具、模型与平台集成，每个都有详细介绍、源码与下载量。
     link: /extensions/
     linkText: 浏览扩展目录
   - icon: 📦
@@ -117,7 +117,7 @@ features:
 | 模型与供应商 | `models.json`、`auth.json`、环境变量凭据优先级、自定义网关、模型价格与 `compat` 兼容参数 | [模型配置](/rpi/configuration#模型和凭据) |
 | 内置工具 | `read`、`bash`、`edit`、`write`、`docs`，Windows 额外提供 `powershell`；可限制或禁用工具集 | [内置工具](/rpi/guide#内置工具) |
 | 资源管理 | 扩展、Agent Package、技能、提示词、主题；项目级优先于全局；安装/导入/更新/恢复快照 | [资源管理](/rpi/resources) |
-| 远程与集成 | `--server` / `--connect` 远程 TUI、TCP/WS/WSS RPC、HTTP/SSE、MCP、ACP、A2A | [远程模式](/rpi/remote) · [扩展](/extensions/) |
+| 远程与集成 | `rpi-server` 远程终端与 TCP/WS/WSS RPC、HTTP/SSE、MCP、ACP、A2A | [远程会话指南](/extensions/guides/remote) · [扩展](/extensions/) |
 | 扩展开发 | `rpi dev` 热重载、`rpi dev-local` 隔离调试、`rpi package link` 项目链接、`rpi install --build` | [扩展编写](/extensions/authoring) |
 | SDK | `AgentBuilder`、Provider、工具、`rpi-harness` 会话与压缩、离线 faux provider 示例 | [SDK 集成](/rpi/sdk) |
 | 桌面与移动 | WorkrPi 桌面工作台、Android / iOS 客户端、节点共享、内嵌浏览器、桌面插件 | [WorkrPi](/workrpi/) |
@@ -169,7 +169,7 @@ rpi 采用分层 crate 架构，依赖方向单一，核心库保持轻盈：
 | 运行时编排 | `rpi-harness` | 会话、压缩、技能、上下文文件与资源管理 |
 | 插件边界 | `rpi-plugin-sdk` / `rpi-extensions` | 稳定 ABI 与动态库加载 |
 | 终端界面 | `rpi-tui` | 终端前端（也可替换为内置界面或控制台） |
-| 入口 | `rpi-cli` | `rpi` 命令、模式分发与远程支持 |
+| 入口 | `rpi-cli` | `rpi` 命令、模式分发与 `--connect` 终端客户端 |
 
 在此之上，生态项目分别负责：
 

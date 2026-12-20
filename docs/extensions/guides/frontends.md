@@ -142,40 +142,15 @@ rpi-web --project /work/my-project --rpi-bin /path/to/rpi --bind 0.0.0.0 --port 
 
 ## rpi-server
 
-通过 JSON-RPC 2.0 监听器提供原生 rpi RPC 会话。同一套方法支持：
+`rpi --server` 启动无头会话时，由 `rpi-server` 扩展打开监听端口。请在执行工具的机器上进入项目目录后启动服务。每个远程会话都有独立的 `rpi --mode rpc` 子进程。
 
-- TCP + 换行分隔 JSON（默认 `127.0.0.1:9800`）
-- WebSocket（每帧一个 JSON 消息）
-- WebSocket over TLS（WSS）
-
-### 启动
-
-```sh
-rpi install rpi-server
-rpi --server
-rpi --server --server-ws --port 9800
-rpi --server --server-ws --port 9800 \
-  --server-tls-cert cert.pem --server-tls-key key.pem
-```
-
-- WSS 可加 `--server-tls-client-ca` 要求客户端证书。
-- 客户端使用系统信任根校验服务端；WSS 监听器可在新连接中使用替换后的证书，重载失败保留上一份有效配置。
-- 也可以在会话内调用 `rpc_server` 工具，例如 `{"action":"start","transport":"ws","port":9800}`，保存返回的 `id` 给 `rpc_client`、`rpc_server` 的 status/stop 使用。
-- 令牌可控制会话，请勿公开令牌与状态输出。TCP 和明文 WebSocket 不加密传输。
-
-### 会话方法
-
-| 方法 | 行为 |
+| 客户端 | 连接方式和下一步 |
 | --- | --- |
-| `start_session` | 使用监听器的启动设置启动原生子会话，返回 `sessionId` |
-| `send` | 向指定会话写入一条原生 RPC 命令 |
-| `subscribe` / `unsubscribe` | 订阅/取消订阅实时事件 |
-| `list_sessions` | 返回当前子会话句柄 |
-| `stop_session` | 停止并回收子会话 |
-| `server_status` | 返回监听器状态（含 token） |
-| `ping` | 检查 JSON-RPC 处理器 |
+| 远程终端 | 用 `rpi --connect` 连接默认 TCP 监听器，参阅[安装、认证与 SSH 转发](/extensions/guides/remote) |
+| 已有 rpi 会话 | 用 [`rpc_server` 和 `rpc_client`](/extensions/packages/rpi-server#tools) 管理当前扩展进程中的监听器和子会话 |
+| 脚本或浏览器 | 选择 [TCP、WS 或 WSS](/extensions/packages/rpi-server#transport)，按[认证、订阅、发送命令的顺序](/extensions/packages/rpi-server#protocol)接收实时事件 |
 
-`send` 的确认只表示已转发；进度和结算通过事件获得。需要实时流时先订阅再发命令。任务结束时及时停止子会话和监听器。
+请妥善保管监听令牌。TCP 和 WS 均为明文传输。`sent` 仅表示命令已转发，请查看子进程响应和事件后再决定是否重试。
 
 ## rpi-http
 

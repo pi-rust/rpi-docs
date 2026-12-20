@@ -251,6 +251,6 @@ A shared Host for explicit configuration: provides a `host` tool for queries, su
 
 ## Related Reading
 
-- [Remote Mode](/en/rpi/remote): `rpi-server` and `--server` / `--connect`
+- [Remote session guide](/en/extensions/guides/remote) · `rpi-server`
 - [Agent Packages](/en/packages/): `rpi-devflow` combines planning, delegation, and acceptance into a complete development workflow
 - [Extension Catalog](/en/extensions/catalog)

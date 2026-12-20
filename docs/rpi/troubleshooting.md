@@ -68,13 +68,9 @@ rpi package recover --scope project
 rpi package recover --scope global
 ```
 
-## 远程模式连不上
+## rpi-server 连接问题
 
-- 确认服务端已启动：`rpi --server --port <port>`，并记录启动时打印的 token。
-- 客户端 token 与服务端一致：`--token` 或 `RPI_SERVER_TOKEN`。
-- 默认只监听 `127.0.0.1`；跨机访问需显式 `--bind` 并放行防火墙。
-- 客户端应为真实终端（TTY）；非交互环境下的 `--connect` 会失败。
-- 远程模式下 `/tree`、`/fork`、`/switch`、`/export`、`/name`、`/reload` 不可用，这是预期行为。
+先确认服务端加载了 `rpi-server` 扩展并报告监听地址。按[远程会话排障表](/extensions/guides/remote#troubleshooting)检查认证、传输类型和子会话状态。
 
 ## 会话恢复与分叉问题
 

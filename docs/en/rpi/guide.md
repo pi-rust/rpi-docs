@@ -14,7 +14,7 @@ This page covers day-to-day use of rpi: command-line options, the interactive in
 | `rpi --mode rpc` | Runs as JSONL RPC for program-driven control |
 | `rpi --mini -p "question"` | One-off run using an in-memory session with no persistence |
 | `rpi @file "question"` | Puts file contents into the first message |
-| `rpi --server` / `rpi --connect` | Headless server and remote TUI, see [Remote Mode](./remote.md) |
+| `rpi --connect` | Connect to the TCP listener provided by the `rpi-server` extension. See the [Remote session guide](/en/extensions/guides/remote). |
 
 ## Common Global Options
 
@@ -223,14 +223,3 @@ Theme files are pi-compatible JSON (`name` + `colors`), supporting `#rrggbb`, `o
 3. Theme directory discovery: `~/.rpi/agent/themes/*.json` and `.rpi/themes/*.json` (project takes precedence over global)
 
 The `/theme` picker lists discovered themes after the three built-in entries; selecting one applies and persists it immediately. `/theme <name>` applies it directly. Extension packages can also declare `themePaths` through resource discovery. `--no-themes` disables directory discovery and extension themes. Untrusted projects do not load `.rpi/themes/`, and `/reload` rebuilds the theme list.
-
-## Remote Mode
-
-Run the Agent on a headless server and drive it remotely with a TUI in another process:
-
-```sh
-rpi --server --port 9899
-rpi --connect 127.0.0.1:9899 --token <token>
-```
-
-The server enables token authentication by default, and the client keeps no local Agent resources. See [Remote Mode](./remote.md) for the full protocol, available commands, and limitations.

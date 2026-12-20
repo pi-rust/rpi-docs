@@ -38,6 +38,7 @@ rpi 扩展基于能力检测：只调用宿主明确提供的可选能力，缺�
 | 在浏览器中使用 rpi | `rpi-web` | [rpi-web](/extensions/packages/rpi-web) |
 | 把 rpi 接入 Zed / ACP 客户端 | `rpi-acp` | [rpi-acp](/extensions/packages/rpi-acp) |
 | 把 rpi 接到 Open WebUI | `rpi-ui-adapter` | [rpi-ui-adapter](/extensions/packages/rpi-ui-adapter) |
+| 从另一台机器操作终端会话 | `rpi-server` | [远程会话指南](/extensions/guides/remote) |
 | 提供编程接口（RPC / HTTP） | `rpi-server` / `rpi-http` | [rpi-server](/extensions/packages/rpi-server) · [rpi-http](/extensions/packages/rpi-http) |
 | 让 Agent 规划后再动手 | `rpi-plan-mode` | [rpi-plan-mode](/extensions/packages/rpi-plan-mode) |
 | 长时间持续推进一个目标 | `rpi-goal` | [rpi-goal](/extensions/packages/rpi-goal) |

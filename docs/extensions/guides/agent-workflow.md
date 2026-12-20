@@ -251,6 +251,6 @@ rpi --permission-gate --bypass # 仅本次跳过
 
 ## 相关阅读
 
-- [远程模式](/rpi/remote)：`rpi-server` 与 `--server` / `--connect`
+- [远程会话指南](/extensions/guides/remote) · `rpi-server`
 - [Agent Packages](/packages/)：`rpi-devflow` 把规划、委派和验收组合成完整开发工作流
 - [扩展目录](/extensions/catalog)

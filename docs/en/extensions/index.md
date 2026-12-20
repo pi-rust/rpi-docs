@@ -38,6 +38,7 @@ rpi extensions are capability-based: they call only the optional capabilities th
 | Use rpi in a browser | `rpi-web` | [rpi-web](/en/extensions/packages/rpi-web) |
 | Connect rpi to Zed / ACP clients | `rpi-acp` | [rpi-acp](/en/extensions/packages/rpi-acp) |
 | Connect rpi to Open WebUI | `rpi-ui-adapter` | [rpi-ui-adapter](/en/extensions/packages/rpi-ui-adapter) |
+| Control a terminal session from another machine | `rpi-server` | [Remote session guide](/en/extensions/guides/remote) |
 | Provide a programming interface (RPC / HTTP) | `rpi-server` / `rpi-http` | [rpi-server](/en/extensions/packages/rpi-server) · [rpi-http](/en/extensions/packages/rpi-http) |
 | Let the agent plan before acting | `rpi-plan-mode` | [rpi-plan-mode](/en/extensions/packages/rpi-plan-mode) |
 | Keep pushing a goal forward over the long term | `rpi-goal` | [rpi-goal](/en/extensions/packages/rpi-goal) |

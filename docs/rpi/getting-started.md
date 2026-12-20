@@ -184,5 +184,5 @@ rpi --no-session                  # 使用临时会话
 - [终端使用指南](./guide.md)：斜杠命令、快捷键、工具、主题、历史与技能
 - [配置与模型](./configuration.md)：完整模型配置、`settings.json`、压缩和超时
 - [资源管理](./resources.md)：安装扩展、Package 与技能
-- [远程模式](./remote.md)：无头服务端 + 远程 TUI
+- [远程会话指南](/extensions/guides/remote)（`rpi-server` 扩展）
 - [SDK 集成](./sdk.md)：在 Rust 项目里嵌入 Agent

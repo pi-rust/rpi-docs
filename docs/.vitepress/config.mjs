@@ -135,6 +135,7 @@ function makeSidebar(prefix, en) {
       text: en ? 'Usage Guides' : '使用指南',
       items: [
         { text: en ? 'UIs, Services & Remote Endpoints' : '界面、服务与远程入口', link: link('/extensions/guides/frontends') },
+        { text: en ? 'Remote Sessions with rpi-server' : '远程会话与终端连接（rpi-server）', link: link('/extensions/guides/remote') },
         { text: en ? 'Tasks, Planning & Collaboration' : '任务、规划与协作', link: link('/extensions/guides/agent-workflow') },
         { text: en ? 'Code Tools & Web' : '代码工具与联网', link: link('/extensions/guides/code-and-web') },
         { text: en ? 'Models, Messaging & Integrations' : '模型、消息与平台集成', link: link('/extensions/guides/integrations') },
@@ -227,7 +228,6 @@ function makeSidebar(prefix, en) {
       items: [
         { text: en ? 'Configuration & Models' : '配置与模型', link: link('/rpi/configuration') },
         { text: en ? 'Resource Management' : '资源管理', link: link('/rpi/resources') },
-        { text: en ? 'Remote Mode' : '远程模式', link: link('/rpi/remote') },
         { text: en ? 'SDK Integration' : 'SDK 集成', link: link('/rpi/sdk') },
         { text: en ? 'Troubleshooting' : '故障排查', link: link('/rpi/troubleshooting') },
       ],

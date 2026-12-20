@@ -142,40 +142,15 @@ Prebuilt archives need neither Rust nor Node.js; Git features require Git on the
 
 ## rpi-server
 
-Provides native rpi RPC sessions through a JSON-RPC 2.0 listener. The same set of methods supports:
+The `rpi-server` extension opens a listener when a headless session starts with `rpi --server`. Run it in the project directory on the machine that will execute tools. Each remote session gets a separate `rpi --mode rpc` child.
 
-- TCP + newline-delimited JSON (default `127.0.0.1:9800`)
-- WebSocket (one JSON message per frame)
-- WebSocket over TLS (WSS)
-
-### Startup
-
-```sh
-rpi install rpi-server
-rpi --server
-rpi --server --server-ws --port 9800
-rpi --server --server-ws --port 9800 \
-  --server-tls-cert cert.pem --server-tls-key key.pem
-```
-
-- WSS can add `--server-tls-client-ca` to require client certificates.
-- Clients verify the server against the system trust roots; the WSS listener can use a replaced certificate on new connections, and a failed reload keeps the previous valid configuration.
-- You can also call the `rpc_server` tool inside a session, for example `{"action":"start","transport":"ws","port":9800}`, and keep the returned `id` for `rpc_client` and for `rpc_server` status/stop.
-- The token can control sessions, so do not disclose the token or status output. TCP and plain WebSocket do not encrypt traffic.
-
-### Session Methods
-
-| Method | Behavior |
+| Client | Connection and next steps |
 | --- | --- |
-| `start_session` | Start a native child session using the listener's launch settings and return `sessionId` |
-| `send` | Write one native RPC command to the given session |
-| `subscribe` / `unsubscribe` | Subscribe to / unsubscribe from live events |
-| `list_sessions` | Return the current child session handles |
-| `stop_session` | Stop and reap a child session |
-| `server_status` | Return listener status (including the token) |
-| `ping` | Check the JSON-RPC handler |
+| Remote terminal | Use `rpi --connect` with the default TCP listener. See [installation, authentication, and SSH forwarding](/en/extensions/guides/remote) |
+| Existing rpi session | Use [`rpc_server` and `rpc_client`](/en/extensions/packages/rpi-server#tools) to manage listeners and child sessions in this extension process |
+| Script or browser | Choose [TCP, WS, or WSS](/en/extensions/packages/rpi-server#transport). [Authenticate, subscribe, and send a command](/en/extensions/packages/rpi-server#protocol) to receive live events |
 
-A `send` acknowledgement only means the command was forwarded; progress and completion arrive as events. Subscribe before sending a command when you need a live stream. Stop child sessions and listeners promptly when the task ends.
+Keep the listener token private. TCP and WS carry plaintext traffic. A `sent` acknowledgement confirms forwarding only. Check the child's response and events before deciding whether to retry.
 
 ## rpi-http
 

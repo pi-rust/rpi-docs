@@ -68,13 +68,9 @@ rpi package recover --scope project
 rpi package recover --scope global
 ```
 
-## Cannot Connect in Remote Mode
+## rpi-server connection issues
 
-- Confirm the server is running: `rpi --server --port <port>`, and note the token printed at startup.
-- The client token matches the server: `--token` or `RPI_SERVER_TOKEN`.
-- By default it only listens on `127.0.0.1`; cross-machine access requires an explicit `--bind` and allowing it through the firewall.
-- The client should be a real terminal (TTY); `--connect` fails in non-interactive environments.
-- In remote mode, `/tree`, `/fork`, `/switch`, `/export`, `/name`, and `/reload` are unavailable; this is expected behavior.
+Check that the server loaded the `rpi-server` extension and reported a listening address. Use the [remote session troubleshooting table](/en/extensions/guides/remote#troubleshooting) to check authentication, transport, and child sessions.
 
 ## Session Restore and Fork Issues
 

@@ -1,6 +1,147 @@
-# `rpi-server` — Native RPC Server
+# rpi-server remote sessions and RPC service
 
-`rpi-server` provides native rpi RPC sessions and live event subscriptions via a JSON-RPC 2.0 listener; the same set of methods can run over TCP (newline-delimited JSON), WebSocket, and WebSocket over TLS (WSS). Both the `rpi --server` flag and the `rpc_server` tool can start the listener.
+The `rpi-server` extension listens for network connections, authenticates clients, manages child processes, and forwards events. **Working on a project from another computer?** Start with the [remote terminal guide](/en/extensions/guides/remote). This reference covers listener configuration, tools, and custom clients.
+
+| Layer | Owner | When it runs |
+| --- | --- | --- |
+| Listener | `rpi-server` extension | At session startup with `rpi --server`, or when the `rpc_server` tool creates it |
+| Remote terminal | Built-in `rpi --connect` client | Connects over TCP, renders remote output, and forwards user input |
+| Agent execution | `rpi --mode rpc` child on the server | Each `start_session` creates a separate process using the server's project, model, and tools |
+
+## Start a listener and choose a transport {#transport}
+
+[Configure a model](/en/rpi/configuration) on the server and run `rpi install rpi-server --github pi-rust/rpi-extension`. Choose one option below and leave the server running. Check `address`, `transport`, and `state` in the startup output.
+
+| Use case | Start command | Client framing |
+| --- | --- | --- |
+| Remote terminal or command-line script | `rpi --server` | TCP on `127.0.0.1:9800` by default. Send one JSON object per line, terminated by a newline |
+| Local WebSocket debugging | `rpi --server --server-ws --port 9801` | Connect to `ws://127.0.0.1:9801/` and send one JSON object per text frame |
+| Encrypted WebSocket service | `--server-ws` with the certificate chain and private key described below | Connect to a `wss://` address covered by the certificate and use WS framing after the handshake |
+
+All three transports use the same JSON-RPC 2.0 methods. `--bind` selects the listening address and `--port` selects the port. TCP and WS send tokens and content in plaintext. The remote terminal supports TCP only. Use [SSH forwarding](/en/extensions/guides/remote#ssh) across machines. For HTTP requests and server-sent events (SSE), use [rpi-http](/en/extensions/packages/rpi-http).
+
+The listener generates a token by default. `--token` supplies a specific token and `--no-token` disables authentication. Keep the generated token whenever possible. Startup logs, tool results from `start`, `status`, and `list`, and the `server_status` response can all contain plaintext tokens. Redact these before sharing. Token holders can launch processes with host privileges.
+
+### WSS and mutual TLS {#tls}
+
+This example starts WSS on loopback. Replace the paths with your PEM files. Connect using a hostname or IP address that matches the certificate and reaches this listener.
+
+```sh
+rpi --server --server-ws --port 9802 \
+  --server-tls-cert /etc/rpi/chain.pem \
+  --server-tls-key /etc/rpi/key.pem
+```
+
+- The files must be readable and the certificate and private key must match. Missing files, invalid formats, or omitting `--server-ws` when supplying TLS options prevent startup. In tool calls, `tlsCert`, `tlsKey`, and `tlsClientCa` require `transport: "wss"`.
+- Add `--server-tls-client-ca /etc/rpi/client-ca.pem` to require every client to present a certificate trusted by that CA. Mutual TLS (mTLS) authenticates the connection. Token authentication still applies independently.
+- In `0.3.15`, `rpc_client` uses the public roots bundled with `webpki_roots` and has no client certificate option. For private CAs, self-signed certificates, or mTLS, use an external client that supports the required trust configuration and client identity.
+- The listener checks file modification times when accepting new connections, at most once every 10 seconds. After replacing the chain, key, or client CA, test with a new connection. Existing connections keep their original handshake. A failed reload retains the last valid configuration.
+
+## Use tools in an existing session {#tools}
+
+### Create a listener with rpc_server
+
+Submit each JSON object as a separate tool input. This example uses `9803` to avoid the default listener. `start` creates the listener only. The example turns off session persistence and automatic approval for future children.
+
+```json
+{"action":"start","transport":"tcp","bind":"127.0.0.1","port":9803,"noSession":true,"approve":false}
+```
+
+Save the returned `id`. The examples use `rpi-rpc-1` for the listener and `session-1` for a child created later. Substitute the values from your responses.
+
+| `rpc_server` startup fields | Meaning and constraints |
+| --- | --- |
+| `action`, `bind`, `port`, `transport` | Omitting `action` creates a new listener. Defaults to `tcp` at `127.0.0.1:9800`. Also accepts `ws` and `wss`. Avoid port `0` because the registered address retains `:0` |
+| `token`, `noToken` | An empty or omitted token triggers generation. `noToken: true` overrides the token and disables authentication |
+| `provider`, `model`, `baseUrl`, `thinking` | Child provider, model, provider endpoint, and thinking level. `baseUrl` points to the model service |
+| `name`, `systemPrompt`, `appendSystemPrompt` | Session name, system prompt, and an array of appended prompts. Keep secrets out of arguments that may appear in process listings |
+| `tools`, `excludeTools`, `extension`, `extensionsDir`, `skill`, `promptTemplate` | Tool allowlists, exclusions, and resources to load. Each array, including `appendSystemPrompt`, accepts up to 128 nonempty entries |
+| `session`, `sessionId`, `sessionDir`, `noSession` | Select persistent session and directory. The first two keys are mutually exclusive and both conflict with `noSession: true`, even when their values are `null` |
+| `noTools`, `noBuiltinTools`, `noSkills`, `noPromptTemplates`, `noContextFiles`, `noExtensions` | Set a field to `true` to pass the corresponding disable flag to children |
+| `enablePiPackages`, `offline`, `headless`, `approve` | Control package loading, offline startup, headless operation, and approval. Omit `approve` for child defaults, use `true` for automatic approval or `false` to disable it. `offline` does not isolate the network |
+| `rpcMessageUpdates` | Set the [message update mode](#events) for future children |
+
+The listener saves launch settings at creation. `start_session` ignores `params`. Children resolve omitted options themselves. When using `rpi --server`, do not assume children inherit the parent's model, tool, or approval choices.
+
+### Manage child sessions with rpc_client
+
+`rpc_client` accepts only a `serverId` registered **in the current extension process**. Each call opens a new connection, selects the registered transport, and authenticates automatically. To reach another machine, use the [terminal client](/en/extensions/guides/remote) or the network protocol below.
+
+1. Call `rpc_client` to start a child. Check `result.error` first, then read `result.result.sessionId` on success.
+
+```json
+{"serverId":"rpi-rpc-1","method":"start_session","params":{}}
+```
+
+2. Use `list_sessions` to verify the handle. To capture events, start the subscription in one concurrent call before sending a command from another. If calls must run sequentially, use the [single-connection Python example](#python) below to avoid missing events.
+
+```json
+{"serverId":"rpi-rpc-1","method":"subscribe","params":{"sessionId":"session-1"},"subscribe":true,"timeoutSeconds":30}
+```
+
+```json
+{"serverId":"rpi-rpc-1","method":"send","params":{"sessionId":"session-1","command":{"id":"check-1","type":"get_state"}}}
+```
+
+`method: "subscribe"` creates the subscription. The top-level `subscribe: true` collects the acknowledgement and notifications in `events` with an `eventCount`. `timeoutSeconds` defaults to 30 and accepts 1 to 300 seconds. The outer deadline includes connection and authentication time, so a timeout can discard partial results. Check state after cancellation or timeout before creating another session or resending a command.
+
+3. Use `rpc_client` to stop your child session. Then use `rpc_server` to inspect or stop the listener. `stop` affects all children tracked by that listener.
+
+```json
+{"serverId":"rpi-rpc-1","method":"stop_session","params":{"sessionId":"session-1"}}
+```
+
+```json
+{"action":"status","id":"rpi-rpc-1"}
+```
+
+```json
+{"action":"stop","id":"rpi-rpc-1"}
+```
+
+If you lose the listener ID, call `rpc_server` with `{"action":"list"}`. The host session also attempts cleanup at shutdown. If `stop` times out, check that the processes and port have been released.
+
+## JSON-RPC connections and session protocol {#protocol}
+
+The outer request `id` matches the listener's reply. The inner `command.id` matches the child's command response. `sessionId` identifies a live child. `subscriptionId` is valid only on the connection that created it. Keep these values separate from the listener `id` returned by `rpc_server` and the native persistent session ID.
+
+| Method | Fields in `params` | Result and handling |
+| --- | --- | --- |
+| `authenticate` | `token` | Authenticate first on each new connection by default. Success returns `authenticated: true`. Missing authentication or an invalid token returns `-32001`. An invalid token closes the connection |
+| `ping` | None | `type: "pong"` confirms the listener can handle requests. Verify model access separately |
+| `start_session` | Ignored | Spawn a child and return `sessionId` and `session` |
+| `subscribe` | `sessionId` | Wait for `status: "subscribed"` and `subscriptionId` before sending commands |
+| `send` | `sessionId`, `command` | `status: "sent"` confirms only a write to child stdin. Read the event stream for the outcome |
+| `unsubscribe` | `subscriptionId` | Release a subscription on the same connection. Returns `unsubscribed: true` or `-32000` for an unknown ID |
+| `list_sessions` | None | Return the current child list. Check `id`, `pid`, and `state` |
+| `stop_session` | `sessionId` | Remove and terminate the child. Returns `status: "stopped"` on success |
+| `server_status` | None | Read the address, transport, sessions, and plaintext token. Restrict access to the output |
+
+### Test authentication through cleanup in Python {#python}
+
+With the default TCP listener running, save this code as `remote_check.py`. Run `python3 remote_check.py` in another terminal and enter the token when prompted. It uses only the Python 3 standard library and checks state without calling a model. Expect `pong`, a session handle, `get_state OK`, and `stopped` in order. If the connection drops or times out during cleanup, authenticate again and check the printed handle with `list_sessions`.
+
+<<< @/snippets/remote-check.py
+
+### Send prompts and consume events {#events}
+
+Send the following request on a connection subscribed to a live session. Replace `session-1` with your handle. This request calls the server's model.
+
+```json
+{"jsonrpc":"2.0","id":8,"method":"send","params":{"sessionId":"session-1","command":{"id":"task-1","type":"prompt","content":"Reply with OK."}}}
+```
+
+1. Check the outer `error` or `result` for `id: 8`. Read `method: "event"` notifications concurrently and route them by `params.subscriptionId`. The native event is in `params.event`.
+2. Track `agent_start`, `turn_start`, `message_update`, `message_end`, `tool_execution_start`, `tool_execution_update`, `tool_execution_end`, and `turn_end`. A task can span multiple turns. Use `agent_end` and the `response` for `id: "task-1"` to determine completion and outcome. `session_end` marks the end of the child output stream.
+3. To adjust a session, set `command.type` to `set_model` with `model`, `set_thinking_level` with `level`, or `set_active_tools` with a replacement `tools` array. `abort` requests cancellation, `stop` asks the native loop to exit, and the outer `stop_session` reaps the handle.
+
+Recent native versions default to `compact-deltas`. If you receive `ready`, check `semantics.messageUpdates`. A legacy `ready` without this field indicates `snapshot`. A subscription can miss `ready`, so handle the actual event shape too.
+
+- For `text_delta`, `thinking_delta`, and `toolcall_delta`, accumulate `delta` by `contentIndex`. Replace the accumulated value when a full snapshot is present to avoid duplication. Reconcile the display with the complete `message_end` and final tool results.
+- For older consumers, set `"rpcMessageUpdates":"snapshot"` when creating the listener. The other accepted value is `"compact-deltas"`. Omit the option to use the native executable's default. The mode is fixed when the child starts.
+- Each connection supports 32 subscriptions. Exceeding the limit returns `-32002`. Each session buffers 256 broadcast events. A `lagged` notification reports the missed count in `skipped`. After reconnecting, authenticate again, check `list_sessions`, subscribe to surviving sessions, and refresh state with `get_state`. Subscriptions do not replay history.
+
+For Rust integrations, [`ManagedConnection::connect_with_retry`](https://github.com/pi-rust/rpi-extension/blob/rpi-server-v0.3.15/packages/rpi-server/src/transport.rs) makes up to 10 connection attempts with increasing delays. This retry policy covers connection setup only. After a disconnect, your client must reauthenticate and restore subscriptions. Check the session state before retrying a `send` that may already have taken effect.
 
 ## Basic Information
 
@@ -25,62 +166,11 @@
 | Release published | 2026-12-13 |
 | Snapshot date | 2026-12-20 |
 
-> Download data comes from snapshots of the crates.io API and GitHub Releases API and changes as releases and usage continue. For live data, visit the crates.io page or GitHub Release page above.
-
-## Starting and Parameters
-
-```sh
-rpi install rpi-server --github pi-rust/rpi-extension
-rpi --server
-rpi --server --server-ws --port 9800
-rpi --server --server-ws --port 9800 \
-  --server-tls-cert cert.pem --server-tls-key key.pem
-```
-
-- The default TCP address is `127.0.0.1:9800`.
-- WSS can add `--server-tls-cert` and `--server-tls-key`; using `--server-tls-client-ca` requires a client certificate on every handshake.
-- WSS clients verify the server against system trust roots; the listener can use a replaced certificate for new connections and retains the last valid configuration if reloading fails.
-- Within an rpi session, call the `rpc_server` tool to start a listener, for example `{"action":"start","transport":"ws","port":9800}`; save the returned `id` for use with `rpc_client` and `rpc_server` status/stop.
-- The listener token controls sessions; do not expose the token or status output. TCP and plaintext WebSocket do not encrypt traffic.
-
-## JSON-RPC Methods
-
-| Method | Parameters | Behavior |
-| --- | --- | --- |
-| `start_session` | Launch settings (or an empty object) | Start a native child session and return a live `sessionId` |
-| `send` | `sessionId`, `command` | Write a native RPC command to the child session |
-| `subscribe` | `sessionId` | Subscribe to future events |
-| `unsubscribe` | `subscriptionId` | Release the subscription |
-| `list_sessions` | — | Return the listener's current child session handles |
-| `stop_session` | `sessionId` | Stop and reap the child session |
-| `server_status` | — | Return listener status (including the token) |
-| `ping` | — | Check the current connection's JSON-RPC handler |
-
-- A `send` acknowledgement only means the command was forwarded; progress and completion arrive through the event stream. To receive a live stream, `subscribe` before sending the command.
-- Even when the `rpc_client` tool call itself succeeds, inspect nested JSON-RPC errors.
-- When done, stop the sessions and listeners you own; the listener supports reconnection behavior and compact native deltas (`compact-deltas` is the default message update mode, and `snapshot` can temporarily fall back).
-- For full protocol details, see the [remote mode documentation](/en/rpi/remote).
-
-## Tools: rpc_server and rpc_client
-
-The extension provides two model tools for sessions:
-
-- `rpc_server`: actions such as `start`, `status`, and `stop`; starts and manages listeners by transport (`tcp`, `ws`, `wss`).
-- `rpc_client`: connects to a listener, creates or controls child sessions, sends prompts, subscribes to events, and reads results.
-
-Tool registration uses the session identity and invocation context injected by the host; the listener token is sensitive information and should not be written to public logs or shared session records. For details on tool parameters and security boundaries, see the Chinese-language official README.
-
-## Security and Limitations
-
-- Token authentication protects session control; `server_status` returns the token, so limit its output.
-- Plaintext TCP/WS is suitable only for loopback or trusted networks; use WSS, TLS client certificates, or additional network access controls across machines or on public networks.
-- Sessions and child processes run on the server; clients do not load local providers, tools, or session files.
-- This extension serves rpi's own JSON-RPC clients; it differs in purpose from `rpi-http` (HTTP/SSE API) and `rpi-mcp-server` (MCP protocol).
-- Test entry point: `cargo test --locked -p rpi-server registered_schemas`.
+> Download data comes from snapshots of the crates.io API and GitHub Releases API and changes as releases and usage continue. For live data, visit the crates.io page or GitHub Release page below.
 
 ## Related Links
 
-- [rpi remote mode](/en/rpi/remote)
+- [Remote terminal and SSH connections](/en/extensions/guides/remote)
 - [UI and services guide](/en/extensions/guides/frontends#rpi-server)
 - [rpi-tui (can connect to rpi-server)](/en/extensions/packages/rpi-tui)
 - [rpi-server README](https://github.com/pi-rust/rpi-extension/blob/main/packages/rpi-server/README.md)
@@ -88,4 +178,3 @@ Tool registration uses the session identity and invocation context injected by t
 - [crates.io: rpi-server](https://crates.io/crates/rpi-server)
 - [GitHub Release: rpi-server-v0.3.15](https://github.com/pi-rust/rpi-extension/releases/tag/rpi-server-v0.3.15)
 - [Extension Catalog](/en/extensions/catalog)
-
