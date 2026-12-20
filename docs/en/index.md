@@ -67,23 +67,7 @@ features:
 
 ## From Building Blocks to a Complete Agent
 
-```text
-Core libraries (Library-first)
-  rpi-ai · rpi-agent · rpi-tools · rpi-harness · rpi-plugin-sdk
-        │
-        ├─ Extensions (tools / Providers / commands / services)
-        ├─ Skills (SKILL.md + references)
-        └─ Prompts (persistent instructions / command templates)
-                 │  Skills + Extensions + Prompts combined
-                 ▼
-          Agent Package (distributable core)
-                 │  + desktop UI (panels / entries / permissions)
-                 ▼
-          WorkrPi desktop plugin (TAR)
-                 │
-                 ▼
-   Everything combined = Complete Agent (terminal / desktop / mobile / Web / IDE / service)
-```
+<CompositionDiagram />
 
 | Composition | Made of | Artifact and entry point |
 | --- | --- | --- |

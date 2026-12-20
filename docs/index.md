@@ -67,23 +67,7 @@ features:
 
 ## 从积木到完整 Agent
 
-```text
-核心库（Library-first）
-  rpi-ai · rpi-agent · rpi-tools · rpi-harness · rpi-plugin-sdk
-        │
-        ├─ 扩展 Extensions（工具 / Provider / 命令 / 服务）
-        ├─ 技能 Skills（SKILL.md + references）
-        └─ 提示词 Prompts（常驻指令 / 命令模板）
-                 │  技能 + 扩展 + 提示词 组合
-                 ▼
-          Agent Package（可分发内核）
-                 │  + 桌面 UI（面板 / 入口 / 权限）
-                 ▼
-          WorkrPi 桌面插件（TAR）
-                 │
-                 ▼
-   所有加在一起 = 完整 Agent（终端 / 桌面 / 移动 / Web / IDE / 服务）
-```
+<CompositionDiagram />
 
 | 组合 | 由什么组成 | 产物与入口 |
 | --- | --- | --- |
