@@ -9,101 +9,115 @@ const coreChips = ['rpi-ai', 'rpi-agent', 'rpi-tools', 'rpi-harness', 'rpi-plugi
 
 const t = computed(() => zh.value
   ? {
-      aria: '库优先组合关系图：技能、扩展与提示词组合成 Agent Package；Package 加桌面 UI 成为 WorkrPi 桌面插件；所有组件在核心库之上组合为完整 Agent。',
+      aria: '库优先组合流程图：技能、扩展与提示词组合成 Agent Package；Agent Package 加入桌面 UI 成为 WorkrPi 桌面插件；核心运行时、模型、会话、工具与 Package、插件、UI 全部组合为完整 Agent。所有形态共用底部的核心库。',
       steps: [
         {
-          comps: [
-            { title: '技能 Skills', sub: '方法论 · SKILL.md' },
-            { title: '扩展 Extensions', sub: '工具 / Provider / 服务' },
-            { title: '提示词 Prompts', sub: '常驻指令 / 命令模板' },
+          num: '01',
+          title: '积木组合',
+          items: [
+            { title: '技能', en: 'Skills', sub: 'SKILL.md · 方法论与参考资料' },
+            { title: '扩展', en: 'Extensions', sub: '工具 · Provider · 命令 · 服务' },
+            { title: '提示词', en: 'Prompts', sub: '常驻指令 · 命令模板' },
           ],
-          result: { title: 'Agent Package', sub: '可分发内核 · ZIP + rpi-package.json' },
-          next: '可分发内核',
+          result: { tag: '可分发内核', title: 'Agent Package', sub: 'ZIP + rpi-package.json' },
         },
         {
-          comps: [
+          num: '02',
+          title: '加入桌面 UI',
+          items: [
             { title: 'Agent Package', sub: '技能 + 扩展 + 提示词' },
-            { title: '桌面 UI', sub: '面板 / 入口 / 命令模板 / 权限' },
+            { title: '桌面 UI', en: 'Desktop UI', sub: '面板 · 入口 · 命令模板 · 权限' },
           ],
-          result: { title: 'WorkrPi 桌面插件', sub: '产品化形态 · TAR + plugin.json' },
-          next: '所有加在一起',
+          result: { tag: '桌面产品化', title: 'WorkrPi 桌面插件', sub: 'TAR + plugin.json' },
         },
         {
-          comps: [
-            { title: '核心运行时 + 模型 + 会话 + 工具', sub: 'Agent 引擎与执行' },
-            { title: 'Package · 插件 · UI', sub: '以及技能 / 扩展 / 提示词' },
+          num: '03',
+          title: '全部加在一起',
+          items: [
+            { title: '核心运行时 + 模型 + 会话 + 工具', sub: 'Agent 执行引擎' },
+            { title: 'Package · 插件 · UI', sub: '以及技能 · 扩展 · 提示词' },
           ],
-          result: { title: '完整 Agent', sub: '终端 / 桌面与移动 / Web / IDE / 服务' },
+          result: { tag: '最终交付形态', title: '完整 Agent', sub: '终端 · 桌面/移动 · Web · IDE · 服务' },
         },
       ],
-      coreLabel: '核心库 · Library-first',
+      coreLabel: '底座 · 核心库（Library-first）',
       coreNote: '可嵌入 · 多宿主共用 · 可离线测试',
-      caption: '图：库优先的组合关系——技能 + 扩展 + 提示词组成 Agent Package；Package + 桌面 UI 成为插件；所有组件在核心库之上组合为完整 Agent。',
+      caption: '图：依次把技能 + 扩展 + 提示词组合为 Agent Package，加上桌面 UI 成为 WorkrPi 桌面插件，再与其他运行组件一起组合成完整 Agent；所有形态共用底层核心库。',
     }
   : {
-      aria: 'Library-first composition diagram: skills, extensions, and prompts form an Agent Package; Package plus desktop UI becomes a WorkrPi desktop plugin; all components compose on top of the core libraries into a complete Agent.',
+      aria: 'Library-first composition flow: Skills, Extensions, and Prompts combine into an Agent Package; Agent Package plus Desktop UI becomes a WorkrPi Desktop Plugin; the core runtime, model, sessions, tools, Package, plugin, and UI combine into a Complete Agent. All forms share the core libraries at the bottom.',
       steps: [
         {
-          comps: [
-            { title: 'Skills', sub: 'SKILL.md + scripts' },
-            { title: 'Extensions', sub: 'Tools · Providers' },
-            { title: 'Prompts', sub: 'Instructions · commands' },
+          num: '01',
+          title: 'Combine blocks',
+          items: [
+            { title: 'Skills', sub: 'SKILL.md · methodology & references' },
+            { title: 'Extensions', sub: 'Tools · Providers · commands · services' },
+            { title: 'Prompts', sub: 'Persistent instructions · command templates' },
           ],
-          result: { title: 'Agent Package', sub: 'Distributable core · ZIP' },
-          next: 'Distributable core',
+          result: { tag: 'DISTRIBUTABLE CORE', title: 'Agent Package', sub: 'ZIP + rpi-package.json' },
         },
         {
-          comps: [
+          num: '02',
+          title: 'Add desktop UI',
+          items: [
             { title: 'Agent Package', sub: 'Skills + Extensions + Prompts' },
-            { title: 'Desktop UI', sub: 'Panels / entries / commands / permissions' },
+            { title: 'Desktop UI', sub: 'Panels · entries · command templates · permissions' },
           ],
-          result: { title: 'WorkrPi Desktop Plugin', sub: 'Productized form · TAR + plugin.json' },
-          next: 'Everything combined',
+          result: { tag: 'DESKTOP PRODUCT', title: 'WorkrPi Desktop Plugin', sub: 'TAR + plugin.json' },
         },
         {
-          comps: [
-            { title: 'Core runtime + Model + Sessions + Tools', sub: 'Agent engine and execution' },
-            { title: 'Package · Plugin · UI', sub: 'Plus skills / extensions / prompts' },
+          num: '03',
+          title: 'Everything combined',
+          items: [
+            { title: 'Core runtime + Model + Sessions + Tools', sub: 'Agent execution engine' },
+            { title: 'Package · Plugin · UI', sub: 'Plus skills · extensions · prompts' },
           ],
-          result: { title: 'Complete Agent', sub: 'Terminal / Desktop & mobile / Web / IDE / Services' },
+          result: { tag: 'DELIVERED FORM', title: 'Complete Agent', sub: 'Terminal · Desktop/mobile · Web · IDE · Services' },
         },
       ],
-      coreLabel: 'Core libraries · Library-first',
+      coreLabel: 'Foundation · Core libraries (Library-first)',
       coreNote: 'Embeddable · Shared by hosts · Offline testable',
-      caption: 'Diagram: library-first composition — skills + extensions + prompts form an Agent Package; Package + desktop UI makes a plugin; everything composes on top of the core libraries into a complete Agent.',
+      caption: 'Diagram: compose Skills + Extensions + Prompts into an Agent Package, add Desktop UI to make a WorkrPi Desktop Plugin, then combine with runtime components into a Complete Agent. Every form shares the same core libraries.',
     })
 </script>
 
 <template>
   <figure class="composition-figure">
-    <div class="cd-stack" role="img" :aria-label="t.aria">
-      <template v-for="(step, i) in t.steps" :key="i">
-        <div class="cd-equation">
-          <template v-for="(c, j) in step.comps" :key="c.title">
-            <span v-if="j > 0" class="cd-op" aria-hidden="true">+</span>
-            <div class="cd-block">
-              <strong>{{ c.title }}</strong>
-              <small>{{ c.sub }}</small>
+    <div class="cd-board" role="img" :aria-label="t.aria">
+      <div class="cd-pipeline">
+        <template v-for="(step, i) in t.steps" :key="step.num">
+          <section class="cd-stage">
+            <div class="cd-stage-head">
+              <span class="cd-num">{{ step.num }}</span>
+              <span>{{ step.title }}</span>
             </div>
-          </template>
-          <span class="cd-op cd-arrow" aria-hidden="true">→</span>
-          <div class="cd-result">
-            <strong>{{ step.result.title }}</strong>
-            <small>{{ step.result.sub }}</small>
-          </div>
-        </div>
-        <div v-if="step.next" class="cd-link">
-          <span aria-hidden="true">↓</span>
-          {{ step.next }}
-        </div>
-      </template>
-      <div class="cd-core">
-        <div class="cd-core-head">
+            <div class="cd-inputs">
+              <div v-for="item in step.items" :key="item.title" class="cd-item">
+                <strong>
+                  {{ item.title }}<span v-if="item.en" class="cd-en">{{ item.en }}</span>
+                </strong>
+                <small>{{ item.sub }}</small>
+              </div>
+            </div>
+            <div class="cd-down" aria-hidden="true">↓</div>
+            <div class="cd-result">
+              <span class="cd-tag">{{ step.result.tag }}</span>
+              <strong>{{ step.result.title }}</strong>
+              <small>{{ step.result.sub }}</small>
+            </div>
+          </section>
+          <div v-if="i < t.steps.length - 1" class="cd-arrow" aria-hidden="true">→</div>
+        </template>
+      </div>
+
+      <div class="cd-foundation">
+        <div class="cd-foundation-head">
           <strong>{{ t.coreLabel }}</strong>
           <span>{{ t.coreNote }}</span>
         </div>
         <div class="cd-core-chips">
-          <code v-for="c in coreChips" :key="c">{{ c }}</code>
+          <code v-for="chip in coreChips" :key="chip">{{ chip }}</code>
         </div>
       </div>
     </div>
@@ -113,166 +127,224 @@ const t = computed(() => zh.value
 
 <style scoped>
 .composition-figure {
-  max-width: 820px;
-  margin: 20px auto 24px;
-  padding: 14px;
+  max-width: 940px;
+  margin: 22px auto 26px;
+  padding: 16px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--vp-c-bg);
 }
 
-.cd-stack {
+.cd-board {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 12px;
 }
 
-.cd-equation {
-  display: flex;
-  flex-wrap: wrap;
+.cd-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: stretch;
-  justify-content: center;
-  gap: 5px 6px;
+  gap: 6px;
 }
 
-.cd-block,
-.cd-result {
+.cd-stage {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding: 6px 10px;
+  padding: 10px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--vp-c-bg-soft);
-  text-align: left;
 }
 
-.cd-result {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-}
-
-.cd-block strong,
-.cd-result strong {
-  color: var(--vp-c-text-1);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.cd-block small,
-.cd-result small {
-  color: var(--vp-c-text-2);
-  font-size: 10.5px;
-  line-height: 1.35;
-}
-
-.cd-op {
+.cd-stage-head {
   display: flex;
   align-items: center;
-  padding: 0 1px;
-  color: var(--vp-c-text-3);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--vp-c-text-1);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cd-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.cd-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cd-item {
+  padding: 7px 9px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 9px;
+  background: var(--vp-c-bg);
+}
+
+.cd-item strong {
+  display: block;
+  color: var(--vp-c-text-1);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.cd-en {
+  margin-left: 4px;
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cd-item small {
+  display: block;
+  margin-top: 2px;
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.cd-down {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  color: var(--vp-c-brand-1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cd-result {
+  padding: 8px 10px;
+  border: 1.5px solid var(--vp-c-brand-1);
+  border-radius: 10px;
+  background: var(--vp-c-brand-soft);
+  text-align: center;
+}
+
+.cd-tag {
+  display: block;
+  color: var(--vp-c-brand-1);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.cd-result strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.cd-result small {
+  display: block;
+  margin-top: 2px;
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  line-height: 1.35;
 }
 
 .cd-arrow {
-  color: var(--vp-c-brand-1);
-  font-size: 15px;
-}
-
-.cd-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  margin: 1px 0;
-  color: var(--vp-c-text-3);
-  font-size: 10.5px;
-  line-height: 1.25;
-}
-
-.cd-link span {
+  width: 24px;
   color: var(--vp-c-brand-1);
-  font-size: 11px;
+  font-size: 25px;
+  font-weight: 700;
 }
 
-.cd-core {
+.cd-foundation {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 5px 10px;
-  margin-top: 4px;
-  padding: 8px 10px;
+  gap: 6px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--vp-c-brand-1);
-  border-radius: 10px;
-  background: var(--vp-c-brand-soft);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
 }
 
-.cd-core-head {
+.cd-foundation-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 3px 7px;
+  gap: 4px 8px;
 }
 
-.cd-core-head strong {
+.cd-foundation-head strong {
   color: var(--vp-c-text-1);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
-.cd-core-head span {
+.cd-foundation-head span {
   color: var(--vp-c-text-2);
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .cd-core-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .cd-core-chips code {
-  padding: 2px 7px;
+  padding: 3px 8px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
-  font-size: 10.5px;
-  line-height: 1.4;
+  font-size: 11.5px;
+  line-height: 1.3;
 }
 
 .composition-figure figcaption {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--vp-c-text-2);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.55;
   text-align: center;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 860px) {
   .composition-figure {
-    padding: 11px 9px;
+    margin: 18px auto 22px;
+    padding: 12px;
   }
 
-  .cd-block,
-  .cd-result {
-    flex: 1 1 auto;
-  }
-
-  .cd-op {
-    display: none;
+  .cd-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
   .cd-arrow {
-    display: flex;
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    height: 28px;
+    transform: rotate(90deg);
   }
 }
 </style>
