@@ -122,6 +122,68 @@ Add `panels/component.json` to the plugin directory, with an ID/version matching
 
 Panels must declare capabilities in the import preview and have the user authorize them; panel authorization can later be revoked on the plugin details page. When a capability is unavailable or permissions are insufficient, the host rejects the call.
 
+### Call host capabilities from a project panel {#panel-call}
+
+To have an agent open an installed panel, use [desktop tools](./usage.md#agent). This example goes in the other direction. A user clicks a panel button to append a sentence to the composer for review and manual sending.
+
+This example uses the [WorkrPi v0.1.71 SDK](https://github.com/pi-rust/rpi-work/tree/v0.1.71/crates/foundation/work-plugin-api/sdk). Start with a `scope: "project"` panel in `inspector.tabs`. Match the contribution ID in `plugin.json` to the panel ID in `panels/component.json` and set the entry to `main.html`. Merge this `actions` field into the component manifest alongside any existing actions.
+
+```json
+{
+  "actions": {
+    "draft": {"capability":"desktop.insertDraft","localOnly":true}
+  }
+}
+```
+
+Copy the SDK file `work.mjs` to `panels/client/work.mjs`. Bind it to the HTML entry in `panels/client.json`.
+
+```json
+{"main.html":{"module":"client/work.mjs"}}
+```
+
+In `panels/main.html`, listen for `work-ready` before the handshake completes. Enable the button once connected and call `draft` only on a user click.
+
+```html
+<button id="append" disabled>Insert draft</button>
+<output id="status" aria-live="polite"></output>
+<script>
+  window.addEventListener('work-ready', ({ detail: work }) => {
+    work.onEvent(event => {
+      if (event.type !== 'theme') return
+      document.documentElement.dataset.theme = event.mode
+      document.documentElement.style.colorScheme = event.mode
+    })
+    const button = document.querySelector('#append')
+    const status = document.querySelector('#status')
+    button.disabled = false
+    button.onclick = async () => {
+      button.disabled = true
+      try {
+        const result = await work.call('draft', { text: 'Review the test coverage of this project.' })
+        status.textContent = result.inserted ? 'Draft inserted. Review before sending.' : 'Check the composer.'
+      } catch {
+        status.textContent = 'Check the draft, project, and permissions before retrying.'
+      } finally {
+        button.disabled = false
+      }
+    }
+  }, { once: true })
+</script>
+```
+
+The first argument to `work.call` is the action ID `draft`. The permission is `desktop.insertDraft`. Package and import the plugin, open it in a local project, and check that one click appends one draft without sending a message. If the call times out, inspect the composer before retrying to avoid duplication.
+
+| Goal | v0.1.71 capability and constraints |
+| --- | --- |
+| Read project files | `desktop.files.read` takes a project-relative path and a UTF-8 byte `offset`. Follow `nextOffset` until `null`, check `sha256` on every page, and restart if the file changes |
+| Save an existing file | `desktop.files.save` takes `path`, `expectedSha256`, and complete `content`. Requires native confirmation and accepts up to 8192 bytes. Never replace a file with only its first page |
+| Run checks | `desktop.tasks.run` takes a `suite` of `git`, `cargo`, `npm`, or `python`. Review the native confirmation, retain the returned `id`, then match it against `desktop.tasks.status` |
+| Observe tool activity | Pass `subscribe: true` to `desktop.observeTools` for the latest 12 tool IDs, names, and statuses. Pass `subscribe: false` when done. It provides no arguments, results, or execution rights |
+| Make a separate model request | `desktop.agent.run` requires confirmation and uses a separate session with no tools, incurring model usage. `desktop.openProjectSession` opens or reuses a project session and can fill a draft |
+
+Declare and authorize each required capability separately. File, task, and independent model calls require a local project binding. The SDK allows up to eight pending requests with a default timeout of 240 seconds. Timeout ends the client wait only. See the [versioned panel protocol and capability reference](https://github.com/pi-rust/rpi-work/blob/v0.1.71/crates/foundation/work-plugin-api/sdk/README.md).
+
 ## Packaging
 
 TAR limits: ≤32 MiB, ≤512 records, `plugin.json` ≤64 KiB. Paths use portable ASCII filenames, at most 12 levels / 160 bytes; each segment allows letters, digits, dots, underscores, and hyphens; leading dots, trailing dots, Windows reserved names, case conflicts, `..`, links, special entries, PAX/GNU extended headers, and concatenated archives are prohibited.

@@ -1,5 +1,7 @@
 # WorkrPi Desktop Plugins
 
+Start with [Using desktop plugins](./usage.md) to check token usage, extract a JSON field, prepare a Git review, or ask the agent to open a panel.
+
 WorkrPi desktop plugins are optional feature packages that can be installed in the desktop workbench. An uncompressed POSIX ustar TAR can combine:
 
 - **Desktop UI contributions**: slash command templates, read-only settings panels, sidebar entries, and right-panel interactive panels

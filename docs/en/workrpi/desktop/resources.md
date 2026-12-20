@@ -11,6 +11,8 @@ WorkrPi manages everything that can be installed into a node or project in a uni
 | Extension | Adds tools or commands to rpi as a native dynamic library | `rpi-mcp-adapter`, `rpi-goal`, `rpi-web`, `rpi-node` |
 | Desktop plugin (WorkrPi plugin) | Adds interface capabilities such as panels, slash commands, and toolbar entries to the WorkrPi workbench | Token Usage, Git Change Review, Agent Flow |
 
+Manage desktop entries in **Settings → Integrations → Plugin Management**. Using a panel does not require switching the main package. Select bundled skills or extensions separately in the session. See [Using desktop plugins](/en/plugins/usage).
+
 ## Installing resources
 
 Open "Settings → Integrations → Resource Catalog → Discover Resources" to search resources by type and category.

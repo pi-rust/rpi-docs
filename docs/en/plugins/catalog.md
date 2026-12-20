@@ -1,5 +1,7 @@
 # Plugin Catalog
 
+Start with [Using desktop plugins](./usage.md) to check token usage, extract a JSON field, prepare a Git review, or ask the agent to open a panel.
+
 The `rpi-plugins` repository currently contains 20 desktop plugins. Most plugin READMEs indicate a 0.2.0 candidate/preview status; follow the version, permissions, and dependency descriptions on the install preview page. Icon and entry names follow the Chinese interface.
 
 ## Projects and Code

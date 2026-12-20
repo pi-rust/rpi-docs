@@ -122,6 +122,68 @@ scripts/pack.py                    # 组装 TAR 与 SHA-256
 
 面板必须在导入预览中声明并让用户授权；之后可在插件详情页撤销面板授权。能力不可用或权限不足时，宿主拒绝调用。
 
+### 从项目面板调用宿主能力 {#panel-call}
+
+如果只是想让 Agent 打开已安装的面板，使用[桌面工具](./usage.md#agent)。下面演示相反的方向。用户在插件面板里点一次按钮，插件向当前会话的输入框追加一句话，等待用户检查并发送。
+
+示例针对 [WorkrPi v0.1.71 的 SDK](https://github.com/pi-rust/rpi-work/tree/v0.1.71/crates/foundation/work-plugin-api/sdk)。在已有 `scope: "project"` 的 `inspector.tabs` 面板中，让 `plugin.json` 的贡献 ID 与 `panels/component.json` 中的面板 ID 对应，面板入口设为 `main.html`。以下片段是组件清单中的 `actions` 字段，已有动作时合并到同一对象里。
+
+```json
+{
+  "actions": {
+    "draft": {"capability":"desktop.insertDraft","localOnly":true}
+  }
+}
+```
+
+将 SDK 的 `work.mjs` 复制为 `panels/client/work.mjs`，在 `panels/client.json` 中将它绑定到 HTML 入口。
+
+```json
+{"main.html":{"module":"client/work.mjs"}}
+```
+
+在 `panels/main.html` 中先注册 `work-ready` 监听器。握手完成后启用按钮，只有用户点击时才调用 `draft`。
+
+```html
+<button id="append" disabled>写入草稿</button>
+<output id="status" aria-live="polite"></output>
+<script>
+  window.addEventListener('work-ready', ({ detail: work }) => {
+    work.onEvent(event => {
+      if (event.type !== 'theme') return
+      document.documentElement.dataset.theme = event.mode
+      document.documentElement.style.colorScheme = event.mode
+    })
+    const button = document.querySelector('#append')
+    const status = document.querySelector('#status')
+    button.disabled = false
+    button.onclick = async () => {
+      button.disabled = true
+      try {
+        const result = await work.call('draft', { text: '请检查当前项目的测试覆盖范围。' })
+        status.textContent = result.inserted ? '已写入，请检查后发送' : '请检查输入框'
+      } catch {
+        status.textContent = '请检查草稿、当前项目和面板授权，再决定是否重试'
+      } finally {
+        button.disabled = false
+      }
+    }
+  }, { once: true })
+</script>
+```
+
+`work.call` 的第一个参数是动作 ID `draft`，授权对象是 `desktop.insertDraft`。打包并导入后，在本机项目中打开面板，核对点击一次只追加一条草稿，消息没有自动发送。若返回超时，先检查输入框，避免重复追加。
+
+| 需求 | v0.1.71 的能力与限制 |
+| --- | --- |
+| 读项目文件 | `desktop.files.read` 使用项目相对路径和 UTF-8 字节偏移 `offset`。按 `nextOffset` 翻页直到 `null`，每页核对 `sha256`，文件改变时重新读取 |
+| 写已有文件 | `desktop.files.save` 传 `path`、`expectedSha256` 和完整 `content`。需要原生确认，最多 8192 字节，不能把第一页内容当作全文覆盖 |
+| 运行检查 | `desktop.tasks.run` 传 `suite`，可选 `git`、`cargo`、`npm`、`python`。核对原生确认框，保存返回的 `id`，再用 `desktop.tasks.status` 查询并比对 ID |
+| 观察工具活动 | `desktop.observeTools` 传 `subscribe: true`，读取最近最多 12 项工具的 ID、名称与状态。结束时传 `subscribe: false`。它不提供工具参数、结果或执行权限 |
+| 发起独立模型请求 | `desktop.agent.run` 需要用户确认，使用独立无工具会话并产生模型用量。`desktop.openProjectSession` 用于打开或复用项目会话并按需填草稿 |
+
+表中每种能力都要按插件实际需要单独声明和授权。文件、任务和独立模型调用要求绑定本机项目。SDK 最多同时等待 8 个请求，默认等待 240 秒。超时仅结束客户端等待。详见[版本对应的面板协议与能力表](https://github.com/pi-rust/rpi-work/blob/v0.1.71/crates/foundation/work-plugin-api/sdk/README.md)。
+
 ## 打包
 
 TAR 限制：≤32 MiB、≤512 条记录、`plugin.json` ≤64 KiB。路径使用可移植 ASCII 文件名，最多 12 层 / 160 字节；每段允许字母、数字、点、下划线和连字符，禁止前导点、尾随点、Windows 保留名、大小写冲突、`..`、链接、特殊条目、PAX/GNU 扩展头和拼接归档。
