@@ -1,6 +1,6 @@
 # Documentation Site Maintenance (rpi-docs)
 
-This documentation site is written with VitePress and deployed on NAS RustFS, accessible at `rpi-docs.bigfisharc.cn`. The site provides two editions: **Simplified Chinese** at the root (`/`) and **English** at `/en/`. You can switch languages from the top navigation at any time; commands and code remain unchanged.
+This documentation site is written with VitePress and deployed on NAS RustFS, accessible at `rpi-docs.bigfisharc.cn`. Repository: [github.com/pi-rust/rpi-docs](https://github.com/pi-rust/rpi-docs). The site provides two editions: **Simplified Chinese** at the root (`/`) and **English** at `/en/`. You can switch languages from the top navigation at any time; commands and code remain unchanged.
 
 ## Local Development
 

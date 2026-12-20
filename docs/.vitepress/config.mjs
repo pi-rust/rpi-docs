@@ -248,6 +248,9 @@ const zhTheme = {
   lightModeSwitchTitle: '切换到浅色模式',
   darkModeSwitchTitle: '切换到深色模式',
   langMenuLabel: '切换语言',
+  socialLinks: [
+    { icon: 'github', link: 'https://github.com/pi-rust/rpi-docs', ariaLabel: 'rpi-docs GitHub 仓库' },
+  ],
 }
 
 const enTheme = {
@@ -262,6 +265,9 @@ const enTheme = {
   lightModeSwitchTitle: 'Switch to light theme',
   darkModeSwitchTitle: 'Switch to dark theme',
   langMenuLabel: 'Change language',
+  socialLinks: [
+    { icon: 'github', link: 'https://github.com/pi-rust/rpi-docs', ariaLabel: 'rpi-docs GitHub repository' },
+  ],
 }
 
 export default defineConfig({

@@ -54,6 +54,8 @@ features:
 
 ## 库优先（Library-first）：核心是什么？
 
+> 本站仓库地址：[github.com/pi-rust/rpi-docs](https://github.com/pi-rust/rpi-docs)
+
 **核心不是 CLI，而是一组可嵌入的 Rust 库。** `rpi-ai`、`rpi-agent`、`rpi-tools`、`rpi-harness` 与 `rpi-plugin-sdk` 构成 Agent 内核；`rpi` CLI、`rpi-tui`、`rpi-web`、RPC/HTTP 服务、ACP/MCP 适配器和 WorkrPi 桌面/移动端都是围绕这套内核的宿主外壳。
 
 | 库优先带来的优势 | 说明 |
@@ -91,7 +93,7 @@ features:
 - **组合成完整 Agent**：把指令、技能、命令与扩展打包为 Agent Package，或在 WorkrPi 桌面中日常使用。
 - **接入现有工具链**：MCP 客户端/服务端、ACP（Zed、Open WebUI）、HTTP/SSE API、RPC 服务、飞书/企业微信机器人、A2A、Langfuse 等。
 
-[GitHub 仓库](https://github.com/bigfish1913/pi-rust) · [官网与扩展目录](https://rpi.bigfisharc.cn/) · [WorkrPi 仓库](https://github.com/pi-rust/rpi-work)
+[rpi 仓库](https://github.com/bigfish1913/pi-rust) · [官网与扩展目录](https://rpi.bigfisharc.cn/) · [WorkrPi 仓库](https://github.com/pi-rust/rpi-work) · [本站仓库](https://github.com/pi-rust/rpi-docs)
 
 ## 为什么选择 rpi
 

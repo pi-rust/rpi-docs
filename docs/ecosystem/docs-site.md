@@ -1,6 +1,6 @@
 # 文档站维护（rpi-docs）
 
-本资料站使用 VitePress 编写，部署在 NAS RustFS，通过 `rpi-docs.bigfisharc.cn` 访问。站点提供**简体中文**（根路径 `/`）和 **English**（`/en/`）两个版本，顶部导航右侧可随时切换语言；命令和代码保持原文。
+本资料站使用 VitePress 编写，部署在 NAS RustFS，通过 `rpi-docs.bigfisharc.cn` 访问。仓库地址：[github.com/pi-rust/rpi-docs](https://github.com/pi-rust/rpi-docs)。站点提供**简体中文**（根路径 `/`）和 **English**（`/en/`）两个版本，顶部导航右侧可随时切换语言；命令和代码保持原文。
 
 ## 本地开发
 

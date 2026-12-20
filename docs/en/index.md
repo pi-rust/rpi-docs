@@ -54,6 +54,8 @@ features:
 
 ## Library-first: What Is the Core?
 
+> Docs repository: [github.com/pi-rust/rpi-docs](https://github.com/pi-rust/rpi-docs)
+
 **The core is not a CLI; it is a set of embeddable Rust libraries.** `rpi-ai`, `rpi-agent`, `rpi-tools`, `rpi-harness`, and `rpi-plugin-sdk` form the Agent kernel. The `rpi` CLI, `rpi-tui`, `rpi-web`, RPC/HTTP services, ACP/MCP adapters, and the WorkrPi desktop/mobile clients are host shells built around that kernel.
 
 | Library-first advantage | What it means |
@@ -91,7 +93,7 @@ features:
 - **Compose a complete Agent**: Package instructions, skills, commands, and extensions as an Agent Package, or use it daily in the WorkrPi desktop app.
 - **Integrate with existing toolchains**: MCP client/server, ACP (Zed, Open WebUI), HTTP/SSE API, RPC service, Feishu/WeCom bots, A2A, Langfuse, and more.
 
-[GitHub Repository](https://github.com/bigfish1913/pi-rust) · [Official Site & Extension Catalog](https://rpi.bigfisharc.cn/) · [WorkrPi Repository](https://github.com/pi-rust/rpi-work)
+[rpi Repository](https://github.com/bigfish1913/pi-rust) · [Official Site & Extension Catalog](https://rpi.bigfisharc.cn/) · [WorkrPi Repository](https://github.com/pi-rust/rpi-work) · [Docs Repository](https://github.com/pi-rust/rpi-docs)
 
 ## Why Choose rpi
 
