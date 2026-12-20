@@ -77,8 +77,11 @@
   padding-left: max(24px, calc((100vw - var(--vp-layout-max-width)) / 2));
 }
 
-.VPDocAside {
-  padding-right: max(24px, calc((100vw - var(--vp-layout-max-width)) / 2));
+.VPDocAside .outline-link {
+  padding-block: 5px;
+  line-height: 22px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .VPHome {
@@ -128,7 +131,7 @@
   line-height: 1.5;
 }
 
-.VPSidebar .pwa-install {
+.VPDocAside .pwa-install {
   width: 100%;
   justify-content: center;
   margin: 18px 0 4px;
