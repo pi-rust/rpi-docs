@@ -155,8 +155,64 @@
 }
 
 @media (min-width: 1440px) {
-  .VPDoc .content-container {
-    padding-right: 24px;
+  :root {
+    /* VitePress uses this width to offset both fixed sidebars and the header. */
+    --vp-layout-max-width: min(100vw, 1792px);
+    --vp-sidebar-width: clamp(288px, 18vw, 320px);
+    --docs-outline-width: clamp(224px, 16vw, 288px);
+    --docs-home-width: min(80vw, 1408px);
+  }
+
+  .VPDoc .aside {
+    flex-shrink: 0;
+    max-width: calc(var(--docs-outline-width) + 32px);
+  }
+
+  .VPDoc .aside-container,
+  .VPDoc .aside-curtain {
+    width: var(--docs-outline-width);
+  }
+
+  .VPDoc.has-aside .content .content-container,
+  .VPDoc .vp-doc {
+    max-width: none;
+  }
+
+  /* Give tables and code the full column while keeping prose readable. */
+  .VPDoc .vp-doc > div > :is(p, ul, ol, blockquote) {
+    max-width: 78ch;
+  }
+
+  .VPNavBar:not(.has-sidebar) .container,
+  .VPHome .VPHero .container,
+  .VPHome .VPFeatures .container {
+    max-width: var(--docs-home-width);
+  }
+
+  .VPHome > .vp-doc.container {
+    max-width: calc(var(--docs-home-width) + 128px);
+  }
+
+  .VPHome .vp-doc :is(p, ul, ol) {
+    max-width: 96ch;
+  }
+
+  .VPHome .VPHero .main {
+    text-align: center;
+  }
+
+  .VPHome .VPHero :is(.name, .text, .tagline) {
+    margin-inline: auto;
+    max-width: 960px;
+    text-wrap: balance;
+  }
+
+  .VPHome .VPHero .actions {
+    justify-content: center;
+  }
+
+  .VPHome .VPFeatures .item {
+    flex-grow: 1;
   }
 }
 
