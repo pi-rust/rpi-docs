@@ -136,6 +136,8 @@ See [Packaging and publishing](./publishing.md) for the detailed release process
 
 ## Related documentation
 
+- [Your first Rust tool](./first-tool.md) · [Providers and OAuth](./provider-authoring.md) · [Extension lifecycle](./lifecycle.md)
+
 - [WorkrPi resources, extensions, and plugins](/en/workrpi/desktop/resources): install and select extensions in the desktop resource center
 - [Extension authoring guide](./authoring.md): ABI, tool lifecycle, best practices, and local debugging
 - [Packaging and publishing extensions](./publishing.md): prebuilt distribution protocol, manifest, CI, and CDN

@@ -136,6 +136,8 @@ rpi package link --path ../my-extension --package my-extension
 
 ## 相关文档
 
+- [第一个 Rust 工具扩展](./first-tool.md) · [Provider 与 OAuth 开发](./provider-authoring.md) · [扩展生命周期](./lifecycle.md)
+
 - [WorkrPi 资源、扩展与插件](/workrpi/desktop/resources)：在桌面资源中心安装和选择扩展
 - [扩展编写指南](./authoring.md)：ABI、工具生命周期、最佳实践与本地调试
 - [扩展打包与发布](./publishing.md)：预编译分发协议、manifest、CI 与 CDN

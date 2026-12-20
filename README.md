@@ -20,6 +20,17 @@ npm run docs:build
 npm run docs:preview
 ```
 
+## 验证扩展教程
+
+中英文[工具教程](docs/extensions/first-tool.md)与[Provider 教程](docs/extensions/provider-authoring.md)直接引用 `examples/` 中的 Rust 源码。修改示例时同步检查两种语言的命令和预期输出。文档构建只读取源码，运行以下验证还需要 Rust 1.89 或更新版本、Python 3 和 rpi 1.4.0。`RPI_BIN` 可指定 rpi 的绝对路径。
+
+```sh
+cargo test --locked --manifest-path examples/rpi-text-stats/Cargo.toml
+python3 examples/check_extension.py
+```
+
+脚本从 Cargo 构建消息定位两个动态库，在独立的临时目录运行本机 rpi。首次构建可能下载依赖。示例 Provider 不调用外部模型。预期输出为 `text_stats OK: bytes=10, scalars=6, lines=1`。
+
 ## 文档分区
 
 | 分区 | 目录 | 内容 |

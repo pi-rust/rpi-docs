@@ -210,7 +210,9 @@ function makeSidebar(prefix, en) {
       text: en ? 'Authoring & Release' : '开发与发布',
       items: [
         { text: en ? 'Extension Authoring Guide' : '扩展编写指南', link: link('/extensions/authoring') },
+        { text: en ? 'Your First Rust Tool' : '第一个 Rust 工具扩展', link: link('/extensions/first-tool') },
         { text: en ? 'Extension Lifecycle & Hooks' : '扩展生命周期与事件钩子', link: link('/extensions/lifecycle') },
+        { text: en ? 'Providers & OAuth' : 'Provider 与 OAuth 开发', link: link('/extensions/provider-authoring') },
         { text: en ? 'Packaging & Publishing' : '打包与发布', link: link('/extensions/publishing') },
       ],
     },
