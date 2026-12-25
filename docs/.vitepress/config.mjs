@@ -235,6 +235,7 @@ function makeSidebar(prefix, en) {
         { text: en ? 'Configuration & Models' : '配置与模型', link: link('/rpi/configuration') },
         { text: en ? 'Resource Management' : '资源管理', link: link('/rpi/resources') },
         { text: en ? 'SDK Integration' : 'SDK 集成', link: link('/rpi/sdk') },
+        { text: en ? 'Entry Memory Benchmark' : '入口内存与并发基准方法', link: link('/rpi/entry-memory-benchmark') },
         { text: en ? 'Troubleshooting' : '故障排查', link: link('/rpi/troubleshooting') },
       ],
     },
