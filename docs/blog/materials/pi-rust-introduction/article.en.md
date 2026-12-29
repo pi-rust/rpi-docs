@@ -1,4 +1,4 @@
-> Archived manuscript: offline copies of the figures are bundled under `html/img/`.
+> Archived manuscript: the figures are bundled offline in `html/img/` and referenced from there.
 
 # rpi — a native Rust agent inspired by Pi (a coding agent)
 
@@ -14,7 +14,7 @@ Compared with other agent implementations in the open-source community, rpi has 
 
 - **Rich**: rpi implements its plugin system through an application binary interface (ABI). The official website currently lists 54 packages (including 46 extensions: 36 official and 10 community; plus 4 skills, 2 desktop plugins, and 2 Agent Packages). Both official development and community contributions are active (queried from the official live API `/api/packages` on 2026-12-20; the repository's `catalog/packages.json` is a stricter official prebuilt catalog with 36 entries).
 
-![rpi extension catalog webpage (English)](/images/blog/intro/packages-en.png)
+![rpi extension catalog webpage (English)](html/img/packages-en.png)
 
 *Official extension catalog page (English, captured 2026-12-21; shows 54 published packages).*
 
@@ -57,7 +57,7 @@ Community extensions are not in the official organization. According to the READ
 
 The six entry points share one core: execution always happens on the rpi host, while the outer shell is only responsible for display and interaction. This matches the division of labor in the repositories.
 
-![Six doors, one backend](/images/blog/intro/en-shells.svg)
+![Six doors, one backend](html/img/en-shells.svg)
 
 *The same backend powers every entry point. Execution happens on the node; the shell only handles display and interaction.*
 
@@ -67,7 +67,7 @@ The terminal interaction interface. After installation, type `rpi` in a terminal
 
 The official recommendation is to install an additional `rpi install rpi-tui` extension. This is an **independent terminal frontend extension** released from the rpi-extension repository and runs as a native RPC frontend; it is actively maintained. The **built-in native TUI** shipped with the host and written inside rpi-cli has stopped receiving updates and will be removed later, but can still be temporarily enabled with `--native-tui`.
 
-![rpi-tui welcome page](/images/blog/intro/rpi-interactive.png)
+![rpi-tui welcome page](html/img/rpi-interactive.png)
 
 *Dark welcome page of the rpi-tui extension (v0.24.4, rpi 1.4.0).*
 
@@ -77,11 +77,11 @@ The desktop interface uses GPUI (the framework from the Zed editor team) to draw
 
 WorkrPi is still in beta and does have a number of small issues waiting to be resolved; however, the maintainers are currently focusing mainly on improving rpi's desktop client, and many community partners are helping with debugging. It is therefore reasonable to expect that WorkrPi will become an outstanding product in the GPUI landscape before long.
 
-![WorkrPi mobile demo](/images/blog/intro/workrpi-mobile-poster.png)
+![WorkrPi mobile demo](html/img/workrpi-mobile-poster.png)
 
 *WorkrPi on mobile demo poster: scan-to-pair, phone confirmation, LAN interconnection, and cross-network roaming (playable animation on the web page; official interface demo, v0.1.71).*
 
-![WorkrPi desktop](/images/blog/intro/en-rpi-work-desktop.png)
+![WorkrPi desktop](html/img/en-rpi-work-desktop.png)
 
 *WorkrPi desktop: sidebar, conversation, and Git diff (v0.1.71, dark theme).*
 
@@ -91,11 +91,11 @@ This is a browser workspace where users can manage sessions by project and view 
 
 In addition to UI improvements, the web app also makes cross-device collaboration more convenient. The current rpi-web has special mobile adaptations (touch keyboard, visual viewport height, mobile layout, file previews, etc.); core sessions, tool cards, files, and diffs are all usable on a phone. The project maintainer also uses rpi-web on mobile through WebrPi, and WebrPi supports saving and switching between multiple remote rpi-web sites.
 
-![rpi-web browser workspace](/images/blog/intro/en-rpi-web.png)
+![rpi-web browser workspace](html/img/en-rpi-web.png)
 
 *rpi-web browser workspace (latest frontend).*
 
-![rpi-web on mobile](/images/blog/intro/rpi-web-mobile-poster.png)
+![rpi-web on mobile](html/img/rpi-web-mobile-poster.png)
 
 *rpi-web on mobile demo poster: expanding tool records and a diff (playable animation on the web page; latest frontend, 780×1688).*
 
@@ -107,7 +107,7 @@ The server runs the agent headlessly, prints a token at startup, and the local c
 
 rpi can also act as an MCP server in reverse, allowing clients such as Claude Desktop and Zed to call your local agent. The recommended entry point is the standalone `rpi-mcp-bridge` shipped with releases (stdio or Streamable HTTP), while the extension itself provides `rpi --mcp`. The MCP server implementation demonstrates the reusability of rpi as a small and beautiful runtime. Notably, the technical blog post introducing this approach was also reposted by the WeChat official account “Rust 语言中文社区”: [“Turn rpi into an MCP server: let other AI clients call your local Agent”](https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A); the original is on [the author’s blog](https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/).
 
-![MCP invocation](/images/blog/intro/en-mcp-call.svg)
+![MCP invocation](html/img/en-mcp-call.svg)
 
 *MCP mode: another Agent calls your local agent.*
 
@@ -115,13 +115,13 @@ rpi can also act as an MCP server in reverse, allowing clients such as Claude De
 
 The agent loop itself is a library. By adding the two crates `rpi-agent` and `rpi-ai`, you can run an agent in your own process, without spawning a subprocess and parsing its stdout.
 
-![SDK usage demo](/images/blog/intro/rpi-sdk-demo.gif)
+![SDK usage demo](html/img/rpi-sdk-demo.gif)
 
 *SDK demo like `examples/minimal`. Faux provider, runs offline, no API key needed. Reused from the repository README's `docs/images/rpi-sdk-demo.gif`.*
 
 There is also an [rpi UI demo site](https://davidhinton-xcpc.github.io/rpi-ui-demo/) that you can try directly in a browser. It demonstrates rpi's TUI, Web, and desktop UIs, recreating part of the interaction and reading experience. To be candid, this demo is fairly rough; the actual products are more mature.
 
-![rpi UI demo homepage (English)](/images/blog/intro/ui-demo-home-en.png)
+![rpi UI demo homepage (English)](html/img/ui-demo-home-en.png)
 
 *rpi UI demo homepage (English, dark UI, captured 2026-12-21).*
 
@@ -137,7 +137,7 @@ Of course, the description above applies to the native TUI. Recently the maintai
 
 The entire project is split into 11 crates (Rust packages). The main chain is `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`, and dependencies may only be introduced along the direction of the arrows; CONTRIBUTING states that reverse dependencies will be rejected during review. `rpi-runtime` hangs under `rpi-ai`, `rpi-durable` and `rpi-tui` do not depend on any rpi package, `rpi-plugin-sdk` is a leaf package (normally it does not depend on the rpi runtime; only the optional `provider` feature introduces `rpi-ai`), `rpi-extensions` is composed of `rpi-plugin-sdk` and `rpi-ai` / `rpi-agent`, and `rpi-cli` sits at the top and handles assembly. All 11 packages share one version number, currently 1.4.0.
 
-![Crate layering and dependency direction](/images/blog/intro/en-crates.svg)
+![Crate layering and dependency direction](html/img/en-crates.svg)
 
 *Crate layering and dependency direction. The main chain points one way to the right; peripheral packages hang from their respective places.*
 
@@ -190,7 +190,7 @@ The test uses Mini mode, with each task having its own session and connection. T
 
 Another official benchmark of the same Host mode (v1.2.1, macOS arm64, median `phys_footprint` of two whole processes at 58.28 / 60.84 MiB respectively) shows that 1,000 idle agents use 58.3 to 60.8 MiB in total. It measures a purely idle state, with no extensions and no requests; the 410.43 MiB above is the sum of processes for 1,000 tasks waiting for model replies, so these are not the same test.
 
-![1000-agent memory comparison](/images/blog/intro/en-memory-comparison-device.svg)
+![1000-agent memory comparison](html/img/en-memory-comparison-device.svg)
 
 *1,000 concurrent Agents: independent processes versus a shared group. Reused from blog post [2].*
 
@@ -204,7 +204,7 @@ As of 2026-12-20 03:31 UTC, the main repository was created on 2026-08-15 and ha
 
 The project is not sustained by one person. The GitHub contributors API (queried 2026-12-20 03:31 UTC) returns 24 records (one is an automation bot, so 23 users), totaling 1,523 commits; maintainer bigfish1913 accounts for 1,224 commits (80.4%), with the rest from the community. Sorted by commit count, the leading community contributors are DavidHinton-xcpc (76), yansigit (64), zji996 (32), xiaozou-second (29), robinwlive (18), giovannirandykusuma (12), HQZ1111 (9), gqf2008 (6), and jnrobin139 (5, direct pushes without PRs), among others; there are also friends who submitted only one or two PRs.
 
-![GitHub contributors page](/images/blog/intro/gh-contributors.png)
+![GitHub contributors page](html/img/gh-contributors.png)
 
 *GitHub Contributors page for the main repository (captured 2026-12-21; the page defaults to the last 3 months, so its counts use a different window from the totals in the text).*
 

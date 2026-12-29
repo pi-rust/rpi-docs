@@ -4,7 +4,9 @@ import os, subprocess
 BASE = os.path.dirname(os.path.abspath(__file__))
 SLIDES = os.path.join(BASE, "slides-noqr")
 PNGS = os.path.join(BASE, "png-noqr")
-ASSETS = "file://" + os.path.join(BASE, "assets")
+# Slides are opened from slides-noqr/, so assets resolve relative to the package
+# and the generated HTML stays portable instead of embedding a local path.
+ASSETS = "../assets"
 
 INK = "#101113"
 INK2 = "#2b2c2a"

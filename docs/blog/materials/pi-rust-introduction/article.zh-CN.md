@@ -1,4 +1,4 @@
-> 归档原稿：在线配图的离线副本位于 `html/img/`。
+> 归档原稿：文中配图直接指向同目录下的离线副本 `html/img/`。
 
 # rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent
 
@@ -14,7 +14,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 - Rich：rpi 使用应用二进制接口（ABI）实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4 个、桌面插件 2 个、Agent Package 2 个），官方开发和社区贡献都有，开发氛围浓厚（官网实时接口 `/api/packages`，2026-12-20 查询；仓库 `catalog/packages.json` 是更严格的官方预编译目录，36 条）。
 
-![rpi 扩展目录网页（中文）](/images/blog/intro/packages-zh.png)
+![rpi 扩展目录网页（中文）](html/img/packages-zh.png)
 
 *官网扩展目录页（中文，2026-12-21 截图；显示 54 个已发布包）。*
 
@@ -57,7 +57,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 可以说，六个入口共用一个核心：执行永远在 rpi 宿主上，外面这层壳只负责显示和交互。这与仓库的分工是一致的。
 
-![六扇门，一个后台](/images/blog/intro/shells.svg)
+![六扇门，一个后台](html/img/shells.svg)
 
 *同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。*
 
@@ -67,7 +67,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 官方建议再装一个 `rpi install rpi-tui` 扩展。这是 rpi-extension 仓库发布的**独立终端前端扩展**，作为原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的**内置原生 TUI** 已停止更新，之后会移除，但可用 `--native-tui` 临时指定启用。
 
-![rpi-tui 欢迎页](/images/blog/intro/rpi-interactive.png)
+![rpi-tui 欢迎页](html/img/rpi-interactive.png)
 
 *rpi-tui 扩展的暗色欢迎页（v0.24.4，rpi 1.4.0）。*
 
@@ -77,11 +77,11 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。
 
-![WorkrPi 手机端演示](/images/blog/intro/workrpi-mobile-poster.png)
+![WorkrPi 手机端演示](html/img/workrpi-mobile-poster.png)
 
 *WorkrPi 手机端演示封面：扫码绑定、手机确认、局域网互联与跨网漫游（网页中可播放动画；v0.1.71 官方界面演示）。*
 
-![WorkrPi 桌面](/images/blog/intro/rpi-work-desktop.png)
+![WorkrPi 桌面](html/img/rpi-work-desktop.png)
 
 *WorkrPi 桌面：侧边栏、对话和 Git 差异（v0.1.71，深色主题）。*
 
@@ -91,11 +91,11 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 除了 UI 界面的升级，Web 应用也更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。
 
-![rpi-web 浏览器工作区](/images/blog/intro/rpi-web.png)
+![rpi-web 浏览器工作区](html/img/rpi-web.png)
 
 *rpi-web 浏览器工作区（最新前端）。*
 
-![rpi-web 手机端](/images/blog/intro/rpi-web-mobile-poster.png)
+![rpi-web 手机端](html/img/rpi-web-mobile-poster.png)
 
 *rpi-web 手机端演示封面：展开工具记录与 Diff（网页中可播放动画；最新前端，780×1688）。*
 
@@ -107,7 +107,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调用你本机的 agent。推荐的入口是随 Release 分发、可独立执行的 `rpi-mcp-bridge`（stdio 或 Streamable HTTP），扩展本身提供 `rpi --mcp`。MCP 服务器这一实现形式，体现了 rpi 这一小而美的运行时的可复用性。值得注意的是，介绍该方案的技术博客文章也曾被微信公众号「Rust语言中文社区」转发：[《把 rpi 变成 MCP 服务器：让别的 AI 客户端调用你本机的 Agent》](https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A)，原文在[作者博客](https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/)。
 
-![MCP 调用](/images/blog/intro/mcp-call.svg)
+![MCP 调用](html/img/mcp-call.svg)
 
 *MCP 模式，别的 Agent 调到你本机的 agent。*
 
@@ -115,13 +115,13 @@ rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户�
 
 Agent 的循环本身就是个库，引入 `rpi-agent` 加 `rpi-ai` 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。
 
-![SDK 用法 demo](/images/blog/intro/rpi-sdk-demo.gif)
+![SDK 用法 demo](html/img/rpi-sdk-demo.gif)
 
 *examples/minimal 同款 SDK demo。faux provider，离线运行，无需 API key。复用仓库 README 中的 `docs/images/rpi-sdk-demo.gif`。*
 
 补充一个可在浏览器里直接体验的 [rpi UI 演示网页](https://davidhinton-xcpc.github.io/rpi-ui-demo/)。这个网页演示了 rpi 的 TUI、Web 和桌面端 UI，还原了部分操作体验和阅读效果。需要说明的是，这份 demo 做得比较粗糙，实际产品会更加成熟。
 
-![rpi UI 演示首页（中文）](/images/blog/intro/ui-demo-home-zh.png)
+![rpi UI 演示首页（中文）](html/img/ui-demo-home-zh.png)
 
 *rpi UI 演示网页首页（中文，深色 UI，2026-12-21 截图）。*
 
@@ -137,7 +137,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 整个项目拆成 11 个 crate（Rust 的包）。主链是 `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`，依赖只能沿箭头方向引入；CONTRIBUTING 写明反向依赖会在评审时被拒绝。`rpi-runtime` 挂在 `rpi-ai` 下面，`rpi-durable` 和 `rpi-tui` 不依赖任何 rpi 自身的包，`rpi-plugin-sdk` 是叶子包（通常不依赖 rpi 运行时，只有可选的 `provider` feature 才会引入 `rpi-ai`），`rpi-extensions` 由 `rpi-plugin-sdk` 和 `rpi-ai` / `rpi-agent` 组成，`rpi-cli` 位于最上层，负责装配。11 个包共用一个版本号，当前为 1.4.0。
 
-![crate 分层与依赖方向](/images/blog/intro/crates.svg)
+![crate 分层与依赖方向](html/img/crates.svg)
 
 *crate 分层与依赖方向。主链单向往右，外围包各挂各的。*
 
@@ -190,7 +190,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 `phys_footprint` 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。
 
-![1000 agent 内存对比](/images/blog/intro/memory-comparison-device.svg)
+![1000 agent 内存对比](html/img/memory-comparison-device.svg)
 
 *1000 个 Agent 并发，独立进程与共享组的对比。复用博客[2]。*
 
@@ -204,7 +204,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 项目不是一个人撑起来的。GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排序，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等；此外，还有一些只提过一两个 PR 的朋友。
 
-![GitHub contributors 页面](/images/blog/intro/gh-contributors.png)
+![GitHub contributors 页面](html/img/gh-contributors.png)
 
 *GitHub 官网主仓 Contributors 页面（2026-12-21 截图；页面默认显示最近 3 个月，贡献数与全文统计口径不同）。*
 

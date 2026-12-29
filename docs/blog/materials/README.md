@@ -1,6 +1,6 @@
 # Blog materials
 
-This folder bundles the source materials for the two featured articles listed under [Blog](/blog/). Unlike `docs/blog/posts/`, these files are archived source artifacts: Markdown drafts, static HTML, slide sources, generator scripts, figures and PDFs. They are not part of the VitePress page route, so absolute `/images/blog/...` links in the HTML files are intended for the deployed site, while relative `img/...` assets work offline.
+This folder bundles the source materials for the two featured articles listed under [Blog](/blog/). Unlike `docs/blog/posts/`, these files are archived source artifacts: Markdown drafts, static HTML, slide sources, generator scripts, figures and PDFs. Every figure reference in these archives is relative to its own folder, so the pages render both on the deployed site and in a plain GitHub checkout.
 
 | Directory | Article |
 | --- | --- |
