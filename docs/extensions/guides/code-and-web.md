@@ -1,3 +1,7 @@
+---
+description: "用 CodeGraph 查询代码结构，用诊断扩展检查编辑结果，通过 CodeMode 编排工具，并了解网页搜索与内容抓取的限制。"
+---
+
 # 代码工具与联网扩展
 
 ## rpi-codegraph

@@ -1,3 +1,8 @@
+---
+title: "Install and Manage rpi Resources"
+description: "Install, import and remove native extensions, skills and Agent Packages. Compare project and global scopes and check what a session actually loaded."
+---
+
 # Resource Management
 
 Resources in rpi include extensions, Agent Packages, skills, prompt templates, and themes. This page explains how to install, import, update, and remove them.

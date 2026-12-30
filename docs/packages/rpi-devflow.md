@@ -1,3 +1,7 @@
+---
+description: "使用 rpi-devflow 串联需求澄清、只读规划、并行委派和结果验收，核对内置扩展、平台与会话限制。"
+---
+
 # rpi-devflow 开发工作流
 
 `rpi-devflow` 是一个协作开发 Agent 包。它参考 OpenMatrix 的交互问答、任务依赖和验收阶段，把开发任务组织为四个阶段：

@@ -49,7 +49,7 @@ python3 examples/check_extension.py
 
 新增项目时，先建立 `docs/<项目名>/index.md` 与 `docs/en/<项目名>/index.md`，再在同一配置文件的 `makeNav` / `makeSidebar` 中添加两种语言的入口。
 
-构建会检查 Markdown 中的死链，提交前请运行 `npm run docs:build`。
+提交前运行 `npm run docs:build` 和 `python3 scripts/check_seo.py`。后者使用 Python 3 标准库，验证规范 URL、双语关联、页面摘要、结构化数据、分享图片和爬虫入口。见[搜索收录与生成式搜索](docs/ecosystem/docs-site.md#search-visibility)。
 
 ## 自动发布
 

@@ -1,3 +1,7 @@
+---
+description: "从零实现 Rust 动态库 text_stats，用离线 Provider 验证工具注册、调用和返回值，区分字节数和 Unicode 标量值。"
+---
+
 # 从零编写第一个 Rust 工具扩展
 
 本例给 rpi 增加 `text_stats` 工具。输入 `你好 rpi`，工具返回 `bytes=10, scalars=6, lines=1`。你可以直接用 rpi 加载编译出的动态库，观察一次完整的模型请求、工具执行和结果回传。示例只统计给定文本，不读取项目文件。

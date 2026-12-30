@@ -1,3 +1,7 @@
+---
+description: "WorkrPi 桌面插件用 TAR 和 plugin.json 注册入口、面板与模板。了解随包原生资源、安装授权、升级和卸载的影响。"
+---
+
 # WorkrPi 桌面插件
 
 第一次使用？先看[桌面插件怎么用](./usage.md)，按步骤查看 Token 用量、提取 JSON 字段、生成 Git 评审草稿，或让 Agent 打开面板。

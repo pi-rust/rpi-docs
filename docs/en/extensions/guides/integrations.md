@@ -1,3 +1,7 @@
+---
+description: "Connect to MCP servers or expose rpi as a service. Explore integrations for model providers, messaging, voice, Office, Langfuse and A2A."
+---
+
 # Models, Messaging, and Platform Integrations
 
 ## rpi-mcp-adapter

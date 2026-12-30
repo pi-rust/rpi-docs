@@ -1,3 +1,8 @@
+---
+title: "Embed an rpi Agent with the Rust SDK"
+description: "Build an agent with rpi-agent, rpi-ai and rpi-harness. Subscribe to events, add tools and verify session persistence with an offline provider."
+---
+
 # SDK Integration
 
 rpi is a library-first agent runtime. You can depend on only the crates you need to build an agent in your own Rust program, or package the same set of tools as an extension that the global `rpi` can load.

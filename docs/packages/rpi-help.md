@@ -1,3 +1,7 @@
+---
+description: "安装 rpi-help 生态帮助助手，通过包内命令和离线资料查询 rpi、SDK、扩展、WorkrPi 及其发布流程。"
+---
+
 # rpi-help 生态帮助助手
 
 `rpi-help` 回答关于 rpi 生态的使用、开发、发布与排障问题：

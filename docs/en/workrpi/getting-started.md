@@ -1,3 +1,8 @@
+---
+title: "Install WorkrPi and Start a Conversation"
+description: "Choose a WorkrPi download for your computer, use local rpi or connect to a node, add a project, select a model and send your first message."
+---
+
 # Install and Start Your First Conversation
 
 This page guides you through installing WorkrPi, adding a project, and sending your first message. All you need is an accessible model and a folder to hand to an agent.

@@ -1,5 +1,6 @@
 <script setup>
-import { useData } from 'vitepress'
+import { computed, provide } from 'vue'
+import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AdSlot from './AdSlot.vue'
 import ImageViewer from './ImageViewer.vue'
@@ -7,7 +8,16 @@ import ExtensionOverview from './ExtensionOverview.vue'
 import PwaInstall from './PwaInstall.vue'
 import WorkrPiShowcase from './WorkrPiShowcase.vue'
 
-const { page, frontmatter, lang } = useData()
+const data = useData()
+const { page, frontmatter, lang } = data
+
+// For an unpaired archive or report, switch to the other locale's homepage.
+provide(dataSymbol, {
+  ...data,
+  theme: computed(() => frontmatter.value.untranslated
+    ? { ...data.theme.value, i18nRouting: false }
+    : data.theme.value),
+})
 </script>
 
 <template>

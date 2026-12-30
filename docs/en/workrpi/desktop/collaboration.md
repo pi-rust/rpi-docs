@@ -1,3 +1,8 @@
+---
+title: "Connect WorkrPi Across Computers and Phones"
+description: "Connect another computer or phone to a WorkrPi node. Compare LAN discovery, QR sign-in, remote invitations and browser access, then manage device access."
+---
+
 # Collaboration and Remote Nodes
 
 A WorkrPi node stores projects, sessions, and history. The desktop app can use the local node or connect to another computer; when a phone connects to the same node, it sees the same projects, sessions, and tasks.

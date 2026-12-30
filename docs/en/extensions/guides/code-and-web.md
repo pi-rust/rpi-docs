@@ -1,3 +1,7 @@
+---
+description: "Explore code with CodeGraph, diagnose edits, combine tools with CodeMode and understand the limits of web search and page fetching in rpi."
+---
+
 # Code Tools and Network Extensions
 
 ## rpi-codegraph

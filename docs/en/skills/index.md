@@ -1,3 +1,8 @@
+---
+title: "Install and Use rpi Skills"
+description: "Organize instructions and references in SKILL.md. Install a skill by name or import a local directory or domain ZIP, then use it in a session."
+---
+
 # Skills
 
 `rpi-skills` is the official skill repository for pi-rust. Skills are `SKILL.md` files and reference materials organized by purpose; an agent can discover and read them automatically when needed, or invoke them explicitly with `/skill:name`. The repository is packaged into ZIPs by business domain (zone) by the pipeline for release, and records versions, checksums, and skill ownership through `index.json`.

@@ -1,3 +1,7 @@
+---
+description: "Prepare a manifest and release for an rpi extension, skill, Agent Package or WorkrPi plugin. Run preflight checks, request review and confirm publication."
+---
+
 # How to Get Listed
 
 The official website's extension catalog ([rpi.bigfisharc.cn](https://rpi.bigfisharc.cn/)) lists four types of resources: Rust extensions (`extension`), domain skill packages (`skills`), WorkrPi desktop plugins (`plugin`), and Agent Packages (`package`).

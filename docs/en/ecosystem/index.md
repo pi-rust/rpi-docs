@@ -1,3 +1,7 @@
+---
+description: "Explore how rpi libraries, native extensions, skills, Agent Packages and WorkrPi plugins fit together and where to publish them."
+---
+
 # Ecosystem, Marketplace, and Documentation Site
 
 The rpi ecosystem consists of a set of projects with clear responsibilities: the runtime and CLI, extensions, Agent Packages, skills, desktop/mobile clients, desktop plugins, the official website and extension marketplace, and this documentation site. This section explains how these projects work together, how resources are published and listed in the official catalog, and how the documentation site is maintained.

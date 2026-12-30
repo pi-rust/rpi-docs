@@ -1,3 +1,7 @@
+---
+description: "Build a text_stats tool as a Rust dynamic library. Use an offline provider to verify registration, execution and the returned byte and Unicode scalar counts."
+---
+
 # Write your first Rust tool extension
 
 This tutorial adds `text_stats` to rpi. For `你好 rpi`, the tool returns `bytes=10, scalars=6, lines=1`. Load the compiled libraries in rpi to follow a model request through tool execution and back to the model. The example counts only the supplied text and reads no project files.

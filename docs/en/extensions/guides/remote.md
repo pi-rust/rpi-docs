@@ -1,3 +1,7 @@
+---
+description: "Install rpi-server on a development machine and connect with rpi --connect. Test authentication, SSH tunneling and event subscriptions from a second terminal."
+---
+
 # Remote sessions with rpi-server
 
 To work on a development machine from your laptop, **install the `rpi-server` extension on the development machine and run `rpi --connect` on your laptop**. The project, model credentials, tools, and session files stay on the development machine. Commands and file operations run with the privileges of the account that started the server.

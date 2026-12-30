@@ -1,3 +1,8 @@
+---
+title: "Install rpi and Start Your First Session"
+description: "Install rpi on macOS, Linux or Windows using Homebrew, Scoop, npm, Cargo or a prebuilt binary. Verify the version, configure a model and start a session."
+---
+
 # Installation and First Run
 
 ## Install rpi

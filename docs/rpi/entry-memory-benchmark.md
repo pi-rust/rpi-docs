@@ -1,3 +1,7 @@
+---
+description: "用相同的编码任务复现 rpi 终端、Web、桌面入口的内存与并发测试，核对采样边界、进程归属和结果限制。"
+---
+
 # 入口内存与并发基准方法
 
 本文说明如何对 rpi 生态入口（以及对照竞品）做**同一真实编码任务下的内存、启动、并发与插件开销评测**。这套方法用于产品形态层面的横向画像，与仓库内的启动微基准、历史加载 probe、共享 Harness 压力探针互补，不替代它们的版本回归作用。
@@ -78,3 +82,7 @@
 - 模型路径有随机性，单轮波动正常；主表采用 3 轮中位数，并发与插件单轮结果需明确标注。
 - 竞品版本变化很快，报告必须记录二进制版本、模型、thinking、插件模式与测量日期。
 - 可执行 runner、夹具与结果 schema 见主仓库 `scripts/bench-entries/`，历史报告与截图归档见 `rpi-benchmarks` 仓库。
+
+## 相关测量 {#host-comparison}
+
+要比较独立 RPC 进程与共享宿主，可查阅 [Host、Web 与 TUI 测量说明](./host-web-tui-perf-optimization/README.md)、[报告摘要](./host-web-tui-perf-optimization/summary.md)和[复现材料](https://github.com/pi-rust/rpi-docs/tree/main/docs/rpi/host-web-tui-perf-optimization)。这组 Linux 数据分别报告 cgroup 内存和进程树 RSS，比较时应使用同一平台、同一口径。

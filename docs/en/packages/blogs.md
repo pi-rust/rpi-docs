@@ -1,3 +1,7 @@
+---
+description: "Set up the blogs package to draft and review Markdown posts. Inspect its default and optional skills, native extensions and review command."
+---
+
 # blogs Blog Writing Package
 
 `blogs` is an Agent collection package for blog writing, content planning, and review. Its resources come from a fixed commit in the neighboring `blogs` project (`36ac7055fd7489db2aae17d1e1fc41ddec51fd54`), reusing the same writing and acceptance workflow; the `review` entry point connects the review instructions to the existing writing router and review methods.

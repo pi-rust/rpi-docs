@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { createSeo } from './seo.mjs'
 
 const umamiScriptUrl = process.env.UMAMI_SCRIPT_URL || 'https://stat.laofu.online/script.js'
 const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID || '5e4dbde3-8599-4aa2-92d8-efde90a24077'
@@ -282,6 +283,7 @@ const enTheme = {
 }
 
 export default defineConfig({
+  ...createSeo(),
   title: 'rpi 文档',
   description: 'rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布文档',
   head,

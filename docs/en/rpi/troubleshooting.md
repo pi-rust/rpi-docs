@@ -1,3 +1,7 @@
+---
+description: "Diagnose rpi installation failures, provider timeouts, missing extensions, remote connection problems and stale session resources."
+---
+
 # Troubleshooting
 
 ## Installation failures {#install}

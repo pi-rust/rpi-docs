@@ -1,3 +1,7 @@
+---
+description: "Build platform archives for rpi extensions, write rpi-extension.json and verify checksums, version tags and GitHub release order."
+---
+
 # Packaging and Publishing Extensions
 
 This page explains how extensions build cross-platform prebuilt archives, write the `rpi-extension.json` manifest, publish GitHub Releases, and how the official repository's automated release pipeline works. For how third-party extensions get listed in the official catalog, see [How to get listed](/en/ecosystem/submit).

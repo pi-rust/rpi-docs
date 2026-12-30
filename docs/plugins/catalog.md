@@ -1,3 +1,8 @@
+---
+title: "WorkrPi 桌面插件目录"
+description: "按任务查找 WorkrPi 插件，了解 Git 审查、项目测试、Token 用量和定时任务等插件的入口、权限和依赖。"
+---
+
 # 插件目录
 
 第一次使用？先看[桌面插件怎么用](./usage.md)，按步骤查看 Token 用量、提取 JSON 字段、生成 Git 评审草稿，或让 Agent 打开面板。

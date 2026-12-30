@@ -1,3 +1,7 @@
+---
+description: "Start rpi in a terminal, use slash commands and built-in tools, resume sessions, select models and customize project resources and themes."
+---
+
 # Terminal Usage Guide
 
 This page covers day-to-day use of rpi: command-line options, the interactive interface, slash commands, session operations, built-in tools, project resources, and themes.

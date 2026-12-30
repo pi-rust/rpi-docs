@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run docs:build
+      - run: python3 scripts/check_seo.py
 
       - name: Deploy static site to RustFS
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -77,7 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for route in / /workrpi/ /rpi/ /updates/ /en/updates/ /blog/ /en/blog/ /manifest.webmanifest /sw.js; do
+          for route in / /workrpi/ /rpi/ /updates/ /en/updates/ /blog/ /en/blog/ /manifest.webmanifest /sw.js /robots.txt /sitemap.xml /llms.txt; do
             curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 \
               "https://rpi-docs.bigfisharc.cn$route" -o /dev/null
           done

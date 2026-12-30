@@ -1,3 +1,8 @@
+---
+title: "用 Rust SDK 嵌入 rpi Agent"
+description: "使用 rpi-agent、rpi-ai 和 rpi-harness 构建 Rust 智能体，订阅运行事件，接入工具，并用离线 Provider 验证会话和持久化结果。"
+---
+
 # SDK 集成
 
 rpi 是 library-first 的 Agent 运行时。你可以只依赖需要的 crate，在自己的 Rust 程序里构建 Agent，或把同一套工具打包成全局 `rpi` 可加载的扩展。

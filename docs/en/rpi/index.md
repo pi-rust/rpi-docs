@@ -1,3 +1,8 @@
+---
+title: "rpi Runtime and Terminal Coding Agent"
+description: "Use rpi as a terminal coding agent, embed its Rust libraries in your application or extend the runtime. Compare entry points and find setup guides."
+---
+
 # rpi
 
 **rpi** is a coding-agent runtime written in Rust and an out-of-the-box terminal coding Agent. It splits model-provider adaptation, an Agent loop that can be interrupted and resumed, tool execution, session persistence, context compaction, the terminal UI, and a stable plugin ABI into independently replaceable Rust layers—usable directly as a CLI, embeddable in your own application, or extensible with a `cdylib`.

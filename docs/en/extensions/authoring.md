@@ -1,3 +1,8 @@
+---
+title: "Build Native rpi Extensions in Rust"
+description: "Use rpi-plugin-sdk to register tools, commands and event handlers. Learn C ABI ownership rules and how to debug, test and install your Rust extension."
+---
+
 # Extension Authoring Guide
 
 rpi loads Rust dynamic libraries in the host process. An extension uses the C application binary interface (ABI) exposed by `rpi-plugin-sdk` to register tools, commands, event handlers, model providers, and renderers. Native code has the host's OS privileges. Load only trusted libraries. Desktop panels use a separate [WorkrPi plugin API](/en/plugins/authoring#panel-call).

@@ -1,3 +1,7 @@
+---
+description: "WorkrPi plugins register panels, entry points and templates through a TAR containing plugin.json. Learn how installation, permissions and upgrades affect resources."
+---
+
 # WorkrPi Desktop Plugins
 
 Start with [Using desktop plugins](./usage.md) to check token usage, extract a JSON field, prepare a Git review, or ask the agent to open a panel.

@@ -1,3 +1,7 @@
+---
+description: "安装 blogs 写作包，调用 review 命令审阅 Markdown 文章，核对默认技能、按需技能和原生扩展。"
+---
+
 # blogs 博客写作包
 
 `blogs` 是一个用于博客写作、内容规划和审稿的 Agent 集合包。资源来自相邻 `blogs` 项目的固定提交（`36ac7055fd7489db2aae17d1e1fc41ddec51fd54`），沿用同一套写作和验收流程；`review` 入口把审稿指令接到原有写作路由和审稿方法。

@@ -1,3 +1,7 @@
+---
+description: "Reproduce rpi memory and concurrency measurements across terminal, Web and desktop clients using the same coding task. Check sampling limits and process scope."
+---
+
 # Entry Memory & Concurrency Benchmark Methodology
 
 This document describes how to benchmark rpi ecosystem entries (and comparison
@@ -123,3 +127,7 @@ inflated by Vulkan/X11/font file mappings and should not be read as heap usage.
 - The executable runner, fixtures, and result schema live in the main `pi-rust`
   repository under `scripts/bench-entries/`; historical reports and screenshots
   are archived in the `rpi-benchmarks` repository.
+
+## Related measurements {#host-comparison}
+
+To compare separate RPC processes with a shared host, see the [Host, Web and TUI benchmark materials](https://github.com/pi-rust/rpi-docs/tree/main/docs/rpi/host-web-tui-perf-optimization) (Chinese). The Linux measurements report cgroup memory and process-tree RSS separately. Compare runs that use the same metric and platform.

@@ -1,3 +1,8 @@
+---
+title: "rpi Native Extension Catalog and Installation"
+description: "Find rpi extensions by task, from terminal and Web access to MCP and code tools. Check release versions, install commands, platforms, sources and downloads."
+---
+
 # Extension Catalog
 
 This page is an overview of all **35 installable extensions** in the official `pi-rust/rpi-extension` catalog. Each extension name links to a detailed page (with full feature description, tools/parameters, installation and configuration, usage examples, limitations and security notes, source address, and crates.io and GitHub Release download counts); this page also summarizes versions, download counts, and source entry points.

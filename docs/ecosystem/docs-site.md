@@ -48,6 +48,14 @@ npm run docs:dev
 
 更新时同步调整 `docs/updates/index.md` 和 `docs/en/updates/index.md` 中的覆盖日期。构建后检查版本链接、仓库筛选和双语搜索。
 
+## 搜索收录与生成式搜索 {#search-visibility}
+
+生产构建生成[爬虫规则](https://rpi-docs.bigfisharc.cn/robots.txt)、[站点地图](https://rpi-docs.bigfisharc.cn/sitemap.xml)和[双语文档导读](https://rpi-docs.bigfisharc.cn/llms.txt)。导读帮助读者和检索工具找到公开文档。是否收录或引用由各搜索服务决定。
+
+- 开头直接说明页面解决的问题。需要定制摘要时填写 frontmatter 的 `description`，标题脱离上下文不易理解时补充 `title`。中英文文章使用相同的相对路径。
+- `docs/.vitepress/seo.mjs` 生成规范网址、`hreflang`、Open Graph 标签和 JSON-LD。目录用尾斜杠，普通页面用 `.html`。缺少译文的归档和报告不生成跨语言标记，切换语言时返回目标语言首页。草稿不进入生产构建，归档副本、跳转页和错误页标记为不索引，保留现有公开地址。
+- 调整导读范围时更新模块中的 `guideRoutes`。运行 `npm run docs:build` 后，用 `python3 scripts/check_seo.py` 检查静态页面、分享图片、站点地图和导读链接。发布流水线会在部署前执行这项离线检查。
+
 ## 自动发布
 
 推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：

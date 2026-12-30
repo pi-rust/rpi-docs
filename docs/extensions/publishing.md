@@ -1,3 +1,7 @@
+---
+description: "为 rpi 扩展构建各平台归档，编写 rpi-extension.json，核对 SHA-256、标签及 GitHub Release 发布顺序。"
+---
+
 # 扩展打包与发布
 
 这一页说明扩展如何构建跨平台预编译归档、编写 `rpi-extension.json` 清单、发布 GitHub Release，以及官方仓库的自动化发布流程。第三方扩展如何被官网目录收录，见 [如何收录](/ecosystem/submit)。

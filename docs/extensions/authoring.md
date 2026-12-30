@@ -1,3 +1,8 @@
+---
+title: "rpi Rust 原生扩展开发指南"
+description: "使用 rpi-plugin-sdk 注册工具、命令和事件处理器，理解 C ABI 与内存所有权，完成本地调试、测试和安装。"
+---
+
 # 扩展编写指南
 
 rpi 在本机进程中加载 Rust 动态库。扩展通过 `rpi-plugin-sdk` 提供的 C 二进制接口（ABI）注册工具、命令、事件处理器、模型供应商和渲染器。原生代码以宿主的系统权限运行，只加载可信来源。桌面面板使用另一套[WorkrPi 插件接口](/plugins/authoring#panel-call)。

@@ -1,3 +1,7 @@
+---
+description: "Use rpi-devflow for clarification, read-only planning, parallel delegation and verification. Check supported platforms, bundled extensions and session limitations."
+---
+
 # rpi-devflow Development Workflow
 
 `rpi-devflow` is a collaborative development Agent package. Drawing on OpenMatrix's interactive questioning, task dependencies, and acceptance stages, it organizes development work into four stages:

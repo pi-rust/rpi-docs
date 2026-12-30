@@ -1,3 +1,7 @@
+---
+description: "了解 rpi 官网如何发现和审核扩展、技能、桌面插件与 Agent Package，以及目录接口、发行清单和部署方式。"
+---
+
 # 官网与扩展市场（rpi-portal）
 
 `rpi-portal` 是 rpi 的官网和扩展市场，包含三个独立部分，共用一份目录数据：

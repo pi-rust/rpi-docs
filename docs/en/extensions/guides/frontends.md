@@ -1,3 +1,7 @@
+---
+description: "Compare rpi-tui, rpi-web, HTTP and ACP. Find launch options, browser workspace settings and client requirements."
+---
+
 # Interfaces, Services, and Remote Entry Points
 
 This group of extensions determines how you interact with rpi: terminal interfaces, live statistics, a browser workspace, and server and protocol entry points for other programs.

@@ -1,3 +1,7 @@
+---
+description: "用事件轨迹区分 rpi 会话、运行和回合，判断工具执行、重试、中止与最终结算，了解何时检查 RPC 的 agent_settled。"
+---
+
 # rpi 运行生命周期
 
 > 本页以 [rpi v1.4.0](https://github.com/bigfish1913/pi-rust/tree/v1.4.0) 的原生运行路径为准。示例和源码链接使用同一版本。终端、RPC 客户端和扩展看到的事件范围不同。

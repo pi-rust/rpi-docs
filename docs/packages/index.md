@@ -1,3 +1,8 @@
+---
+title: "Agent Package 安装、运行与管理"
+description: "Agent Package 将常驻指令、技能、提示词命令和可选扩展打成 ZIP。了解如何安装发行版、导入本地包并在 rpi 或 WorkrPi 中使用。"
+---
+
 # Agent Packages
 
 Agent Package 是一个独立发布的完整 Agent：把常驻指令（instructions）、技能（Skills）、提示词命令（commands）和可选的预构建原生扩展打成一个 ZIP。安装后，宿主从包中读取这些资源；会话按包名、版本和工作目录保存。启动时的当前目录就是工作区。

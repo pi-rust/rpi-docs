@@ -1,3 +1,7 @@
+---
+description: "Check WorkrPi desktop and Android updates, configure mirrors and proxies, and troubleshoot downloads, signature checks and platform compatibility."
+---
+
 # Updates, Download Sources, and FAQ
 
 ## App updates

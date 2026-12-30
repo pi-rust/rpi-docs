@@ -1,3 +1,7 @@
+---
+description: "Write a WorkrPi plugin.json manifest, declare desktop entries, permissions and dependencies, then package and test a TAR locally."
+---
+
 # WorkrPi Plugin Authoring and Release
 
 WorkrPi plugins are uncompressed POSIX ustar TAR archives. The archive root must contain a JSON manifest `plugin.json`, which can include:

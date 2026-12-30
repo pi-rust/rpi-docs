@@ -1,3 +1,7 @@
+---
+description: "编写 WorkrPi 插件清单 plugin.json，声明桌面入口、面板权限与原生依赖，打包 TAR 并在本机验证。"
+---
+
 # WorkrPi 插件编写与发布
 
 WorkrPi 插件是一份未压缩的 POSIX ustar TAR 归档。归档根目录必须有 JSON 清单 `plugin.json`，可以包含：

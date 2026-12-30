@@ -1,3 +1,8 @@
+---
+title: "Install, Run and Manage Agent Packages"
+description: "An Agent Package bundles instructions, skills, prompt commands and optional extensions in a ZIP. Install a release or import a local package for rpi or WorkrPi."
+---
+
 # Agent Packages
 
 An Agent Package is a complete, independently released Agent: it bundles persistent instructions, Skills, prompt commands, and optional prebuilt native extensions into a single ZIP. After installation, the host reads these resources from the package; sessions are stored keyed by package name, version, and working directory. The current directory at startup is the workspace.

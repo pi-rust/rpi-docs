@@ -1,3 +1,8 @@
+---
+title: "rpi 技能安装与使用"
+description: "用 SKILL.md 组织操作步骤和参考资料。按名称安装单个技能，从本地目录或领域 ZIP 导入，并在 rpi 会话中调用。"
+---
+
 # 技能（Skills）
 
 `rpi-skills` 是面向 pi-rust 的官方技能仓库。技能是按用途组织的 `SKILL.md` 与参考资料；Agent 可以在需要时自动发现并读取，也可以用 `/skill:名称` 显式调用。仓库按业务域（zone）由流水线打包成 ZIP 发布，并通过 `index.json` 记录版本、校验值和技能归属。

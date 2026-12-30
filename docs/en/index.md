@@ -1,9 +1,12 @@
 ---
+title: "rpi Docs – Rust Coding Agent, SDK and WorkrPi"
+description: "Install rpi, configure a model, embed a coding agent with the Rust SDK, build native extensions and connect WorkrPi across desktop and mobile devices."
+titleTemplate: false
 layout: home
 hero:
   name: '<img src="/logo.png" alt="" class="hero-logo">rpi Docs'
-  text: Put Agents Truly into Your Workflow
-  tagline: "A library-first Rust Agent runtime: core libraries, extensions, skills, prompts, Packages, plugins, and complete Agents."
+  text: Build coding agents in Rust
+  tagline: "rpi is a library-first Rust agent runtime. Use it in a terminal, embed it with the SDK, or continue a WorkrPi desktop session on your phone."
   actions:
     - theme: brand
       text: Read rpi
@@ -233,3 +236,21 @@ Start from the [WorkrPi Overview](/en/workrpi/) or [Installation & Your First Co
 - **Common extensions**: [rpi-tui](/en/extensions/packages/rpi-tui) · [rpi-web](/en/extensions/packages/rpi-web) · [rpi-mcp-adapter](/en/extensions/packages/rpi-mcp-adapter) · [rpi-subagents](/en/extensions/packages/rpi-subagents) · [rpi-im-message](/en/extensions/packages/rpi-im-message)
 - **Installing resources**: [rpi Resource Management](/en/rpi/resources) · [WorkrPi Resource Center](/en/workrpi/desktop/resources)
 - **Publishing and submission**: [Packaging Extensions](/en/extensions/publishing) · [Packaging Packages](/en/packages/authoring) · [Publishing Plugins](/en/plugins/authoring) · [Submit to the Official Catalog](/en/ecosystem/submit)
+
+## Common questions about rpi and WorkrPi {#faq}
+
+### Do I need WorkrPi to use rpi in a terminal? {#terminal-or-desktop}
+
+You can run rpi on its own. [Install rpi](/en/rpi/getting-started), configure a model and run `rpi` in your project directory. [WorkrPi Desktop](/en/workrpi/) gives you a graphical Git review workflow and lets you continue the conversation from a phone.
+
+### Should I build a skill, an extension or a plugin? {#choose-a-resource}
+
+Put instructions and reference material in [SKILL.md](/en/skills/authoring). Build a [native rpi extension](/en/extensions/first-tool) to expose a tool to the model. Use a [WorkrPi desktop plugin](/en/plugins/authoring) for buttons, templates or interactive panels. An [Agent Package](/en/packages/authoring) can distribute instructions, skills and optional extensions together.
+
+### Where do commands run when I connect remotely? {#execution-node}
+
+Commands run on the node hosting the project. For terminal access, run the `rpi-server` extension on the development machine and use [rpi --connect](/en/extensions/guides/remote#quick-start) on the client. WorkrPi uses [Collaboration](/en/workrpi/desktop/collaboration#connect) to connect to a project node. Verify the node and project path before making changes.
+
+### How can I verify a tool call? {#verify-tool-call}
+
+Look for `tool_execution_end` in the JSON event stream. Check the tool name, `isError` and returned `details`. The final `completed` status only confirms that the run finished. See the [offline comparison](/en/blog/posts/tool-events) and [run outcomes](/en/rpi/lifecycle#wire).

@@ -1,3 +1,7 @@
+---
+description: "Follow an rpi session through turns, tool calls, retries and cancellation. Learn when to wait for agent_settled in an RPC client."
+---
+
 # The rpi runtime lifecycle
 
 > This reference follows native execution in [rpi v1.4.0](https://github.com/bigfish1913/pi-rust/tree/v1.4.0). Examples and source links target that version. Terminals, RPC clients, and plugins observe different event sets.

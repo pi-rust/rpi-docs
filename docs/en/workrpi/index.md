@@ -1,3 +1,8 @@
+---
+title: "WorkrPi Desktop Workspace and Mobile Clients"
+description: "Use WorkrPi on macOS, Windows or Linux to manage projects and agent sessions, review Git changes and reconnect from a phone or another computer."
+---
+
 # WorkrPi
 
 WorkrPi is the desktop workspace and mobile client for rpi. It brings projects, agent sessions, file and Git changes, an embedded browser, resource installation, and collaboration together in one interface; agents and task execution are always handled by the rpi node.

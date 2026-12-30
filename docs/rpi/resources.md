@@ -1,3 +1,8 @@
+---
+title: "rpi 资源安装与会话管理"
+description: "安装、导入或移除 rpi 原生扩展、技能和 Agent Package。区分项目与全局作用域，检查会话实际加载的资源。"
+---
+
 # 资源管理
 
 rpi 中的资源包括扩展（Extension）、Agent Package、技能（Skill）、提示词模板和主题。这一页说明如何安装、导入、更新和移除它们。

@@ -1,3 +1,7 @@
+---
+description: "编写 rpi-package.json，组织技能和提示词，锁定可选扩展，构建 ZIP 并用发行清单验证安装。"
+---
+
 # Agent Package 打包与发布
 
 `rpi-package` 仓库中每个 `packages/<name>/` 是一个独立发布的 Agent。本页说明包清单、资源布局、构建脚本、发行清单与镜像发布流程。

@@ -1,3 +1,7 @@
+---
+description: "在 rpi 中连接或发布 MCP 服务，配置供应商、即时消息、语音、Office、Langfuse 和 A2A 等扩展。"
+---
+
 # 模型、消息与平台集成
 
 ## rpi-mcp-adapter

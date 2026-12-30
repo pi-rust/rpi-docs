@@ -1,3 +1,7 @@
+---
+description: "Learn how the rpi marketplace discovers and reviews extensions, skills, desktop plugins and Agent Packages, including its catalog API and release manifests."
+---
+
 # Official Website and Extension Marketplace (rpi-portal)
 
 `rpi-portal` is rpi's official website and extension marketplace. It consists of three independent parts that share one catalog dataset:

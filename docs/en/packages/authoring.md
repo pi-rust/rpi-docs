@@ -1,3 +1,7 @@
+---
+description: "Write rpi-package.json, organize skills and prompts, pin optional native extensions, build the ZIP and verify installation from a release manifest."
+---
+
 # Agent Package Packaging and Publishing
 
 Each `packages/<name>/` in the `rpi-package` repository is an independently released Agent. This page explains the package manifest, resource layout, build script, release manifest, and mirror publishing workflow.

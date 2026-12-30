@@ -1,9 +1,12 @@
 ---
+title: "rpi 文档｜Rust 编程智能体、SDK 与 WorkrPi"
+description: "从安装 rpi、配置模型和运行终端会话开始，学习使用 Rust SDK、原生扩展、技能与 Agent Package，并用 WorkrPi 在电脑和手机上接续项目。"
+titleTemplate: false
 layout: home
 hero:
   name: '<img src="/logo.png" alt="" class="hero-logo">rpi 文档'
-  text: 让 Agent 真正进入工作流
-  tagline: 库优先的 Rust Agent 运行时：核心库、扩展、技能、提示词、Package、插件与完整 Agent。
+  text: 用 Rust 构建编程智能体
+  tagline: rpi 是库优先的 Rust 编程智能体运行时。你可以直接使用终端工具，通过 SDK 嵌入应用，或用 WorkrPi 在桌面和手机间接续会话。
   actions:
     - theme: brand
       text: 阅读 rpi
@@ -233,3 +236,21 @@ WorkrPi 把 rpi 带进图形工作台：
 - **常用扩展**：[rpi-tui](/extensions/packages/rpi-tui) · [rpi-web](/extensions/packages/rpi-web) · [rpi-mcp-adapter](/extensions/packages/rpi-mcp-adapter) · [rpi-subagents](/extensions/packages/rpi-subagents) · [rpi-im-message](/extensions/packages/rpi-im-message)
 - **安装资源**：[rpi 资源管理](/rpi/resources) · [WorkrPi 资源中心](/workrpi/desktop/resources)
 - **发布与收录**：[扩展打包](/extensions/publishing) · [Package 打包](/packages/authoring) · [插件发布](/plugins/authoring) · [提交到官网目录](/ecosystem/submit)
+
+## 使用 rpi 和 WorkrPi 的常见问题 {#faq}
+
+### 在终端使用 rpi，必须安装 WorkrPi 吗？ {#terminal-or-desktop}
+
+可以单独使用 rpi。[安装 rpi](/rpi/getting-started) 并配置模型后，在项目目录运行 `rpi` 即可开始会话。需要图形化审阅 Git 改动或从手机继续对话时，可以用 [WorkrPi 桌面工作台](/workrpi/)。
+
+### 给 Agent 增加能力，应该用技能、扩展还是插件？ {#choose-a-resource}
+
+把操作步骤和参考资料写成 [SKILL.md](/skills/authoring)。要让模型调用新工具，编写 [rpi 原生扩展](/extensions/first-tool)。要在 WorkrPi 中增加按钮、模板或交互面板，编写[桌面插件](/plugins/authoring)。需要一起分发指令、技能和可选扩展时，用 [Agent Package](/packages/authoring)。
+
+### 远程操作项目时，命令在哪台电脑执行？ {#execution-node}
+
+命令在项目所在的执行节点上运行。终端用户在开发机运行 `rpi-server` 扩展，在客户端用 [rpi --connect](/extensions/guides/remote#quick-start)。WorkrPi 用户通过[工作协同](/workrpi/desktop/collaboration#connect)连接项目节点。操作前先核对节点和项目路径。
+
+### 怎样确认 Agent 真的调用了工具？ {#verify-tool-call}
+
+在 JSON 事件流里查找 `tool_execution_end`，核对工具名、`isError` 和返回的 `details`。最终状态 `completed` 只说明运行已完成。参见[离线对照实验](/blog/posts/tool-events)和[运行结算说明](/rpi/lifecycle#wire)。

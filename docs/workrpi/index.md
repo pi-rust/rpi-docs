@@ -1,3 +1,8 @@
+---
+title: "WorkrPi 桌面工作台与移动客户端"
+description: "在 macOS、Windows 和 Linux 上用 WorkrPi 管理项目与 Agent 会话、查看 Git 差异，通过手机或另一台电脑连接同一节点。"
+---
+
 # WorkrPi
 
 WorkrPi 是 rpi 的桌面工作台和移动客户端。它把项目、Agent 会话、文件与 Git 变更、内嵌浏览器、资源安装和工作协同放在同一个界面里；Agent 与任务执行始终由 rpi 节点负责。

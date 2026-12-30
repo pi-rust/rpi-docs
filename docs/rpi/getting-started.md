@@ -1,3 +1,8 @@
+---
+title: "安装 rpi 与首次运行"
+description: "在 macOS、Linux 或 Windows 上通过 Homebrew、Scoop、npm、Cargo 或预编译脚本安装 rpi，检查版本、配置模型并启动第一次会话。"
+---
+
 # 安装与第一次运行
 
 ## 安装 rpi

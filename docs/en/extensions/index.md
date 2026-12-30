@@ -1,3 +1,7 @@
+---
+description: "Learn how rpi loads native Rust extensions through a C ABI. Compare installation sources, platform support, permissions and extension capabilities."
+---
+
 # rpi Extensions
 
 An rpi extension is a native Rust dynamic library (`cdylib`). The rpi host loads it through the C ABI defined by `rpi-plugin-sdk`. It can register tools, slash commands, model providers, UI components, event handlers or services. Session resource settings and tool policy determine what the model can use. For WorkrPi panels and toolbar entries, see [desktop plugins](/en/plugins/).

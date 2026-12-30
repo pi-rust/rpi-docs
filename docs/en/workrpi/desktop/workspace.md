@@ -1,3 +1,7 @@
+---
+description: "Navigate WorkrPi projects, sessions and tabs. Manage drafts, attachments, queued messages, approvals, notifications and background operation."
+---
+
 # Desktop Workspace
 
 This page covers the parts of WorkrPi Desktop you use most often day to day: projects and nodes, sessions, tabs, search, drafts and queues, approvals, notifications, and background operation.

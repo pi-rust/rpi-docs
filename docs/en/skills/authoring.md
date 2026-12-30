@@ -1,3 +1,7 @@
+---
+description: "Create a skill directory with SKILL.md, write its name and description, test locally and publish a verified skill bundle."
+---
+
 # Authoring and Releasing Skills
 
 ## Adding a Skill

@@ -1,3 +1,8 @@
+---
+title: "WorkrPi Desktop Plugin Catalog"
+description: "Find WorkrPi plugins for Git reviews, project tests, token usage and scheduled jobs. Compare entry points, permissions and dependencies."
+---
+
 # Plugin Catalog
 
 Start with [Using desktop plugins](./usage.md) to check token usage, extract a JSON field, prepare a Git review, or ask the agent to open a panel.

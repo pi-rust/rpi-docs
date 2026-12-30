@@ -1,3 +1,8 @@
+---
+title: "Configure rpi Models, Credentials and Projects"
+description: "Find rpi configuration files, set provider credentials, add custom model endpoints and check which project, global and environment settings apply."
+---
+
 # Configuration and Models
 
 ## Configuration File Locations

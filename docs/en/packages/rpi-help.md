@@ -1,3 +1,7 @@
+---
+description: "Install the rpi-help assistant and use its offline references and commands to look up rpi, SDK, extension and WorkrPi workflows."
+---
+
 # rpi-help Ecosystem Help Assistant
 
 `rpi-help` answers questions about using, developing, publishing, and troubleshooting the rpi ecosystem:

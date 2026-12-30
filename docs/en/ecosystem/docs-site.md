@@ -48,6 +48,14 @@ Both languages of [Recent Updates](/en/updates/) share `docs/.vitepress/updates.
 
 Update the coverage dates in `docs/updates/index.md` and `docs/en/updates/index.md`. Check the source links, repository filters and search in both languages after building.
 
+## Search visibility and AI discovery {#search-visibility}
+
+The production build generates [robots.txt](https://rpi-docs.bigfisharc.cn/robots.txt), a [sitemap](https://rpi-docs.bigfisharc.cn/sitemap.xml) and a bilingual [llms.txt guide](https://rpi-docs.bigfisharc.cn/llms.txt). The guide directs readers and retrieval tools to public documentation. Indexing and citation depend on each service.
+
+- Write a clear first paragraph. Use `description` in frontmatter for a more specific summary, and `title` if the heading needs context in search results. Keep the same article path across languages.
+- `docs/.vitepress/seo.mjs` generates canonical URLs, `hreflang`, Open Graph tags and JSON-LD. Directory URLs end in `/` and regular pages use `.html`. Untranslated archives and reports omit alternate language tags. Their language switch opens the other locale’s homepage. Drafts stay out of production. Archived copies, redirects and the error page are excluded from indexing. Existing public URLs stay available.
+- To change the guide selection, edit `guideRoutes` in that module. After `npm run docs:build`, run `python3 scripts/check_seo.py` to validate the generated HTML, image references, sitemap and guide links. The workflow runs this offline check before publishing.
+
 ## Automatic Deployment
 
 After pushing to `main` or merging a PR into `main`, GitHub Actions runs `.github/workflows/deploy.yml`:

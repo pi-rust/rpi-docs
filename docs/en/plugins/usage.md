@@ -1,3 +1,7 @@
+---
+description: "Install and authorize WorkrPi plugins, open the usage panel, extract JSON fields, draft Git reviews and verify tools loaded in a session."
+---
+
 # Using desktop plugins
 
 **For usage reports, click the chart icon on the left. To inspect project files, expand a local project. To use bundled tools with an agent, check what the current session loaded.** Desktop entries, panel permissions, and session resources control different parts of the experience.

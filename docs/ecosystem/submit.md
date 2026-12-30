@@ -1,3 +1,7 @@
+---
+description: "为 rpi 扩展、技能、Agent Package 或 WorkrPi 插件准备清单与发行包，执行预检、提交审核并确认是否已公开上架。"
+---
+
 # 如何收录
 
 官网扩展目录（[rpi.bigfisharc.cn](https://rpi.bigfisharc.cn/)）收录四类资源：Rust 扩展（`extension`）、领域技能包（`skills`）、WorkrPi 桌面插件（`plugin`）和 Agent 集合包（`package`）。
