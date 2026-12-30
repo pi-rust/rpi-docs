@@ -273,6 +273,11 @@ html {
 }
 
 @media (max-width: 959px) {
+  /* A closing sidebar can still cover the header during its slide animation. */
+  .VPSidebar:not(.open) {
+    pointer-events: none;
+  }
+
   :root {
     --vp-layout-max-width: 100%;
     --vp-content-width: 100%;
