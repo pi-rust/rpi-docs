@@ -37,14 +37,25 @@
   filter: invert(1);
 }
 
-.VPNavBar .container,
-.VPNavBar .title,
-.VPNavBar .content {
+/* Reserve space for classic scrollbars when switching between short and long pages. */
+html {
+  scrollbar-gutter: stable;
+}
+
+.VPNavBar .container {
   max-width: none;
 }
 
-.VPNavBar .content {
-  gap: 20px;
+/* Match VitePress's sidebar header even on home, updates and blog routes. */
+@media (min-width: 960px) {
+  .VPNavBar:not(.has-sidebar) .wrapper {
+    padding-left: max(32px, calc((100% - var(--vp-layout-max-width)) / 2 + 32px));
+    padding-right: max(32px, calc((100vw - var(--vp-layout-max-width)) / 2 + 32px));
+  }
+
+  .VPNavBar:not(.has-sidebar) .container > .title {
+    width: calc(var(--vp-sidebar-width) - 32px);
+  }
 }
 
 .VPDoc .content-container {
@@ -201,7 +212,6 @@
     max-width: 78ch;
   }
 
-  .VPNavBar:not(.has-sidebar) .container,
   .VPHome .VPHero .container,
   .VPHome .VPFeatures .container {
     max-width: var(--docs-home-width);
