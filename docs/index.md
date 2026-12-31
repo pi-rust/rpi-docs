@@ -17,6 +17,9 @@ hero:
     - theme: alt
       text: 如何收录
       link: /ecosystem/submit
+    - theme: alt
+      text: 捐赠
+      link: '#donations'
 features:
   - icon: ⌨️
     title: rpi
@@ -64,6 +67,10 @@ features:
     link: /blog/
     linkText: 阅读博客
 ---
+
+<script setup>
+import Donations from './.vitepress/theme/Donations.vue'
+</script>
 
 ## 库优先（Library-first）：核心是什么？
 
@@ -243,3 +250,7 @@ WorkrPi 把 rpi 带进图形工作台：
 ### 怎样确认 Agent 真的调用了工具？ {#verify-tool-call}
 
 在 JSON 事件流里查找 `tool_execution_end`，核对工具名、`isError` 和返回的 `details`。最终状态 `completed` 只说明运行已完成。参见[离线对照实验](/blog/posts/tool-events)和[运行结算说明](/rpi/lifecycle#wire)。
+
+## 捐赠与致谢 {#donations}
+
+<Donations />

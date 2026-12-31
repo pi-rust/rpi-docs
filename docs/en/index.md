@@ -17,6 +17,9 @@ hero:
     - theme: alt
       text: How to Submit
       link: /en/ecosystem/submit
+    - theme: alt
+      text: Donate
+      link: '#donations'
 features:
   - icon: ⌨️
     title: rpi
@@ -64,6 +67,10 @@ features:
     link: /en/blog/
     linkText: Read the blog
 ---
+
+<script setup>
+import Donations from '../.vitepress/theme/Donations.vue'
+</script>
 
 ## Library-first: What Is the Core?
 
@@ -243,3 +250,7 @@ Commands run on the node hosting the project. For terminal access, run the `rpi-
 ### How can I verify a tool call? {#verify-tool-call}
 
 Look for `tool_execution_end` in the JSON event stream. Check the tool name, `isError` and returned `details`. The final `completed` status only confirms that the run finished. See the [offline comparison](/en/blog/posts/tool-events) and [run outcomes](/en/rpi/lifecycle#wire).
+
+## Donations and Thanks {#donations}
+
+<Donations />
