@@ -95,6 +95,10 @@ html {
   border-radius: 12px;
 }
 
+/* Keep crate identifiers intact while allowing dependency lists to wrap. */
+.sdk-page .VPDoc .vp-doc table { white-space: normal; }
+.sdk-page .vp-doc td code { white-space: nowrap; }
+
 .VPDoc .vp-doc blockquote {
   border-left-color: var(--vp-c-brand-2);
   background: var(--vp-c-brand-soft);

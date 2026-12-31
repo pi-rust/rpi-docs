@@ -103,7 +103,7 @@ features:
 **rpi** 是一个用 Rust 编写的 coding-agent 运行时，也是一个开箱即用的终端编程 Agent。它把模型供应商适配、可中断恢复的 Agent 循环、工具执行、会话持久化、上下文压缩、终端界面和稳定的插件 ABI 拆成可以独立使用的 Rust 层。
 
 - **终端里直接用**：在项目目录运行 `rpi`，让它读代码、改文件、执行命令、规划任务、安装扩展。
-- **嵌入自己的程序**：依赖 `rpi-agent`、`rpi-ai`、`rpi-tools`，在自己的 Rust 应用里构建 Agent。
+- **嵌入自己的程序**：用 `rpi-agent` 和 `rpi-ai` 构建 Agent，按需接入 `rpi-tools`。
 - **编写原生扩展**：使用 `rpi-plugin-sdk` 开发 `cdylib`，为加载它的宿主注册工具、命令、Provider 或服务入口。
 - **组合成完整 Agent**：把指令、技能、命令与扩展打包为 Agent Package，或在 WorkrPi 桌面中日常使用。
 - **接入现有工具链**：MCP 客户端/服务端、ACP（Zed、Open WebUI）、HTTP/SSE API、RPC 服务、飞书/企业微信机器人、A2A、Langfuse 等。
@@ -144,7 +144,7 @@ features:
 | 目标 | 依赖 | 入口 |
 | --- | --- | --- |
 | 直接使用终端 Agent | 安装 `rpi` 可执行文件 | `rpi` |
-| 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai` + `rpi-tools`（+ `rpi-harness`） | `AgentBuilder` / 事件订阅 |
+| 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai`（按需加 `rpi-tools` 或 `rpi-harness`） | `AgentBuilder` / 事件订阅 |
 | 编写跨会话复用的扩展 | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
 三者共享同一套实现：先在嵌入的 Agent 中调试工具，再把同一份代码打包成 `cdylib` 供全局 `rpi` 加载。
@@ -173,18 +173,7 @@ rpi -p "总结这个项目的目录结构"
 
 ## 架构分层
 
-rpi 采用分层 crate 架构，依赖方向单一，核心库保持轻盈：
-
-| 层 | Crate | 职责 |
-| --- | --- | --- |
-| 遥测 | `rpi-telemetry` | 追踪与诊断基础 |
-| 模型接入 | `rpi-ai` | Provider 抽象、模型定义、消息与流式事件 |
-| Agent 循环 | `rpi-agent` | Agent、工具调用、事件、取消与结算 |
-| 工具与执行 | `rpi-tools` | `read`/`write`/`edit`/`bash` 与 `ExecutionEnv` 隔离 |
-| 运行时编排 | `rpi-harness` | 会话、压缩、技能、上下文文件与资源管理 |
-| 插件边界 | `rpi-plugin-sdk` / `rpi-extensions` | 稳定 ABI 与动态库加载 |
-| 终端界面 | `rpi-tui` | 终端前端（也可替换为内置界面或控制台） |
-| 入口 | `rpi-cli` | `rpi` 命令、模式分发与 `--connect` 终端客户端 |
+<!-- @include: @/rpi/index.md#crates -->
 
 在此之上，生态项目分别负责：
 

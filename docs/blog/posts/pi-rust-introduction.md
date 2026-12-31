@@ -68,7 +68,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 ![rpi crate 结构](/images/blog/intro/crates.svg)
 
-*主仓 crate 分层：运行时、SDK、CLI 与 UI 能力围绕同一套核心组织。*
+*图为 v1.4.0 快照，箭头从依赖项指向使用它的 crate。v1.6.0 已将 `rpi-telemetry` 独立出来，详见 [SDK 直接依赖表](/rpi/sdk#dependencies)。*
 
 ### 插件 ABI 与事件流
 

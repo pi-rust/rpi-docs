@@ -1,4 +1,5 @@
 ---
+pageClass: sdk-page
 title: "用 Rust SDK 嵌入 rpi Agent"
 description: "使用 rpi-agent、rpi-ai 和 rpi-harness 构建 Rust 智能体，订阅运行事件，接入工具，并用离线 Provider 验证会话和持久化结果。"
 ---
@@ -9,30 +10,58 @@ rpi 是 library-first 的 Agent 运行时。你可以只依赖需要的 crate，
 
 ## Crate 地图
 
-| Crate | 作用 |
-| --- | --- |
-| `rpi-ai` | Provider 抽象、模型定义与消息类型 |
-| `rpi-agent` | Agent 循环、事件、工具调用与运行控制 |
-| `rpi-tools` | 内置工具：`read`、`write`、`edit`、`bash` 与执行环境 |
-| `rpi-harness` | 会话、压缩、技能、上下文文件和资源管理 |
-| `rpi-plugin-sdk` | 稳定插件 ABI，用于编写 `cdylib` 扩展 |
-| `rpi-extensions` | 动态加载扩展 |
-| `rpi-tui` | 终端界面 |
-| `rpi-cli` | `rpi` 命令行二进制 |
-| `rpi-telemetry` | 遥测与追踪支持 |
+以下按 [pi-rust v1.6.0 工作区清单](https://github.com/bigfish1913/pi-rust/blob/v1.6.0/Cargo.toml)列出 `crates/` 下的 **11 个产品 crate**。`examples/` 下的 4 个示例包另计。编译 v1.6.0 需要 Rust 1.101 或更新版本。[下方事件示例](#agent-events)仍使用 v1.4.0 和 Rust 1.88+。
 
-依赖顺序（发布时也按此顺序）：
+**从哪里开始？** 在自己的进程中运行 Agent，先选 `rpi-agent` 和 `rpi-ai`。需要内置文件和命令工具再加 `rpi-tools`，需要持久化会话和压缩再选 `rpi-harness`。编写动态库扩展从 `rpi-plugin-sdk` 开始。
+
+### 直接依赖怎么读 {#dependencies}
+
+按 Cargo 依赖树从上往下读。每一级缩进表示上一层直接依赖这一层。例如，模型配置由 `rpi-runtime` 解析，会话日志由 `rpi-harness` 通过 `rpi-durable` 写入。
 
 ```text
-rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness →
-rpi-plugin-sdk → rpi-extensions → rpi-tui → rpi-cli
+rpi-cli
+├── rpi-runtime
+│   └── rpi-ai
+├── rpi-harness
+│   ├── rpi-durable
+│   └── rpi-tools
+│       ├── rpi-agent
+│       │   └── rpi-ai
+│       └── rpi-plugin-sdk
+├── rpi-extensions
+│   ├── rpi-agent
+│   ├── rpi-ai
+│   └── rpi-plugin-sdk
+└── rpi-tui
 ```
 
-Rust API 文档：
+上图节选了部分依赖路径。下表只列各 `Cargo.toml` 声明的工作区内直接依赖，合并不同平台的同名条目，排除第三方、构建和开发依赖。“—” 表示未直接依赖其他产品 crate。点击名称查看该版本的 Rust API。
 
-- <https://docs.rs/rpi-agent>
-- <https://docs.rs/rpi-ai>
-- <https://docs.rs/rpi-plugin-sdk>
+| Crate 与 API | 职责 | 直接依赖的产品 crate |
+| --- | --- | --- |
+| [`rpi-ai`](https://docs.rs/rpi-ai/1.6.0/rpi_ai/) | 模型、消息、流式事件、`Provider` 接口和协议适配 | — |
+| [`rpi-runtime`](https://docs.rs/rpi-runtime/1.6.0/rpi_runtime/) | 模型目录、凭据解析、模型选择与执行绑定 | `rpi-ai` |
+| [`rpi-agent`](https://docs.rs/rpi-agent/1.6.0/rpi_agent/) | Agent 循环、`AgentTool` 接口、事件、队列与取消 | `rpi-ai` |
+| [`rpi-tools`](https://docs.rs/rpi-tools/1.6.0/rpi_tools/) | 内置读写、编辑和命令工具，执行环境 `ExecutionEnv` | `rpi-agent`、`rpi-ai`、`rpi-plugin-sdk` |
+| [`rpi-durable`](https://docs.rs/rpi-durable/1.6.0/rpi_durable/) | 检查点校验、进度投影、日志写入与存储 | — |
+| [`rpi-harness`](https://docs.rs/rpi-harness/1.6.0/rpi_harness/) | `AgentHarness`、会话树、压缩、运行恢复与结算 | `rpi-agent`、`rpi-ai`、`rpi-durable`、`rpi-tools` |
+| [`rpi-plugin-sdk`](https://docs.rs/rpi-plugin-sdk/1.6.0/rpi_plugin_sdk/) | 原生扩展的 C ABI、注册接口与可选开发辅助功能 | `rpi-ai`（仅 `provider`） |
+| [`rpi-extensions`](https://docs.rs/rpi-extensions/1.6.0/rpi_extensions/) | 宿主侧动态库加载与工具、事件的跨 ABI 桥接 | `rpi-agent`、`rpi-ai`、`rpi-plugin-sdk` |
+| [`rpi-tui`](https://docs.rs/rpi-tui/1.6.0/rpi_tui/) | 终端组件库，提供编辑器、布局和对话渲染 | — |
+| [`rpi-cli`](https://docs.rs/rpi-cli/1.6.0/rpi_cli/) | 组装宿主，提供 `rpi` 可执行文件、终端与 RPC 等运行模式 | `rpi-agent`、`rpi-ai`、`rpi-extensions`、`rpi-harness`、`rpi-plugin-sdk`、`rpi-runtime`、`rpi-tools`、`rpi-tui` |
+| [`rpi-telemetry`](https://docs.rs/rpi-telemetry/1.6.0/rpi_telemetry/) | 独立的 span 和事件接口，默认实现为空操作 | — |
+
+### 容易混淆的边界 {#boundaries}
+
+- **模型与会话**　`rpi-runtime` 负责解析宿主提供的配置与凭据。`rpi-harness` 组织会话，通过 `rpi-durable` 写入日志。`rpi-cli` 直接依赖 8 个产品 crate，经 `rpi-harness` 间接引入 `rpi-durable`。`rpi-harness` 的 `durable-sqlite` 特性会启用 `rpi-durable/sqlite`，默认不开启。
+- **扩展与宿主**　`rpi-plugin-sdk` 默认启用 `json`，只有 `provider` 特性会引入 `rpi-ai` 并启用其 `providers` 特性。`rpi-tools` 复用 SDK 的环境变量名，Windows 下还启用 `process`。`rpi-extensions` 在宿主侧加载扩展，与 `rpi-harness` 之间没有直接依赖。
+- **终端与遥测**　工作区的 `rpi-tui` 是组件库。[同名终端前端扩展](/extensions/packages/rpi-tui) 在独立仓库发布。v1.6.0 的 `rpi-telemetry` 是独立库，其余 10 个产品 crate 均未直接依赖它。v1.4.0 的 `rpi-ai`、`rpi-agent`、`rpi-harness` 和 `rpi-cli` 则有这项依赖。
+
+要复核上表，在对应标签的 `pi-rust` 仓库根目录执行以下命令，查看 `packages[].dependencies` 的 `name`、`kind`、`optional` 和 `target`。发布次序另见 [`release-helper.rs` 的 `RELEASE_CRATES`](https://github.com/bigfish1913/pi-rust/blob/v1.6.0/release-helper.rs#L8-L20)。
+
+```sh
+cargo metadata --locked --no-deps --format-version 1
+```
 
 ## 最小 Agent 与事件订阅 {#agent-events}
 

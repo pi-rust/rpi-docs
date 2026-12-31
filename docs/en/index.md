@@ -103,7 +103,7 @@ To reuse a set of instructions, skills and tool settings, choose an [Agent Packa
 **rpi** is a coding-agent runtime written in Rust and an out-of-the-box terminal coding Agent. It splits model-provider adaptation, an Agent loop that can be interrupted and resumed, tool execution, session persistence, context compaction, the terminal UI, and a stable plugin ABI into independently usable Rust layers.
 
 - **Use it directly in the terminal**: Run `rpi` in a project directory and have it read code, edit files, run commands, plan tasks, and install extensions.
-- **Embed it in your own program**: Depend on `rpi-agent`, `rpi-ai`, and `rpi-tools` to build an Agent in your own Rust application.
+- **Embed it in your own program**: Build an Agent with `rpi-agent` and `rpi-ai`. Add `rpi-tools` for built-in tools.
 - **Write native extensions**: Use `rpi-plugin-sdk` to build a `cdylib` that registers tools, commands, providers or services with the host that loads it.
 - **Compose a complete Agent**: Package instructions, skills, commands, and extensions as an Agent Package, or use it daily in the WorkrPi desktop app.
 - **Integrate with existing toolchains**: MCP client/server, ACP (Zed, Open WebUI), HTTP/SSE API, RPC service, Feishu/WeCom bots, A2A, Langfuse, and more.
@@ -144,7 +144,7 @@ To reuse a set of instructions, skills and tool settings, choose an [Agent Packa
 | Goal | Dependencies | Entry point |
 | --- | --- | --- |
 | Use the terminal Agent directly | Install the `rpi` executable | `rpi` |
-| Embed an Agent in your own process | `rpi-agent` + `rpi-ai` + `rpi-tools` (+ `rpi-harness`) | `AgentBuilder` / event subscription |
+| Embed an Agent in your own process | `rpi-agent` + `rpi-ai` (add `rpi-tools` or `rpi-harness` as needed) | `AgentBuilder` / event subscription |
 | Write extensions reused across sessions | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
 All three share the same implementation: debug tools in an embedded Agent first, then package the same code as a `cdylib` for the global `rpi` to load.
@@ -173,18 +173,7 @@ Use `rpi --mode json -p "List the project's risks"` for a JSON event stream. For
 
 ## Architecture Layers
 
-rpi uses a layered crate architecture with a single dependency direction, keeping the core libraries lightweight:
-
-| Layer | Crate | Responsibility |
-| --- | --- | --- |
-| Telemetry | `rpi-telemetry` | Tracing and diagnostics foundation |
-| Model access | `rpi-ai` | Provider abstraction, model definitions, messages, and streaming events |
-| Agent loop | `rpi-agent` | Agent, tool calls, events, cancellation, and settlement |
-| Tools and execution | `rpi-tools` | `read`/`write`/`edit`/`bash` and `ExecutionEnv` isolation |
-| Runtime orchestration | `rpi-harness` | Sessions, compaction, skills, context files, and resource management |
-| Plugin boundary | `rpi-plugin-sdk` / `rpi-extensions` | Stable ABI and dynamic library loading |
-| Terminal UI | `rpi-tui` | Terminal frontend (can also be replaced with the built-in UI or console) |
-| Entry point | `rpi-cli` | `rpi` command, mode dispatch, and the `--connect` terminal client |
+<!-- @include: @/en/rpi/index.md#crates -->
 
 On top of these, the ecosystem projects handle:
 

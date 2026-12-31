@@ -142,11 +142,11 @@ Of course, the description above applies to the native TUI. Recently the maintai
 
 ### One chain, with clear upstream and downstream relationships
 
-The entire project is split into 11 crates (Rust packages). The main chain is `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`, and dependencies may only be introduced along the direction of the arrows; CONTRIBUTING states that reverse dependencies will be rejected during review. `rpi-runtime` hangs under `rpi-ai`, `rpi-durable` and `rpi-tui` do not depend on any rpi package, `rpi-plugin-sdk` is a leaf package (normally it does not depend on the rpi runtime; only the optional `provider` feature introduces `rpi-ai`), `rpi-extensions` is composed of `rpi-plugin-sdk` and `rpi-ai` / `rpi-agent`, and `rpi-cli` sits at the top and handles assembly. All 11 packages share one version number, currently 1.4.0.
+At the time of this article, the 11 product crates in `pi-rust` shared version 1.4.0. The figure points from each library to a crate that uses it. For example, `rpi-runtime` depends on `rpi-ai`, and `rpi-harness` depends on `rpi-durable`. The `rpi-plugin-sdk` crate pulls in `rpi-ai` only with its optional `provider` feature. The CLI assembles the host.
 
 ![Crate layering and dependency direction](/images/blog/intro/en-crates.svg)
 
-*Crate layering and dependency direction. The main chain points one way to the right; peripheral packages hang from their respective places.*
+*This v1.4.0 snapshot points from a dependency to its consumer. In v1.6.0, `rpi-telemetry` stands alone. See the [SDK direct dependency table](/en/rpi/sdk#dependencies).*
 
 ### After a crash, continue from a checkpoint
 

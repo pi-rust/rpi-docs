@@ -26,7 +26,7 @@ description: "rpi 是可嵌入的 Rust 编程智能体运行时。了解终端�
 | 目标 | 依赖 | 入口 |
 | --- | --- | --- |
 | 直接使用终端 Agent | 无（安装 `rpi`） | `rpi` |
-| 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai` + `rpi-tools` | `AgentBuilder` + 事件订阅 |
+| 在自己的进程中嵌入 Agent | `rpi-agent` + `rpi-ai` | `AgentBuilder` + 事件订阅 |
 | 编写跨会话复用的扩展 | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
 三者共享同一套实现：先在嵌入的 Agent 中调试工具，再把同一份代码打包成 `cdylib` 供全局 `rpi` 加载。
@@ -97,18 +97,18 @@ description: "rpi 是可嵌入的 Rust 编程智能体运行时。了解终端�
 
 ### SDK
 
-| Crate | 作用 |
-| --- | --- |
-| `rpi-ai` | Provider 抽象、模型定义与消息类型 |
-| `rpi-agent` | Agent 循环、事件、工具调用与运行控制 |
-| `rpi-tools` | 内置工具与 `ExecutionEnv` 隔离 |
-| `rpi-harness` | 会话、压缩、技能与上下文文件 |
-| `rpi-plugin-sdk` | 稳定插件 ABI |
-| `rpi-extensions` | 扩展动态加载 |
-| `rpi-tui` / `rpi-cli` | 终端界面与命令行入口 |
-| `rpi-telemetry` | 追踪与诊断支持 |
+<!-- #region crates -->
+[rpi v1.6.0 的 11 个产品 crate](/rpi/sdk#crate-地图) 可按用途选用。详细依赖见 [SDK 直接依赖表](/rpi/sdk#dependencies)。
 
-最小示例、faux provider 离线测试、工具与 Provider trait 见 [SDK 集成](/rpi/sdk)。
+| 用途 | Crate | 职责 |
+| --- | --- | --- |
+| 模型 | `rpi-ai`、`rpi-runtime` | 前者定义消息、Provider 和流式事件，后者解析模型目录与凭据 |
+| 执行 | `rpi-agent`、`rpi-tools` | Agent 循环和工具接口，内置工具及 `ExecutionEnv` |
+| 会话 | `rpi-harness`、`rpi-durable` | 前者管理会话、压缩和恢复，后者负责检查点与日志存储 |
+| 原生扩展 | `rpi-plugin-sdk`、`rpi-extensions` | 扩展侧 C ABI 与注册接口，宿主侧加载器与调用桥接 |
+| 终端 | `rpi-tui`、`rpi-cli` | 终端组件库与 `rpi` 命令行宿主。[同名终端扩展](/extensions/packages/rpi-tui) 独立发布 |
+| 遥测 | `rpi-telemetry` | 独立的 span 和事件接口，默认空操作 |
+<!-- #endregion crates -->
 
 ## 安装速览
 

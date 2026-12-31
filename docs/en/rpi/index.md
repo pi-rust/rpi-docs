@@ -26,7 +26,7 @@ description: "Use rpi as a terminal coding agent, embed its Rust libraries in yo
 | Goal | Dependencies | Entry point |
 | --- | --- | --- |
 | Use the terminal Agent directly | None (install `rpi`) | `rpi` |
-| Embed an Agent in your own process | `rpi-agent` + `rpi-ai` + `rpi-tools` | `AgentBuilder` + event subscription |
+| Embed an Agent in your own process | `rpi-agent` + `rpi-ai` | `AgentBuilder` + event subscription |
 | Write extensions reused across sessions | `rpi-plugin-sdk` | `cdylib` + `rpi install` / `rpi dev` |
 
 All three share the same implementation: debug tools in an embedded Agent first, then package the same code as a `cdylib` for the global `rpi` to load.
@@ -97,18 +97,18 @@ Each extension has its own detail page (features, tools/parameters, installation
 
 ### SDK
 
-| Crate | Role |
-| --- | --- |
-| `rpi-ai` | Provider abstraction, model definitions, and message types |
-| `rpi-agent` | Agent loop, events, tool calls, and run control |
-| `rpi-tools` | Built-in tools and `ExecutionEnv` isolation |
-| `rpi-harness` | Sessions, compaction, skills, and context files |
-| `rpi-plugin-sdk` | Stable plugin ABI |
-| `rpi-extensions` | Dynamic extension loading |
-| `rpi-tui` / `rpi-cli` | Terminal UI and CLI entry point |
-| `rpi-telemetry` | Tracing and diagnostics support |
+<!-- #region crates -->
+Choose among [the 11 product crates in rpi v1.6.0](/en/rpi/sdk#crate-map) by task. See the [SDK dependency table](/en/rpi/sdk#dependencies) for the exact relationships.
 
-For a minimal example, offline testing with the faux provider, and tool and Provider traits, see [SDK Integration](/en/rpi/sdk).
+| Area | Crates | Roles |
+| --- | --- | --- |
+| Models | `rpi-ai`, `rpi-runtime` | The AI layer defines messages, providers and streams. The runtime resolves model catalogs and credentials. |
+| Execution | `rpi-agent`, `rpi-tools` | Agent loop and tool interface, then built-in tools and `ExecutionEnv` |
+| Sessions | `rpi-harness`, `rpi-durable` | The harness manages sessions, compaction and recovery. The durable layer handles checkpoints and journal storage. |
+| Native extensions | `rpi-plugin-sdk`, `rpi-extensions` | Extension ABI and registration interfaces, plus the host loader and call bridge |
+| Terminal | `rpi-tui`, `rpi-cli` | Terminal component library and `rpi` command-line host. The [terminal extension with the same name](/en/extensions/packages/rpi-tui) ships separately. |
+| Telemetry | `rpi-telemetry` | Standalone span and event contracts with a no-op default |
+<!-- #endregion crates -->
 
 ## Installation Overview
 

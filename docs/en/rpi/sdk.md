@@ -1,4 +1,5 @@
 ---
+pageClass: sdk-page
 title: "Embed an rpi Agent with the Rust SDK"
 description: "Build an agent with rpi-agent, rpi-ai and rpi-harness. Subscribe to events, add tools and verify session persistence with an offline provider."
 ---
@@ -9,30 +10,58 @@ rpi is a library-first agent runtime. You can depend on only the crates you need
 
 ## Crate Map
 
-| Crate | Purpose |
-| --- | --- |
-| `rpi-ai` | Provider abstraction, model definitions, and message types |
-| `rpi-agent` | Agent loop, events, tool calls, and run control |
-| `rpi-tools` | Built-in tools: `read`, `write`, `edit`, `bash`, and the execution environment |
-| `rpi-harness` | Sessions, compaction, skills, context files, and resource management |
-| `rpi-plugin-sdk` | Stable plugin ABI for writing `cdylib` extensions |
-| `rpi-extensions` | Dynamic extension loading |
-| `rpi-tui` | Terminal interface |
-| `rpi-cli` | The `rpi` command-line binary |
-| `rpi-telemetry` | Telemetry and tracing support |
+The [pi-rust v1.6.0 workspace manifest](https://github.com/bigfish1913/pi-rust/blob/v1.6.0/Cargo.toml) lists **11 product crates** under `crates/` plus four separate example packages under `examples/`. Building v1.6.0 requires Rust 1.101 or later. The [event examples below](#agent-events) still use v1.4.0 and Rust 1.88+.
 
-Dependency order (also the release order):
+**Where should I start?** Use `rpi-agent` and `rpi-ai` for an in-process agent. Add `rpi-tools` for built-in file and shell tools or `rpi-harness` for persistent sessions and compaction. Start with `rpi-plugin-sdk` to write a native extension.
+
+### Reading direct dependencies {#dependencies}
+
+Read this like a Cargo dependency tree. Each parent directly depends on its children. For example, the CLI uses `rpi-runtime` for model configuration and `rpi-harness` uses `rpi-durable` to write session journals.
 
 ```text
-rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness →
-rpi-plugin-sdk → rpi-extensions → rpi-tui → rpi-cli
+rpi-cli
+├── rpi-runtime
+│   └── rpi-ai
+├── rpi-harness
+│   ├── rpi-durable
+│   └── rpi-tools
+│       ├── rpi-agent
+│       │   └── rpi-ai
+│       └── rpi-plugin-sdk
+├── rpi-extensions
+│   ├── rpi-agent
+│   ├── rpi-ai
+│   └── rpi-plugin-sdk
+└── rpi-tui
 ```
 
-Rust API documentation:
+The diagram shows selected paths. The table lists normal workspace dependencies from each `Cargo.toml`, combining repeated platform entries and excluding third-party, build and dev dependencies. A dash means no direct dependencies on other product crates. Select a crate name for its versioned Rust API.
 
-- <https://docs.rs/rpi-agent>
-- <https://docs.rs/rpi-ai>
-- <https://docs.rs/rpi-plugin-sdk>
+| Crate and API | Purpose | Direct product dependencies |
+| --- | --- | --- |
+| [`rpi-ai`](https://docs.rs/rpi-ai/1.6.0/rpi_ai/) | Models, messages, streaming events, the `Provider` trait and protocol adapters | — |
+| [`rpi-runtime`](https://docs.rs/rpi-runtime/1.6.0/rpi_runtime/) | Model catalog, credential resolution, model selection and execution bindings | `rpi-ai` |
+| [`rpi-agent`](https://docs.rs/rpi-agent/1.6.0/rpi_agent/) | Agent loop, `AgentTool` trait, events, queues and cancellation | `rpi-ai` |
+| [`rpi-tools`](https://docs.rs/rpi-tools/1.6.0/rpi_tools/) | Built-in file, editing and shell tools and the `ExecutionEnv` abstraction | `rpi-agent`, `rpi-ai`, `rpi-plugin-sdk` |
+| [`rpi-durable`](https://docs.rs/rpi-durable/1.6.0/rpi_durable/) | Checkpoint validation, progress projection, journal commits and storage | — |
+| [`rpi-harness`](https://docs.rs/rpi-harness/1.6.0/rpi_harness/) | `AgentHarness`, session trees, compaction, run recovery and settlement | `rpi-agent`, `rpi-ai`, `rpi-durable`, `rpi-tools` |
+| [`rpi-plugin-sdk`](https://docs.rs/rpi-plugin-sdk/1.6.0/rpi_plugin_sdk/) | C ABI, registration interfaces and optional helpers for native extension authors | `rpi-ai` (`provider` only) |
+| [`rpi-extensions`](https://docs.rs/rpi-extensions/1.6.0/rpi_extensions/) | Host-side library loader and ABI bridge for tools and events | `rpi-agent`, `rpi-ai`, `rpi-plugin-sdk` |
+| [`rpi-tui`](https://docs.rs/rpi-tui/1.6.0/rpi_tui/) | Terminal components, editor, layout and transcript rendering | — |
+| [`rpi-cli`](https://docs.rs/rpi-cli/1.6.0/rpi_cli/) | Host assembly, the `rpi` executable, terminal and RPC modes | `rpi-agent`, `rpi-ai`, `rpi-extensions`, `rpi-harness`, `rpi-plugin-sdk`, `rpi-runtime`, `rpi-tools`, `rpi-tui` |
+| [`rpi-telemetry`](https://docs.rs/rpi-telemetry/1.6.0/rpi_telemetry/) | Standalone span and event contracts with a no-op default | — |
+
+### Boundaries to watch {#boundaries}
+
+- **Models and sessions.** `rpi-runtime` resolves configuration and credentials supplied by the host. `rpi-harness` manages sessions and uses `rpi-durable` for journal writes. `rpi-cli` depends directly on eight product crates and pulls in `rpi-durable` through `rpi-harness`. The optional `durable-sqlite` feature on `rpi-harness` forwards to `rpi-durable/sqlite`.
+- **Extensions and hosts.** `rpi-plugin-sdk` enables `json` by default. Only `provider` pulls in `rpi-ai` and enables its `providers` feature. `rpi-tools` shares environment variable names with the SDK and enables `process` on Windows. `rpi-extensions` loads plugins on the host side. Neither it nor `rpi-harness` directly depends on the other.
+- **Terminal and telemetry.** The workspace `rpi-tui` is a component library. The [terminal frontend extension of the same name](/en/extensions/packages/rpi-tui) ships from a separate repository. In v1.6.0, `rpi-telemetry` stands alone. None of the other ten product crates directly depend on it. In v1.4.0, `rpi-ai`, `rpi-agent`, `rpi-harness` and `rpi-cli` did.
+
+To verify the table, run the following at the root of the tagged `pi-rust` checkout. Inspect `name`, `kind`, `optional` and `target` in `packages[].dependencies`. For the publishing sequence, see [`RELEASE_CRATES` in release-helper.rs](https://github.com/bigfish1913/pi-rust/blob/v1.6.0/release-helper.rs#L8-L20).
+
+```sh
+cargo metadata --locked --no-deps --format-version 1
+```
 
 ## Minimal agent and event subscription {#agent-events}
 
