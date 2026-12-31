@@ -17,9 +17,6 @@ hero:
     - theme: alt
       text: 如何收录
       link: /ecosystem/submit
-    - theme: alt
-      text: 捐赠
-      link: '#donations'
 features:
   - icon: ⌨️
     title: rpi
@@ -66,11 +63,12 @@ features:
     details: 分享 rpi 和 WorkrPi 的开发手记、使用技巧和可以动手复现的实验。
     link: /blog/
     linkText: 阅读博客
+  - icon: 💚
+    title: 捐赠
+    details: 支持 rpi 的开发与文档维护，查看按时间先后排列的捐赠名单。
+    link: /donations/
+    linkText: 查看捐赠与致谢
 ---
-
-<script setup>
-import Donations from './.vitepress/theme/Donations.vue'
-</script>
 
 ## 库优先（Library-first）：核心是什么？
 
@@ -253,4 +251,4 @@ WorkrPi 把 rpi 带进图形工作台：
 
 ## 捐赠与致谢 {#donations}
 
-<Donations />
+感谢每一位支持 rpi 的朋友。[查看捐赠名单与支持方式](/donations/)。

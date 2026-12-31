@@ -17,9 +17,6 @@ hero:
     - theme: alt
       text: How to Submit
       link: /en/ecosystem/submit
-    - theme: alt
-      text: Donate
-      link: '#donations'
 features:
   - icon: ⌨️
     title: rpi
@@ -66,11 +63,12 @@ features:
     details: Development notes, practical tips and reproducible experiments with rpi and WorkrPi.
     link: /en/blog/
     linkText: Read the blog
+  - icon: 💚
+    title: Donate
+    details: Support rpi development and documentation. See donations in chronological order.
+    link: /en/donations/
+    linkText: View donations and thanks
 ---
-
-<script setup>
-import Donations from '../.vitepress/theme/Donations.vue'
-</script>
 
 ## Library-first: What Is the Core?
 
@@ -253,4 +251,4 @@ Look for `tool_execution_end` in the JSON event stream. Check the tool name, `is
 
 ## Donations and Thanks {#donations}
 
-<Donations />
+Thank you for supporting rpi. [View donations and ways to contribute](/en/donations/).

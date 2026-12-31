@@ -44,6 +44,7 @@ python3 examples/check_extension.py
 | 生态与收录 | `docs/ecosystem/` | 生态地图、如何收录、rpi-portal、文档站维护、术语与标记说明 |
 | 最近更新 | `docs/updates/` | 按日期、仓库、版本或功能查阅发布与提交摘要。中英文共用 `docs/.vitepress/updates.mjs`，维护步骤见 [文档站维护](docs/ecosystem/docs-site.md#维护最近更新) |
 | 博客 | `docs/blog/posts/` | 用 `npm run blog:new -- my-first-post` 创建双语 Markdown 草稿，见[博客写作说明](docs/ecosystem/docs-site.md#blog) |
+| 捐赠 | `docs/donations/` | 顶部导航直达独立页面，原首页 `#donations` 保留入口。双语名单共用 `docs/.vitepress/donations.mjs`，按时间由早到晚追加脱敏昵称和人民币金额（单位为分） |
 
 新增或修改文档时请同步更新 `docs/en/` 下的英文版本；在 `docs/.vitepress/config.mjs` 的 `makeSidebar` 中为两种语言添加入口（英文路径使用 `/en` 前缀）。英文页面的内部链接使用 `/en/...`，并保持锚点与英文标题匹配。
 

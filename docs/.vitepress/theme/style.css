@@ -242,16 +242,16 @@ html {
   .VPHome .VPHero .actions {
     justify-content: center;
   }
-
-  .VPHome .VPFeatures .item {
-    flex-grow: 1;
-  }
 }
 
-/* Leave room for all nine links and the optional install button. */
+@media (min-width: 960px) {
+  .VPHome .VPFeatures .item { flex-grow: 1; }
+}
+
+/* Leave room for all navigation links and the optional install button. */
 @media (min-width: 768px) and (max-width: 1399px) {
   .VPNavBar .VPNavBarMenuLink {
-    padding-inline: clamp(4px, 1vw - 4px, 8px);
+    padding-inline: clamp(4px, 1vw - 5px, 8px);
   }
 
   .VPNavBar .pwa-install {
@@ -267,12 +267,21 @@ html {
   }
 }
 
-:is(.updates-page, .blog-page) .VPDoc:not(.has-sidebar) .content {
+@media (min-width: 768px) and (max-width: 1039px) {
+  .VPNavBar .VPNavBarMenuLink { font-size: 13px; }
+}
+
+@media (min-width: 768px) and (max-width: 839px) {
+  .VPNavBar .wrapper { padding-inline: 16px; }
+  .VPNavBar .VPNavBarSearch { padding-left: 8px; }
+}
+
+:is(.updates-page, .blog-page, .donations-page) .VPDoc:not(.has-sidebar) .content {
   max-width: 1000px;
 }
 
-:is(.updates-page, .blog-page) .VPDoc .vp-doc,
-:is(.updates-page, .blog-page) .VPDoc .content-container {
+:is(.updates-page, .blog-page, .donations-page) .VPDoc .vp-doc,
+:is(.updates-page, .blog-page, .donations-page) .VPDoc .content-container {
   max-width: 936px;
 }
 

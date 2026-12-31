@@ -42,6 +42,7 @@ function makeNav(prefix, en) {
     item(en ? 'Ecosystem' : '生态与收录', '/ecosystem/', '/ecosystem'),
     item(en ? 'Updates' : '最近更新', '/updates/', '/updates'),
     item(en ? 'Blog' : '博客', '/blog/', '/blog'),
+    item(en ? 'Donate' : '捐赠', '/donations/', '/donations'),
   ]
 }
 
