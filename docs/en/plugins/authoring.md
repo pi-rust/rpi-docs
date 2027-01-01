@@ -4,6 +4,8 @@ description: "Write a WorkrPi plugin.json manifest, declare desktop entries, per
 
 # WorkrPi Plugin Authoring and Release
 
+[Explore the plugin map](./map.md) to find UI slots, panel APIs, permissions and manifest examples by desktop region.
+
 WorkrPi plugins are uncompressed POSIX ustar TAR archives. The archive root must contain a JSON manifest `plugin.json`, which can include:
 
 - Desktop UI contributions (slash command templates, settings panels, sidebar entries, interactive panels)

@@ -4,6 +4,8 @@ description: "编写 WorkrPi 插件清单 plugin.json，声明桌面入口、面
 
 # WorkrPi 插件编写与发布
 
+打开[插件扩展地图](./map.md)，从桌面界面定位挂载位置，查看面板接口、权限要求和清单示例。
+
 WorkrPi 插件是一份未压缩的 POSIX ustar TAR 归档。归档根目录必须有 JSON 清单 `plugin.json`，可以包含：
 
 - 桌面界面贡献（斜杠命令模板、设置面板、侧栏入口、交互面板）

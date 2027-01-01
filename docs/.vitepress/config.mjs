@@ -99,6 +99,7 @@ function makeSidebar(prefix, en) {
       items: [
         { text: en ? 'Plugin Overview & Installation' : '插件概览与安装', link: link('/plugins/') },
         { text: en ? 'Using Desktop Plugins' : '桌面插件怎么用', link: link('/plugins/usage') },
+        { text: en ? 'Plugin Extension Map' : '插件扩展地图', link: link('/plugins/map') },
         { text: en ? 'Plugin Catalog' : '插件目录', link: link('/plugins/catalog') },
         { text: en ? 'Authoring & Publishing' : '编写与发布', link: link('/plugins/authoring') },
       ],

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 684" width="1000" height="684" stroke-linecap="round" stroke-linejoin="round">
+<style>g{font-family:system-ui,sans-serif;--cfff:#fff;--cfbfcfe:#fbfcfe;--cfc756a:#fc756a;--cffbd49:#ffbd49;--c44c48b:#44c48b;--c687893:#687893;--cabb5c8:#abb5c8;--ceff2f7:#eff2f7;--c63738e:#63738e;--c536480:#536480;--ce4e8f0:#e4e8f0;--c19a57b:#19a57b;--c3d5a61:#3d5a61;--c138066:#138066;--cf6f8fc:#f6f8fc;--cdce2ed:#dce2ed;--c263450:#263450;--c315fde:#0f766e;--ce2eaff:#ccfbf1;--cedf2fc:#edf2fc;--ce7edff:#e7edff;--cdce3ed:#dce3ed;--cf7f9fc:#f7f9fc;--cc44b5b:#c44b5b;--cfff0f1:#fff0f1;--cab4258:#ab4258;--ce8f9ef:#e8f9ef;--c147450:#147450;--cddf6ec:#ddf6ec;--cccd8f2:#ccd8f2;--c79869f:#79869f;--c7953cb:#7953cb;--c2e58d8:#0f766e;--c8b9fbf:#8b9fbf;--ce9f0ff:#dcf7f1;--c1386ad:#1386ad;--cc58522:#c58522;--cbf5260:#bf5260}#dark:target+g{--cfff:#202127;--cfbfcfe:#24252c;--cfc756a:#fc756a;--cffbd49:#ffbd49;--c44c48b:#44c48b;--c687893:#abb5c8;--cabb5c8:#abb5c8;--ceff2f7:#32333b;--c63738e:#63738e;--c536480:#c3d0e8;--ce4e8f0:#3f424b;--c19a57b:#19a57b;--c3d5a61:#b4c7ca;--c138066:#6ee7b7;--cf6f8fc:#1b1b1f;--cdce2ed:#424854;--c263450:#e5e7eb;--c315fde:#5eead4;--ce2eaff:#173f3b;--cedf2fc:#283a43;--ce7edff:#193f3c;--cdce3ed:#424854;--cf7f9fc:#282b33;--cc44b5b:#c44b5b;--cfff0f1:#421d2a;--cab4258:#fda4af;--ce8f9ef:#163629;--c147450:#86efac;--cddf6ec:#163629;--cccd8f2:#536480;--c79869f:#79869f;--c7953cb:#c4b5fd;--c2e58d8:#0f766e;--c8b9fbf:#8b9fbf;--ce9f0ff:#173f3b;--c1386ad:#1386ad;--cc58522:#c58522;--cbf5260:#bf5260}.mono{font-family:monospace}</style>
+<g id="dark"/><g>
+<rect x="0" y="0" width="1000" height="684" rx="0" fill="var(--cfff)" stroke="none"/>
+<rect x="0" y="0" width="1000" height="54" rx="0" fill="var(--cfbfcfe)" stroke="none"/>
+<circle cx="22" cy="27" r="6" fill="var(--cfc756a)"/>
+<circle cx="42" cy="27" r="6" fill="var(--cffbd49)"/>
+<circle cx="62" cy="27" r="6" fill="var(--c44c48b)"/>
+<path transform="translate(93 17) scale(0.750)" d="M2 4h20v16H2zM15 4v16" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(136 18) scale(0.750)" d="M20 12H4l6-6m-6 6 6 6" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(168 18) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--cabb5c8)" stroke-width="1.75"/>
+<rect x="296" y="10" width="373" height="34" rx="9" fill="var(--ceff2f7)" stroke="none"/>
+<path transform="translate(312 18) scale(0.667)" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6" fill="none" stroke="var(--c63738e)" stroke-width="1.75"/>
+<text x="338" y="32" font-size="14" font-weight="550" fill="var(--c536480)">WorkrPi  /  Atlas</text>
+<text x="622" y="32" font-size="13" font-weight="600" fill="var(--c687893)">⌘ K</text>
+<path transform="translate(863 18) scale(0.750)" d="M6 3v12m12-6q0 9-9 9m0 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0m12-12a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(904 18) scale(0.750)" d="M2 4h20v16H2zM15 4v16" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(946 17) scale(0.875)" d="M5 12h.2m6.8 0h.2m6.8 0h.2" fill="none" stroke="var(--c687893)" stroke-width="3.6"/>
+<rect x="0" y="53" width="1000" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="0" y="641" width="1000" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<circle cx="20" cy="662" r="4" fill="var(--c19a57b)"/>
+<text x="32" y="667" font-size="13" font-weight="540" fill="var(--c3d5a61)">本机节点</text>
+<path transform="translate(127 655) scale(0.625)" d="M6 3v12m12-6q0 9-9 9m0 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0m12-12a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="149" y="667" font-size="13" font-weight="550" fill="var(--c687893)" class="mono">main</text>
+<text x="722" y="667" font-size="13" font-weight="500" fill="var(--c687893)">UTF-8</text>
+<text x="794" y="667" font-size="13" font-weight="500" fill="var(--c687893)">行 24 列 8</text>
+<path transform="translate(927 654) scale(0.667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--c138066)" stroke-width="1.75"/>
+<text x="948" y="667" font-size="13" font-weight="550" fill="var(--c138066)">就绪</text>
+<rect x="0" y="54" width="212" height="587" rx="0" fill="var(--cf6f8fc)" stroke="none"/>
+<rect x="212" y="54" width="1" height="587" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="750" y="54" width="1" height="587" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="14" y="70" width="184" height="38" rx="8" fill="var(--cfff)" stroke="var(--cdce2ed)"/>
+<path transform="translate(26 80) scale(0.750)" d="M4 12h16M12 4v16" fill="none" stroke="var(--c263450)" stroke-width="1.75"/>
+<text x="54" y="95" font-size="15" font-weight="600" fill="var(--c263450)">新建会话</text>
+<text x="160" y="94" font-size="12" font-weight="450" fill="var(--c687893)">⌘ N</text>
+<path transform="translate(22 127) scale(0.750)" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="50" y="141" font-size="14" font-weight="520" fill="var(--c687893)">搜索历史</text>
+<rect x="18" y="159" width="172" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<path transform="translate(22 174) scale(0.750)" d="M3 18V5h6l3 3h8v3M3 19l3-8h16l-3 8z" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="48" y="188" font-size="15" font-weight="660" fill="var(--c263450)">Atlas</text>
+<rect x="12" y="202" width="188" height="34" rx="7" fill="var(--ce2eaff)" stroke="none"/>
+<path transform="translate(25 211) scale(0.667)" d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="50" y="224" font-size="14" font-weight="630" fill="var(--c315fde)">导航栏交互优化</text>
+<path transform="translate(25 251) scale(0.667)" d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="50" y="264" font-size="14" font-weight="460" fill="var(--c263450)">登录页样式</text>
+<path transform="translate(25 291) scale(0.667)" d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="50" y="304" font-size="14" font-weight="460" fill="var(--c263450)">整理测试用例</text>
+<path transform="translate(25 331) scale(0.667)" d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="50" y="344" font-size="14" font-weight="460" fill="var(--c263450)">更新项目说明</text>
+<rect x="18" y="372" width="172" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<path transform="translate(22 392) scale(0.750)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="48" y="406" font-size="15" font-weight="560" fill="var(--c263450)">work-api</text>
+<path transform="translate(22 432) scale(0.750)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="48" y="446" font-size="15" font-weight="560" fill="var(--c263450)">Design tokens</text>
+<path transform="translate(22 605) scale(0.750)" d="M14 2l1 3 3 1 3 1-1 4 2 2-2 4-3 1-2 3h-6l-1-3-4-1-2-4 2-3-1-3 3-2 3-1 1-2zM16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="49" y="619" font-size="14" font-weight="520" fill="var(--c263450)">设置</text>
+<path transform="translate(168 605) scale(0.750)" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="238" y="87" font-size="18" font-weight="680" fill="var(--c263450)">导航栏交互优化</text>
+<path transform="translate(583 73) scale(0.750)" d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 3" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(620 73) scale(0.750)" d="M6 3v12m12-6q0 9-9 9m0 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0m12-12a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(709 71) scale(0.833)" d="M5 12h.2m6.8 0h.2m6.8 0h.2" fill="none" stroke="var(--c687893)" stroke-width="3.6"/>
+<rect x="213" y="109" width="537" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="350" y="135" width="372" height="52" rx="14" fill="var(--cedf2fc)" stroke="none"/>
+<text x="371" y="167" font-size="16" font-weight="500" fill="var(--c263450)">帮我优化导航栏选中状态，并补充测试。</text>
+<rect x="240" y="208" width="32" height="32" rx="9" fill="var(--ce7edff)" stroke="none"/>
+<path transform="translate(246 214) scale(0.833)" d="M10 4Q9 13 2 13Q9 13 10 22Q11 13 18 13Q11 13 10 4M18 2V8M15 5h6" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="282" y="230" font-size="17" font-weight="700" fill="var(--c263450)">WorkrPi</text>
+<text x="371" y="230" font-size="12" font-weight="450" fill="var(--c687893)">10:24</text>
+<text x="241" y="269" font-size="16" font-weight="450" fill="var(--c263450)">已更新导航栏。选中项现在有浅色背景和青色下划线。</text>
+<rect x="241" y="290" width="481" height="126" rx="11" fill="var(--cfff)" stroke="var(--cdce3ed)"/>
+<rect x="242" y="291" width="479" height="38" rx="10" fill="var(--cf7f9fc)" stroke="none"/>
+<path transform="translate(256 301) scale(0.708)" d="m7 6-5 6 5 6m10 0 5-6-5-6m-4-14-2 16" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="282" y="316" font-size="14" font-weight="550" fill="var(--c263450)" class="mono">src/App.tsx</text>
+<text x="632" y="316" font-size="13" font-weight="600" fill="var(--c138066)" class="mono">+ 8</text>
+<text x="671" y="316" font-size="13" font-weight="600" fill="var(--cc44b5b)" class="mono">− 3</text>
+<rect x="242" y="329" width="479" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="243" y="340" width="478" height="30" rx="0" fill="var(--cfff0f1)" stroke="none"/>
+<text x="257" y="360" font-size="15" font-weight="450" fill="var(--cab4258)" class="mono">−   className="nav-item"</text>
+<rect x="243" y="370" width="478" height="32" rx="0" fill="var(--ce8f9ef)" stroke="none"/>
+<text x="257" y="391" font-size="15" font-weight="460" fill="var(--c147450)" class="mono">+   className={active ? "selected" : "item"}</text>
+<circle cx="252" cy="452" r="10" fill="var(--cddf6ec)"/>
+<path transform="translate(244 444) scale(0.667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--c138066)" stroke-width="1.75"/>
+<text x="272" y="457" font-size="15" font-weight="560" fill="var(--c138066)">12 项测试全部通过</text>
+<path transform="translate(608 443) scale(0.750)" d="M9 9h12v12H9zM5 15H3V3h12v2" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(646 443) scale(0.792)" d="M5 12h.2m6.8 0h.2m6.8 0h.2" fill="none" stroke="var(--c687893)" stroke-width="3.6"/>
+<rect x="237" y="502" width="489" height="121" rx="15" fill="var(--cfff)" stroke="var(--cccd8f2)"/>
+<text x="258" y="539" font-size="16" font-weight="440" fill="var(--c79869f)">输入消息，使用 @ 引用文件…</text>
+<rect x="254" y="564" width="451" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<path transform="translate(255 590) scale(0.792)" d="M4 12h16M12 4v16" fill="none" stroke="var(--c263450)" stroke-width="1.75"/>
+<path transform="translate(288 590) scale(0.750)" d="M9 13l7-7a3 3 0 0 1 4 4L10 20a5 5 0 0 1-7-7l11-11" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(322 590) scale(0.750)" d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="var(--c7953cb)" stroke-width="1.75"/>
+<text x="346" y="605" font-size="14" font-weight="520" fill="var(--c263450)">自动选择</text>
+<path transform="translate(483 591) scale(0.708)" d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11M7 4h4v4H7zm6 6h4v4h-4zm-7 6h4v4H6z" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<rect x="680" y="578" width="34" height="34" rx="10" fill="var(--c2e58d8)" stroke="none"/>
+<path transform="translate(688 586) scale(0.750)" d="M12 20V4m-6 6 6-6 6 6" fill="none" stroke="var(--cfff)" stroke-width="1.75"/>
+<text x="769" y="86" font-size="15" font-weight="630" fill="var(--c315fde)">文件</text>
+<text x="824" y="86" font-size="15" font-weight="520" fill="var(--c687893)">Git</text>
+<text x="862" y="86" font-size="15" font-weight="500" fill="var(--c687893)">预览</text>
+<path transform="translate(963 73) scale(0.750)" d="M5 12h.2m6.8 0h.2m6.8 0h.2" fill="none" stroke="var(--c687893)" stroke-width="3.6"/>
+<rect x="751" y="109" width="249" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="765" y="107" width="41" height="3" rx="1" fill="var(--c315fde)" stroke="none"/>
+<path transform="translate(771 132) scale(0.708)" d="M3 18V5h6l3 3h8v3M3 19l3-8h16l-3 8z" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="795" y="146" font-size="14" font-weight="620" fill="var(--c263450)">Atlas</text>
+<path transform="translate(784 165) scale(0.708)" d="M3 18V5h6l3 3h8v3M3 19l3-8h16l-3 8z" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="808" y="179" font-size="14" font-weight="470" fill="var(--c263450)">src</text>
+<path transform="translate(800 198) scale(0.708)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c8b9fbf)" stroke-width="1.75"/>
+<text x="824" y="212" font-size="14" font-weight="470" fill="var(--c263450)">components</text>
+<rect x="766" y="225" width="217" height="30" rx="6" fill="var(--ce9f0ff)" stroke="none"/>
+<path transform="translate(800 231) scale(0.708)" d="m7 6-5 6 5 6m10 0 5-6-5-6m-4-14-2 16" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="824" y="245" font-size="14" font-weight="620" fill="var(--c315fde)">App.tsx</text>
+<path transform="translate(800 264) scale(0.708)" d="m7 6-5 6 5 6m10 0 5-6-5-6m-4-14-2 16" fill="none" stroke="var(--c1386ad)" stroke-width="1.75"/>
+<text x="824" y="278" font-size="14" font-weight="470" fill="var(--c263450)">theme.ts</text>
+<path transform="translate(800 297) scale(0.708)" d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5" fill="none" stroke="var(--c7953cb)" stroke-width="1.75"/>
+<text x="824" y="311" font-size="14" font-weight="470" fill="var(--c263450)">styles.css</text>
+<path transform="translate(784 330) scale(0.708)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c8b9fbf)" stroke-width="1.75"/>
+<text x="808" y="344" font-size="14" font-weight="470" fill="var(--c263450)">public</text>
+<path transform="translate(784 363) scale(0.708)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c8b9fbf)" stroke-width="1.75"/>
+<text x="808" y="377" font-size="14" font-weight="470" fill="var(--c263450)">tests</text>
+<path transform="translate(784 396) scale(0.708)" d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5" fill="none" stroke="var(--cc58522)" stroke-width="1.75"/>
+<text x="808" y="410" font-size="14" font-weight="470" fill="var(--c263450)">package.json</text>
+<path transform="translate(784 429) scale(0.708)" d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="808" y="443" font-size="14" font-weight="470" fill="var(--c263450)">README.md</text>
+<rect x="769" y="480" width="213" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<text x="772" y="515" font-size="14" font-weight="640" fill="var(--c263450)">本次变更</text>
+<text x="935" y="515" font-size="12" font-weight="470" fill="var(--c687893)">2 个文件</text>
+<path transform="translate(775 536) scale(0.667)" d="m7 6-5 6 5 6m10 0 5-6-5-6m-4-14-2 16" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="799" y="549" font-size="14" font-weight="460" fill="var(--c263450)">App.tsx</text>
+<text x="931" y="549" font-size="13" font-weight="560" fill="var(--c138066)" class="mono">+8</text>
+<text x="961" y="549" font-size="13" font-weight="560" fill="var(--cbf5260)" class="mono">−3</text>
+<path transform="translate(775 570) scale(0.667)" d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5" fill="none" stroke="var(--c7953cb)" stroke-width="1.75"/>
+<text x="799" y="583" font-size="14" font-weight="460" fill="var(--c263450)">styles.css</text>
+<text x="931" y="583" font-size="13" font-weight="560" fill="var(--c138066)" class="mono">+3</text>
+<text x="961" y="583" font-size="13" font-weight="560" fill="var(--cbf5260)" class="mono">−1</text>
+</g></svg>

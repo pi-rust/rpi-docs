@@ -4,6 +4,8 @@ description: "WorkrPi 桌面插件用 TAR 和 plugin.json 注册入口、面板�
 
 # WorkrPi 桌面插件
 
+打开[插件扩展地图](./map.md)，从桌面界面定位挂载位置，查看面板接口、权限要求和清单示例。
+
 第一次使用？先看[桌面插件怎么用](./usage.md)，按步骤查看 Token 用量、提取 JSON 字段、生成 Git 评审草稿，或让 Agent 打开面板。
 
 WorkrPi 桌面插件是可在桌面工作台中安装的可选功能包。一个未压缩的 POSIX ustar TAR 可以同时组合：

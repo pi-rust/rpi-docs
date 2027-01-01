@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 684" width="1000" height="684" stroke-linecap="round" stroke-linejoin="round">
+<style>g{font-family:system-ui,sans-serif;--cfff:#fff;--cfbfcfe:#fbfcfe;--cfc756a:#fc756a;--cffbd49:#ffbd49;--c44c48b:#44c48b;--c687893:#687893;--cabb5c8:#abb5c8;--ceff2f7:#eff2f7;--c63738e:#63738e;--c536480:#536480;--ce4e8f0:#e4e8f0;--c19a57b:#19a57b;--c3d5a61:#3d5a61;--c138066:#138066;--cf6f8fc:#f6f8fc;--cdce2ed:#dce2ed;--c263450:#263450;--c315fde:#0f766e;--ce2eaff:#ccfbf1;--cedf2fc:#edf2fc;--ce7edff:#e7edff;--cdce3ed:#dce3ed;--cf7f9fc:#f7f9fc;--cc44b5b:#c44b5b;--cfff0f1:#fff0f1;--cab4258:#ab4258;--ce8f9ef:#e8f9ef;--c147450:#147450;--cddf6ec:#ddf6ec;--cccd8f2:#ccd8f2;--c79869f:#79869f;--c7953cb:#7953cb;--c2e58d8:#0f766e;--c8b9fbf:#8b9fbf;--ce9f0ff:#dcf7f1;--c1386ad:#1386ad;--cc58522:#c58522;--cbf5260:#bf5260;--ceef3ff:#e4f7f4;--c8393ae:#8393ae;--cae6d18:#ae6d18;--c202c42:#202c42;--c81e9c7:#81e9c7;--cc3d0e8:#c3d0e8;--cdce9ff:#ccfbf1;--ce3ebff:#ccfbf1;--cbc7426:#bc7426}#dark:target+g{--cfff:#202127;--cfbfcfe:#24252c;--cfc756a:#fc756a;--cffbd49:#ffbd49;--c44c48b:#44c48b;--c687893:#abb5c8;--cabb5c8:#abb5c8;--ceff2f7:#32333b;--c63738e:#63738e;--c536480:#c3d0e8;--ce4e8f0:#3f424b;--c19a57b:#19a57b;--c3d5a61:#b4c7ca;--c138066:#6ee7b7;--cf6f8fc:#1b1b1f;--cdce2ed:#424854;--c263450:#e5e7eb;--c315fde:#5eead4;--ce2eaff:#173f3b;--cedf2fc:#283a43;--ce7edff:#193f3c;--cdce3ed:#424854;--cf7f9fc:#282b33;--cc44b5b:#c44b5b;--cfff0f1:#421d2a;--cab4258:#fda4af;--ce8f9ef:#163629;--c147450:#86efac;--cddf6ec:#163629;--cccd8f2:#536480;--c79869f:#79869f;--c7953cb:#c4b5fd;--c2e58d8:#0f766e;--c8b9fbf:#8b9fbf;--ce9f0ff:#173f3b;--c1386ad:#1386ad;--cc58522:#c58522;--cbf5260:#bf5260;--ceef3ff:#173f3b;--c8393ae:#8393ae;--cae6d18:#ae6d18;--c202c42:#202c42;--c81e9c7:#81e9c7;--cc3d0e8:#c3d0e8;--cdce9ff:#173f3b;--ce3ebff:#173f3b;--cbc7426:#bc7426}.mono{font-family:monospace}</style>
+<g id="dark"/><g>
+<rect x="0" y="0" width="1000" height="684" rx="0" fill="var(--cfff)" stroke="none"/>
+<rect x="0" y="0" width="1000" height="54" rx="0" fill="var(--cfbfcfe)" stroke="none"/>
+<circle cx="22" cy="27" r="6" fill="var(--cfc756a)"/>
+<circle cx="42" cy="27" r="6" fill="var(--cffbd49)"/>
+<circle cx="62" cy="27" r="6" fill="var(--c44c48b)"/>
+<path transform="translate(93 17) scale(0.750)" d="M2 4h20v16H2zM15 4v16" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(136 18) scale(0.750)" d="M20 12H4l6-6m-6 6 6 6" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(168 18) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--cabb5c8)" stroke-width="1.75"/>
+<rect x="296" y="10" width="373" height="34" rx="9" fill="var(--ceff2f7)" stroke="none"/>
+<path transform="translate(312 18) scale(0.667)" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6" fill="none" stroke="var(--c63738e)" stroke-width="1.75"/>
+<text x="338" y="32" font-size="14" font-weight="550" fill="var(--c536480)">WorkrPi  /  Atlas</text>
+<text x="622" y="32" font-size="13" font-weight="600" fill="var(--c687893)">⌘ K</text>
+<path transform="translate(863 18) scale(0.750)" d="M6 3v12m12-6q0 9-9 9m0 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0m12-12a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(904 18) scale(0.750)" d="M2 4h20v16H2zM15 4v16" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<path transform="translate(946 17) scale(0.875)" d="M5 12h.2m6.8 0h.2m6.8 0h.2" fill="none" stroke="var(--c687893)" stroke-width="3.6"/>
+<rect x="0" y="53" width="1000" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<rect x="0" y="641" width="1000" height="1" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<circle cx="20" cy="662" r="4" fill="var(--c19a57b)"/>
+<text x="32" y="667" font-size="13" font-weight="540" fill="var(--c3d5a61)">本机节点</text>
+<path transform="translate(127 655) scale(0.625)" d="M6 3v12m12-6q0 9-9 9m0 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0m12-12a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="149" y="667" font-size="13" font-weight="550" fill="var(--c687893)" class="mono">main</text>
+<text x="722" y="667" font-size="13" font-weight="500" fill="var(--c687893)">UTF-8</text>
+<text x="794" y="667" font-size="13" font-weight="500" fill="var(--c687893)">行 24 列 8</text>
+<path transform="translate(927 654) scale(0.667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--c138066)" stroke-width="1.75"/>
+<text x="948" y="667" font-size="13" font-weight="550" fill="var(--c138066)">就绪</text>
+<rect x="0" y="54" width="226" height="587" rx="0" fill="var(--cf6f8fc)" stroke="none"/>
+<rect x="226" y="54" width="1" height="587" rx="0" fill="var(--ce4e8f0)" stroke="none"/>
+<text x="24" y="92" font-size="23" font-weight="720" fill="var(--c263450)">设置</text>
+<rect x="13" y="193" width="199" height="39" rx="8" fill="var(--ce3ebff)" stroke="none"/>
+<path transform="translate(24 121) scale(0.750)" d="M14 2l1 3 3 1 3 1-1 4 2 2-2 4-3 1-2 3h-6l-1-3-4-1-2-4 2-3-1-3 3-2 3-1 1-2zM16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="136" font-size="15" font-weight="490" fill="var(--c263450)">常规</text>
+<path transform="translate(24 162) scale(0.750)" d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="177" font-size="15" font-weight="490" fill="var(--c263450)">模型与服务商</text>
+<path transform="translate(24 203) scale(0.750)" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="54" y="218" font-size="15" font-weight="640" fill="var(--c315fde)">插件管理</text>
+<path transform="translate(24 244) scale(0.750)" d="m6 13 5 5 6-1 4-5-9-9-5 5zM3 21l5-5M15 6l4-4m-1 7 4-4" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="259" font-size="15" font-weight="490" fill="var(--c263450)">工具与 MCP</text>
+<path transform="translate(24 285) scale(0.750)" d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2zM2 10h20" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="300" font-size="15" font-weight="490" fill="var(--c263450)">资源配置</text>
+<path transform="translate(24 326) scale(0.750)" d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20q9-10 0-20" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="341" font-size="15" font-weight="490" fill="var(--c263450)">节点与协作</text>
+<path transform="translate(24 367) scale(0.750)" d="m5 6 6 6-6 6m8 0h6" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="54" y="382" font-size="15" font-weight="490" fill="var(--c263450)">快捷键</text>
+<text x="262" y="112" font-size="23" font-weight="720" fill="var(--c263450)">插件管理</text>
+<text x="263" y="147" font-size="15" font-weight="460" fill="var(--c687893)">在本机查看扩展入口、授权状态和调试信息。</text>
+<rect x="262" y="172" width="692" height="38" rx="9" fill="var(--cf6f8fc)" stroke="none"/>
+<path transform="translate(275 182) scale(0.750)" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6" fill="none" stroke="var(--c687893)" stroke-width="1.75"/>
+<text x="306" y="197" font-size="14" font-weight="450" fill="var(--c687893)">搜索插件和设置</text>
+<rect x="262" y="239" width="328" height="151" rx="12" fill="var(--cfff)" stroke="var(--ce4e8f0)"/>
+<rect x="280" y="258" width="34" height="34" rx="9" fill="var(--cf6f8fc)" stroke="none"/>
+<path transform="translate(287 265) scale(0.833)" d="m6 13 5 5 6-1 4-5-9-9-5 5zM3 21l5-5M15 6l4-4m-1 7 4-4" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<text x="325" y="281" font-size="17" font-weight="650" fill="var(--c263450)">工具与 MCP</text>
+<text x="281" y="321" font-size="14" font-weight="430" fill="var(--c687893)">检查本机服务的连接与工具策略。</text>
+<text x="281" y="363" font-size="14" font-weight="590" fill="var(--c315fde)">审核工具权限</text>
+<path transform="translate(546 349) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<rect x="627" y="239" width="328" height="151" rx="12" fill="var(--cfff)" stroke="var(--ce4e8f0)"/>
+<rect x="645" y="258" width="34" height="34" rx="9" fill="var(--cf6f8fc)" stroke="none"/>
+<path transform="translate(652 265) scale(0.833)" d="M10 4Q9 13 2 13Q9 13 10 22Q11 13 18 13Q11 13 10 4M18 2V8M15 5h6" fill="none" stroke="var(--c7953cb)" stroke-width="1.75"/>
+<text x="690" y="281" font-size="17" font-weight="650" fill="var(--c263450)">智能体与工具</text>
+<text x="646" y="321" font-size="14" font-weight="430" fill="var(--c687893)">查看角色、模板、工具与可用范围。</text>
+<text x="646" y="363" font-size="14" font-weight="590" fill="var(--c315fde)">查看智能体</text>
+<path transform="translate(911 349) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<rect x="262" y="416" width="328" height="151" rx="12" fill="var(--cfff)" stroke="var(--ce4e8f0)"/>
+<rect x="280" y="435" width="34" height="34" rx="9" fill="var(--cf6f8fc)" stroke="none"/>
+<path transform="translate(287 442) scale(0.833)" d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20q9-10 0-20" fill="none" stroke="var(--c138066)" stroke-width="1.75"/>
+<text x="325" y="458" font-size="17" font-weight="650" fill="var(--c263450)">节点与协作</text>
+<text x="281" y="498" font-size="14" font-weight="430" fill="var(--c687893)">检查节点状态和协作成员。</text>
+<text x="281" y="540" font-size="14" font-weight="590" fill="var(--c315fde)">查看连接</text>
+<path transform="translate(546 526) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+<rect x="627" y="416" width="328" height="151" rx="12" fill="var(--cfff)" stroke="var(--ce4e8f0)"/>
+<rect x="645" y="435" width="34" height="34" rx="9" fill="var(--cf6f8fc)" stroke="none"/>
+<path transform="translate(652 442) scale(0.833)" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5" fill="none" stroke="var(--cbc7426)" stroke-width="1.75"/>
+<text x="690" y="458" font-size="17" font-weight="650" fill="var(--c263450)">插件市场与任务</text>
+<text x="646" y="498" font-size="14" font-weight="430" fill="var(--c687893)">管理安装、更新及本机任务。</text>
+<text x="646" y="540" font-size="14" font-weight="590" fill="var(--c315fde)">查看任务</text>
+<path transform="translate(911 526) scale(0.750)" d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="var(--c315fde)" stroke-width="1.75"/>
+</g></svg>
